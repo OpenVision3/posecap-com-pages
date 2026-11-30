@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- @page-start -->
+<title>想三拍 · 购买</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- 不加载任何外部字体（R-127：访客 IP 不发给第三方），用访客设备上已有的字体 -->
+<style>
+/* 布局：单栏窄版，页头 → 两张商品卡（窄屏叠成一列）→ 三步说明 → 范围说明。球场绿作强调色，场地白线作分隔。 */
+:root {
+  --paper: #f5f7f4;
+  --card: #ffffff;
+  --ink: #17231d;
+  --muted: #5d6b63;
+  --line: #d9e1db;
+  --court: #1d6b4c;
+  --court-ink: #ffffff;
+  --cork: #b8874e;
+  --warn-bg: #fff4e2;
+  --ok-bg: #e6f3ec;
+  --err: #b3402a;
+  --display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1713; --card: #16211b; --ink: #e7efe9; --muted: #9db0a5; --line: #2a3a31;
+    --court: #3fa57a; --court-ink: #06140d; --cork: #d6a66b; --warn-bg: #2e2416; --ok-bg: #12291d; --err: #f08b74;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1713; --card: #16211b; --ink: #e7efe9; --muted: #9db0a5; --line: #2a3a31;
+  --court: #3fa57a; --court-ink: #06140d; --cork: #d6a66b; --warn-bg: #2e2416; --ok-bg: #12291d; --err: #f08b74;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.65 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 56px; display: grid; gap: 32px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { width: 64px; height: 40px; flex: none; }
+.brand b { font: 700 1.5rem/1.2 var(--display); letter-spacing: .02em; }
+.brand span { display: block; color: var(--muted); font-size: .85rem; }
+.lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.lang button { border: 0; background: transparent; color: var(--muted); font: 500 .85rem var(--body); padding: 6px 14px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--court); color: var(--court-ink); }
+h1 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.3 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 36em; }
+.banner { border-radius: 10px; padding: 12px 16px; }
+.banner.ok { background: var(--ok-bg); }
+.banner.warn { background: var(--warn-bg); }
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.card h2 { font: 700 1.2rem/1.35 var(--display); margin: 0; }
+.tag { display: inline-block; font-size: .78rem; letter-spacing: .04em; color: var(--cork); font-weight: 500; }
+.card ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
+.price { font: 700 1.6rem/1 var(--body); font-variant-numeric: tabular-nums; }
+.price.pending { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.buy { appearance: none; border: 0; border-radius: 10px; padding: 12px 16px; font: 700 1rem var(--body); background: var(--court); color: var(--court-ink); cursor: pointer; }
+.buy:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+.buy:focus-visible, .lang button:focus-visible { outline: 3px solid var(--cork); outline-offset: 2px; }
+.err { color: var(--err); font-size: .9rem; margin: 0; }
+section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.steps li { border-top: 2px solid var(--court); padding-top: 10px; min-width: 0; }
+.steps b { display: block; font-variant-numeric: tabular-nums; color: var(--court); font-size: .85rem; }
+.fine { color: var(--muted); font-size: .9rem; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+.fine p { margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .buy { transition: filter .15s; } .buy:not(:disabled):hover { filter: brightness(1.08); } }
+</style>
+<!-- @page-body -->
+</head>
+<body>
+<div class="wrap" id="app" data-api-live="" data-preview="">
+  <header>
+    <div class="brand">
+      <!-- 半片球场 + 三拍球路：1 对方来球 → 2 我回球 → 3 我抢第三拍 -->
+      <svg viewBox="0 0 64 40" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="38" rx="3" fill="none" stroke="var(--court)" stroke-width="2"/>
+        <line x1="32" y1="1" x2="32" y2="39" stroke="var(--court)" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <path d="M58 8 L36 30" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+        <path d="M36 30 L58 32" stroke="var(--cork)" stroke-width="1.5" fill="none"/>
+        <path d="M58 32 L8 10" stroke="var(--court)" stroke-width="2" fill="none"/>
+        <circle cx="8" cy="10" r="2.6" fill="var(--court)"/>
+      </svg>
+      <div><b data-t="brand">想三拍</b><span data-t="sub"></span></div>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-zh" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div>
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+  </div>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="products" id="products"></div>
+
+  <section>
+    <h3 data-t="howTitle"></h3>
+    <ol class="steps">
+      <li><b>1</b><span data-t="step1"></span></li>
+      <li><b>2</b><span data-t="step2"></span></li>
+      <li><b>3</b><span data-t="step3"></span></li>
+    </ol>
+  </section>
+
+  <div class="fine">
+    <p data-t="adult"></p>
+    <p data-t="region"></p>
+    <p data-t="ship"></p>
+    <p data-t="help"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var T = {
+    zh: {
+      brand: "想三拍", title: "想三拍 · 购买",
+      sub: "羽毛球球路小手册",
+      h1: "买《想三拍》",
+      lead: "可以买纸质书，也可以只买网页版书码。付款后，书码会马上发到你的邮箱。",
+      print: "纸质书（含书码）", printTag: "寄书 + 书码",
+      printLi: ["加拿大境内包邮，寄到你填的地址", "附书码：解锁网页版全部内容（动画、翻页版、闯关）"],
+      web: "网页版书码", webTag: "只发书码，不寄书",
+      webLi: ["书码发到你的邮箱", "解锁网页版全部内容（动画、翻页版、闯关）"],
+      pending: "即将开售", buy: "去付款", going: "正在打开付款页…",
+      fail: "付款页没打开，请稍后再试。",
+      howTitle: "怎么用",
+      step1: "选一样，去 Stripe 付款页付款。",
+      step2: "付款成功后，查收邮件里的书码。",
+      step3: "打开 posecap.com/book/v3/，点「输入书码」。",
+      adult: "购买须由成年人完成。",
+      region: "目前只向加拿大（魁北克以外）的读者销售，付款时的账单地址需要在这个范围内。",
+      ship: "纸质书加拿大境内包邮，由我们手工寄出；网页版书码不寄书。",
+      help: "有问题，直接回复发码邮件。",
+      ok: "付款成功。书码已发到你付款时填的邮箱；几分钟内没收到，请看看垃圾邮件。",
+      cancel: "付款已取消，没有扣款。",
+      preview: "审查稿：正式页面这里会跳到 Stripe 付款页。"
+    },
+    en: {
+      brand: "Think Three", title: "Think Three · Buy",
+      sub: "A badminton shot-pattern handbook",
+      h1: "Buy Think Three",
+      lead: "Get the printed book, or just a code for the web edition. Your book code is emailed to you as soon as you pay.",
+      print: "Printed book (with code)", printTag: "Book + code",
+      printLi: ["Free shipping within Canada to the address you enter", "Includes a book code that unlocks the full web edition (animations, flipbook, challenges)"],
+      web: "Web edition code", webTag: "Code only, no book",
+      webLi: ["Your code is emailed to you", "Unlocks the full web edition (animations, flipbook, challenges)"],
+      pending: "Coming soon", buy: "Go to payment", going: "Opening payment…",
+      fail: "We couldn't open the payment page. Please try again in a moment.",
+      howTitle: "How it works",
+      step1: "Pick one and pay on the Stripe payment page.",
+      step2: "Find your book code in the email we send.",
+      step3: "Open posecap.com/book/v3/ and tap “Enter book code”.",
+      adult: "Purchases must be made by an adult.",
+      region: "For now we sell only to readers in Canada outside Quebec. Your billing address needs to be in that area.",
+      ship: "Printed books ship free within Canada; we mail them ourselves. The web edition code comes without a book.",
+      help: "Questions? Reply to the email with your code.",
+      ok: "Payment received. Your book code is on its way to the email you used at checkout. If it isn't there in a few minutes, check your spam folder.",
+      cancel: "Payment cancelled. You were not charged.",
+      preview: "Review draft: the live page opens the Stripe payment page here."
+    }
+  };
+  var root = document.getElementById("app");
+  // 正式 / 测试：只有在 posecap.com 上、且不在 /book/beta/ 下才算正式，其余一律测试（R-120 11-17）。
+  // 正式后台地址写在页面上（data-api-live）；测试后台地址⛔不写进任何页面，运行时从 /book/beta/_env.json 的
+  // verify_url 取（去掉结尾的 /book/verify 即后台根地址），posecap-web 的部署检查会拦下正式页里的测试域名。
+  var host = location.hostname.replace(/^www\./, "");
+  var ENV = (host === "posecap.com" && location.pathname.indexOf("/book/beta/") !== 0) ? "live" : "test";
+  var API = ENV === "live" ? (root.getAttribute("data-api-live") || "").replace(/\/$/, "") : null;
+  var PREVIEW = root.getAttribute("data-preview") === "1";
+  var lang = "zh";
+  try { if (localStorage.getItem("xsp-lang") === "en") lang = "en"; } catch (e) {}
+  var products = [{ id: "print", available: false, price_label: null, ships: true },
+                  { id: "web", available: false, price_label: null, ships: false }];
+  var status = new URLSearchParams(location.search).get("status");
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+    if (!PREVIEW) document.title = t.title;
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t[el.getAttribute("data-t")]; });
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+    var banner = document.getElementById("banner");
+    banner.hidden = !(status === "success" || status === "cancel");
+    banner.className = "banner " + (status === "success" ? "ok" : "warn");
+    banner.textContent = status === "success" ? t.ok : status === "cancel" ? t.cancel : "";
+
+    var box = document.getElementById("products");
+    box.textContent = "";
+    products.forEach(function (p) {
+      var card = document.createElement("article");
+      card.className = "card";
+      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = t[p.id + "Tag"];
+      var h = document.createElement("h2"); h.textContent = t[p.id];
+      var ul = document.createElement("ul");
+      t[p.id + "Li"].forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      var price = document.createElement("div");
+      var priced = p.available && p.price_label;
+      price.className = "price" + (priced ? "" : " pending");
+      price.textContent = priced ? p.price_label : t.pending;
+      var btn = document.createElement("button");
+      btn.className = "buy"; btn.type = "button"; btn.id = "buy-" + p.id;
+      btn.textContent = t.buy; btn.disabled = !p.available;
+      var err = document.createElement("p"); err.className = "err"; err.hidden = true;
+      btn.addEventListener("click", function () { checkout(p.id, btn, err); });
+      [tag, h, ul, price, btn, err].forEach(function (n) { card.appendChild(n); });
+      box.appendChild(card);
+    });
+  }
+
+  function checkout(id, btn, err) {
+    var t = T[lang];
+    if (PREVIEW) { err.textContent = t.preview; err.hidden = false; return; }
+    btn.disabled = true; btn.textContent = t.going; err.hidden = true;
+    fetch(API + "/book/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product: id, locale: lang })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { if (!j.url) throw new Error("no url"); location.href = j.url; })
+      .catch(function () { btn.disabled = false; btn.textContent = t.buy; err.textContent = t.fail; err.hidden = false; });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("xsp-lang", lang); } catch (e) {}
+      render();
+    });
+  });
+
+  if (PREVIEW) {
+    // 审查稿：不连后端；价格按 11-16 定价写死在这里（正式页从 /book/products 取，后端读 POSE_TACTICS_PRICE_*_LABEL）
+    products = [{ id: "print", available: true, price_label: "C$29", ships: true },
+                { id: "web", available: true, price_label: "C$19", ships: false }];
+    render();
+    return;
+  }
+  render();
+  var apiReady = API !== null ? Promise.resolve(API)
+    : fetch("/book/beta/_env.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (e) { return String(e.verify_url || "").replace(/\/book\/verify\/?$/, ""); });
+  apiReady.then(function (base) { API = base; return fetch(API + "/book/products"); }).then(function (r) { return r.ok ? r.json() : null; })
+    // 后台报的环境与页面判断的不一致（正式页连到测试后台或反过来）⇒ 当作没开，不让买
+    .then(function (j) { if (j && Array.isArray(j.products) && j.env === ENV) { products = j.products; render(); } })
+    .catch(function () {});
+})();
+</script>
+<!-- @page-end -->
+</body>
+</html>

@@ -1,4 +1,4 @@
 {
   "verify_url": "https://tactics-book-test-production.up.railway.app/book/verify",
-  "buy_url": ""
+  "buy_url": "/book/beta/buy/"
 }
