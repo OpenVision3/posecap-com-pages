@@ -59,11 +59,13 @@ h1 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.3 var(--display); margin: 0 0 8px; t
 .banner.ok { background: var(--ok-bg); }
 .banner.warn { background: var(--warn-bg); }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+/* 同一行的两张卡等高（网格默认拉伸）；卡内竖排，价格 margin-top:auto 把价格和按钮压到底部 ⇒
+   说明条数或折行不同时，两张卡的价格、按钮仍在同一水平线上（R-120 12-01） */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .card h2 { font: 700 1.2rem/1.35 var(--display); margin: 0; }
 .tag { display: inline-block; font-size: .78rem; letter-spacing: .04em; color: var(--cork); font-weight: 500; }
 .card ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
-.price { font: 700 1.6rem/1 var(--body); font-variant-numeric: tabular-nums; }
+.price { font: 700 1.6rem/1 var(--body); font-variant-numeric: tabular-nums; margin-top: auto; }
 .price.pending { font-size: 1rem; font-weight: 500; color: var(--muted); }
 .buy { appearance: none; border: 0; border-radius: 10px; padding: 12px 16px; font: 700 1rem var(--body); background: var(--court); color: var(--court-ink); cursor: pointer; }
 .buy:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
@@ -75,6 +77,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
 .steps b { display: block; font-variant-numeric: tabular-nums; color: var(--court); font-size: .85rem; }
 .fine { color: var(--muted); font-size: .9rem; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
 .fine p { margin: 0; }
+.fine a { color: var(--court); }
 @media (prefers-reduced-motion: no-preference) { .buy { transition: filter .15s; } .buy:not(:disabled):hover { filter: brightness(1.08); } }
 </style>
 <!-- @page-body -->
@@ -120,7 +123,8 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
 
   <div class="fine">
     <p data-t="adult"></p>
-    <p data-t="region"></p>
+    <p id="region"></p>
+    <p id="terms" hidden><a data-anchor="#zh" lang="zh-Hans">销售条款</a> · <a data-anchor="#en" lang="en">Terms of sale</a> · <a data-anchor="#fr" lang="fr">Conditions de vente (français)</a></p>
     <p data-t="ship"></p>
     <p data-t="help"></p>
   </div>
@@ -139,7 +143,12 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       printLi: ["加拿大境内包邮，寄到你填的地址", "附书码：解锁网页版全部内容（动画、翻页版、闯关）"],
       web: "网页版书码", webTag: "只发书码，不寄书",
       webLi: ["书码发到你的邮箱", "解锁网页版全部内容（动画、翻页版、闯关）"],
-      pending: "即将开售", buy: "去付款", going: "正在打开付款页…",
+      pending: "即将开售", buy: "去付款", preorderBtn: "预订", going: "正在打开付款页…",
+      devices: "一个书码最多用在 5 台设备上（每个浏览器算一台）；用满了写信给我们，可以帮你重置。",
+      shipBy: function (d) { return "预订：" + d + "前寄出"; },
+      shipDays: function (n) { return "付款后 " + n + " 天内寄出"; },
+      date: function (y, m, d) { return y + " 年 " + m + " 月 " + d + " 日"; },
+      plusTax: " + 税",
       fail: "付款页没打开，请稍后再试。",
       howTitle: "怎么用",
       step1: "选一样，去 Stripe 付款页付款。",
@@ -147,6 +156,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       step3: "打开 posecap.com/book/v3/，点「输入书码」。",
       adult: "购买须由成年人完成。",
       region: "目前只向加拿大（魁北克以外）的读者销售，付款时的账单地址需要在这个范围内。",
+      regionQc: "目前只向加拿大的读者销售，付款时的账单地址需要在加拿大。",
       ship: "纸质书加拿大境内包邮，由我们手工寄出；网页版书码不寄书。",
       help: "有问题，直接回复发码邮件。",
       ok: "付款成功。书码已发到你付款时填的邮箱；几分钟内没收到，请看看垃圾邮件。",
@@ -162,7 +172,13 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       printLi: ["Free shipping within Canada to the address you enter", "Includes a book code that unlocks the full web edition (animations, flipbook, challenges)"],
       web: "Web edition code", webTag: "Code only, no book",
       webLi: ["Your code is emailed to you", "Unlocks the full web edition (animations, flipbook, challenges)"],
-      pending: "Coming soon", buy: "Go to payment", going: "Opening payment…",
+      pending: "Coming soon", buy: "Go to payment", preorderBtn: "Pre-order", going: "Opening payment…",
+      devices: "Each book code works on up to 5 devices (each browser counts as one). If you run out, email us and we can reset them.",
+      shipBy: function (d) { return "Pre-order: ships by " + d; },
+      shipDays: function (n) { return "Ships within " + n + " days of payment"; },
+      date: function (y, m, d) { return ["January", "February", "March", "April", "May", "June", "July", "August",
+        "September", "October", "November", "December"][m - 1] + " " + d + ", " + y; },
+      plusTax: " + tax",
       fail: "We couldn't open the payment page. Please try again in a moment.",
       howTitle: "How it works",
       step1: "Pick one and pay on the Stripe payment page.",
@@ -170,6 +186,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       step3: "Open posecap.com/book/v3/ and tap “Enter book code”.",
       adult: "Purchases must be made by an adult.",
       region: "For now we sell only to readers in Canada outside Quebec. Your billing address needs to be in that area.",
+      regionQc: "For now we sell only to readers in Canada. Your billing address needs to be in Canada.",
       ship: "Printed books ship free within Canada; we mail them ourselves. The web edition code comes without a book.",
       help: "Questions? Reply to the email with your code.",
       ok: "Payment received. Your book code is on its way to the email you used at checkout. If it isn't there in a few minutes, check your spam folder.",
@@ -190,6 +207,10 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
   var products = [{ id: "print", available: false, price_label: null, ships: true },
                   { id: "web", available: false, price_label: null, ships: false }];
   var status = new URLSearchParams(location.search).get("status");
+  // 魁北克开放（后端 qc_open，R-120 12-01）：范围文字换成不含魁北克的版本、显示三语条款链接（法文一律显示）
+  var qcOpen = false;
+  var termsPath = null;        // 条款页（POSE_TACTICS_TERMS_PATH）：posecap-web 建好后才有，没有就不出链接
+  var taxExclusive = false;    // 开了 Stripe Tax（B4）：价格后加「+ 税」
 
   function render() {
     var t = T[lang];
@@ -199,6 +220,10 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
+    document.getElementById("region").textContent = qcOpen ? t.regionQc : t.region;
+    var terms = document.getElementById("terms");
+    terms.hidden = !termsPath;
+    if (termsPath) terms.querySelectorAll("a").forEach(function (a) { a.href = termsPath + a.getAttribute("data-anchor"); });
     var banner = document.getElementById("banner");
     banner.hidden = !(status === "success" || status === "cancel");
     banner.className = "banner " + (status === "success" ? "ok" : "warn");
@@ -212,14 +237,22 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = t[p.id + "Tag"];
       var h = document.createElement("h2"); h.textContent = t[p.id];
       var ul = document.createElement("ul");
-      t[p.id + "Li"].forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      // 纸质书预订（B1，pose-docs §6.1）：写最晚寄出日；过了日期自动改「付款后 N 天内寄出」、按钮回到「去付款」
+      var lis = t[p.id + "Li"].slice();
+      var pre = p.ships && p.available && p.preorder === true && p.ship_by;
+      if (p.ships && p.available && p.ship_by) {
+        var ymd = String(p.ship_by).split("-").map(Number);
+        lis.push(pre ? t.shipBy(t.date(ymd[0], ymd[1], ymd[2])) : t.shipDays(p.ship_days || 7));
+      }
+      lis.push(t.devices);  // 5 台设备（B8，pose-docs §6.3）：两张卡都写
+      lis.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
       var price = document.createElement("div");
       var priced = p.available && p.price_label;
       price.className = "price" + (priced ? "" : " pending");
-      price.textContent = priced ? p.price_label : t.pending;
+      price.textContent = priced ? p.price_label + (taxExclusive ? t.plusTax : "") : t.pending;
       var btn = document.createElement("button");
       btn.className = "buy"; btn.type = "button"; btn.id = "buy-" + p.id;
-      btn.textContent = t.buy; btn.disabled = !p.available;
+      btn.textContent = pre ? t.preorderBtn : t.buy; btn.disabled = !p.available;
       var err = document.createElement("p"); err.className = "err"; err.hidden = true;
       btn.addEventListener("click", function () { checkout(p.id, btn, err); });
       [tag, h, ul, price, btn, err].forEach(function (n) { card.appendChild(n); });
@@ -230,13 +263,13 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
   function checkout(id, btn, err) {
     var t = T[lang];
     if (PREVIEW) { err.textContent = t.preview; err.hidden = false; return; }
-    btn.disabled = true; btn.textContent = t.going; err.hidden = true;
+    btn.setAttribute("data-label", btn.textContent); btn.disabled = true; btn.textContent = t.going; err.hidden = true;
     fetch(API + "/book/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ product: id, locale: lang })
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) { if (!j.url) throw new Error("no url"); location.href = j.url; })
-      .catch(function () { btn.disabled = false; btn.textContent = t.buy; err.textContent = t.fail; err.hidden = false; });
+      .catch(function () { btn.disabled = false; btn.textContent = btn.getAttribute("data-label") || t.buy; err.textContent = t.fail; err.hidden = false; });
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
@@ -260,7 +293,9 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
         .then(function (e) { return String(e.verify_url || "").replace(/\/book\/verify\/?$/, ""); });
   apiReady.then(function (base) { API = base; return fetch(API + "/book/products"); }).then(function (r) { return r.ok ? r.json() : null; })
     // 后台报的环境与页面判断的不一致（正式页连到测试后台或反过来）⇒ 当作没开，不让买
-    .then(function (j) { if (j && Array.isArray(j.products) && j.env === ENV) { products = j.products; render(); } })
+    .then(function (j) { if (j && Array.isArray(j.products) && j.env === ENV) { products = j.products; qcOpen = j.qc_open === true;
+      termsPath = typeof j.terms_path === "string" && /^\/[\w\/.-]*$/.test(j.terms_path) ? j.terms_path : null;
+      taxExclusive = j.tax_exclusive === true; render(); } })
     .catch(function () {});
 })();
 </script>
