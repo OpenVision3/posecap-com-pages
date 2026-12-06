@@ -1,10 +1,35 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+</head><body>
+<script>/* 语言选择（R-130，产品负责人 12-05「1 选 A」只翻界面；约定 tactics-anim 和 tactics-court、tactics-book 12-05 直接定，键名按 Coordinator 改成 xsp-lang，和 beta 购买页第 6 版同一个键）：
+   1. 网址带 ?lang=zh|en：用它，存进 localStorage「xsp-lang」，再从地址栏去掉（转发链接不带着走）；
+   2. 存过的 xsp-lang；
+   3. 都没有：navigator.languages 第一个以 zh 开头 → zh，否则 en（默认跟浏览器还是默认中文，产品负责人未裁；改默认只改这一行）。
+   默认值不写进存储；正式 / beta 共用一个键（语言是偏好，不是测试凭据）。读写都包 try/catch。
+   结果：window.XSP_LANG、<html lang="zh-CN">；英文页先藏起来（xsp-en-wait），页面自己换完字再去掉，免得先闪一下中文。
+   放在页面最前面（<head> 里、第一个 <script>）。切换：链到 ?lang=zh / ?lang=en，整页重新载入。 */
+(function () {
+  var K = "xsp-lang", l = "", d = document.documentElement;
+  try {
+    var m = /[?&]lang=(zh|en)(?:&|$)/.exec(location.search);
+    if (m) {
+      l = m[1];
+      try { localStorage.setItem(K, l); } catch (e) {}
+      try { var u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    }
+  } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem(K); if (s === "zh" || s === "en") l = s; } catch (e) {} }
+  if (!l) { var a = []; try { a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]; } catch (e) {} l = /^zh/i.test(a[0] || "") ? "zh" : "en"; }
+  window.XSP_LANG = l;
+  d.lang = l === "en" ? "en" : "zh-CN";
+  if (l === "en") { d.classList.add("xsp-en-wait"); setTimeout(function () { d.classList.remove("xsp-en-wait"); }, 3000); }   // 换字的脚本出错也不会一直藏着
+})();
+</script>
 <title>想三拍｜羽毛球单打球路小手册</title>
 <link rel="canonical" href="https://posecap.com/book/v3/"><meta name="description" content="给学羽毛球的小球员和家长、教练。基础篇第 1–7 页，书和动画都能免费看。"><meta property="og:type" content="website"><meta property="og:url" content="https://posecap.com/book/v3/"><meta property="og:title" content="想三拍｜羽毛球单打球路小手册"><meta property="og:description" content="给学羽毛球的小球员和家长、教练。基础篇第 1–7 页，书和动画都能免费看。"><meta property="og:image" content="https://posecap.com/book/v3/share.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="想三拍 测试"><meta name="theme-color" content="#185943">
 <link rel="stylesheet" href="/book/fonts/fonts.css">
-</head><body>
 <style>
 /* 由 scripts/make_intro.py 生成：main 里的卡片占位换成 config/intro.yaml 的工具卡片，截图内嵌；左上二维码 = 这一页的地址（宽屏才显示）。
    版式：电脑一屏——左边球场绿竖栏（名字、目的、四步），右边工具卡。窄屏改成上下滚动 */
@@ -119,6 +144,7 @@ h1,h2{text-wrap:balance;margin:0}
 .status{grid-column:1/-1;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
 .status b{font-size:16px} .status p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .status .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+@media (max-width:480px){.status .cta{display:grid;grid-template-columns:auto 1fr;align-items:stretch}.status .cta>*{text-align:center}.status .cta [data-try]{grid-column:1/-1}.status .cta>*:only-child{grid-column:1/-1}}
 .sbtn{font:700 14px/1 var(--body);padding:9px 16px;border-radius:999px;border:1px solid var(--rule);background:var(--chip);color:var(--fg);cursor:pointer;text-decoration:none}
 .sbtn.main{background:var(--court);border-color:var(--court);color:#fff}
 .status .prices{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;font-size:13.5px}
@@ -134,14 +160,53 @@ h1,h2{text-wrap:balance;margin:0}
 .code-btn{background:#fff3d6;color:#3a2a00}
 a.code-btn{text-decoration:none;cursor:pointer}
 .step-link{color:#f5c533;text-underline-offset:3px}
+.tops{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;max-width:420px}
+.try-top{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:#f5c533;color:#16241e;font:700 16px/1.2 var(--body);text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.15);white-space:nowrap} .try-top:hover{background:#ffd23f}
+.try-top .t-on,.bc-on .try-top .t-new{display:none} .bc-on .try-top .t-on{display:inline}
+.tops .codes{gap:10px} .tops .codes .ath-btn{flex:1 1 0;min-width:0;justify-content:center;text-align:center;background:transparent;color:#ffe9a8;box-shadow:inset 0 0 0 1.5px #f5c533aa}
+.tops .codes .ath-btn:hover{background:#ffffff14}
+@media (min-width:1024px) and (orientation:landscape) and (max-height:860px){.side{padding-top:16px;padding-bottom:12px;gap:8px}.tops{gap:6px}.try-top{padding:8px 16px;font-size:15px}.side h1{font-size:19px;line-height:1.35}.side>p{font-size:14px;line-height:1.5}.side .steps li{font-size:13.5px;line-height:1.45}.side .steps{gap:3px}.tops .codes .ath-btn{padding-top:6px;padding-bottom:6px}}
+@media (min-width:1024px) and (orientation:landscape) and (max-height:920px){html[lang="en"] .side>p{font-size:13px;line-height:1.45}html[lang="en"] .steps li{font-size:13px;line-height:1.4}html[lang="en"] .brand-en{font-size:12px;margin-top:2px}html[lang="en"] .side h1{font-size:18px}html[lang="en"] .formula{font-size:13px;gap:4px}html[lang="en"] .formula span{padding:1px 8px}html[lang="en"] .formula i:last-child{font-size:12.5px}}
+@media (min-width:1024px) and (orientation:landscape) and (max-height:780px){html[lang="en"] .side{gap:6px}html[lang="en"] .side .steps{padding-top:8px}html[lang="en"] .phone{padding-top:8px}html[lang="en"] .side>p{line-height:1.4}html[lang="en"] .steps li{line-height:1.35}}
+@media (min-width:1024px) and (orientation:landscape) and (max-height:720px){.tops{gap:5px}.try-top{padding:6px 16px}.tops .codes .ath-btn{padding-top:5px;padding-bottom:5px}}
+
+:root{--mono:"JetBrains Mono","Noto Sans SC",ui-monospace,Menlo,monospace}   /* 卡片小标签「· 推荐先看」等用等宽体，JetBrains Mono 没有中文，原来掉到系统中文字体；补上站点的 Noto Sans SC（R-120 12-05 逐字核字体时查到） */
+.xsp-en-wait body{visibility:hidden}
+.lang-sw{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);box-shadow:var(--shadow);font:500 13px/1.2 var(--body);color:var(--muted)}
+.lang-sw a{color:var(--muted);text-decoration:none;padding:2px 2px} .lang-sw a:hover{color:var(--fg);text-decoration:underline}
+.lang-sw i{font-style:normal;opacity:.6}
+.side .note .priv-link{color:inherit;text-underline-offset:2px}
+html:not([lang="en"]) .lang-sw [data-l="zh"],html[lang="en"] .lang-sw [data-l="en"]{color:var(--fg);font-weight:700}
+@media (min-width:1024px) and (orientation:landscape){.tools{padding-top:max(56px,env(safe-area-inset-top,0px))}}
+/* 英文大字（R-130）：用界面英文字体 Nunito 700（子集只到 700；ZCOOL 是中文显示字体，没有拉丁字母）。产品负责人 12-05 看第 48 版「可以大一些」：
+   字号跟左栏标题区的宽度走（容器宽度单位 cqi）——「Think Three」约占 5.6 个字宽，加松鼠约 7 个，按 13cqi 一行正好排满；松鼠照中文 1.3 倍字高、排不下先缩 */
+html[lang="en"] .head>div{container-type:inline-size;flex:1 1 auto}   /* 容器要撑满标题区（容器不按内容算宽度）；只在英文，中文不动 */
+html[lang="en"] .brand{font-size:max(30px,min(13cqi,clamp(52px,4.4vw,72px)))}   /* 不超过同屏中文「想三拍」的字号（平板竖放左栏很宽，不封顶会比中文还大） */
+html[lang="en"] .brand span{font:700 1em/1.05 var(--body);letter-spacing:0}
+@media (min-width:1024px) and (max-width:1199px) and (orientation:landscape) and (max-height:860px){html[lang="en"] .formula i:last-child{display:none}}
+/* 英文矮屏：1024–1199 宽「every pattern」这半句会折到第二行，这一档不出（三个圆块本身就是写法） */
+html[lang="en"] .kicker{letter-spacing:.16em;font-size:14px}   /* 英文「BADMINTON SHOT PATTERNS」按中文的 .3em 字距，左栏窄时（1024 宽）折成两行 */
+html[lang="en"] .steps li{display:block} html[lang="en"] .steps b{margin-right:8px;font-size:18px}
+html[lang="en"] .side>p{font-size:14px;line-height:1.5} html[lang="en"] .side h1{font-size:20px;line-height:1.3}
+@media (max-width:1023px),(orientation:portrait){.side{padding-top:max(54px,env(safe-area-inset-top,0px))}}
+@media (min-width:1024px) and (max-width:1199px) and (orientation:landscape) and (max-height:860px){html[lang="en"] .side{gap:8px}}
+/* 英文界面字体 Nunito（R-130，产品负责人 12-05「界面英文字体也用B吧」，trishot 当面确认；posecap-web 站内托管 bf3d00a）：只在 html[lang=en] 时用；
+   不整份引站点 fonts.css（pose-platform 提醒：中文页会混进两种字体），只写 Nunito 这一条 @font-face——没用到就不下载，中文页不受影响。
+   拉丁字符子集，① → ★ 这类不在里面的字回落到原来的字体 */
+@font-face{font-family:"Nunito";src:url("/book/fonts/Nunito-latin-400-700.woff2") format("woff2-variations"),url("/book/fonts/Nunito-latin-400-700.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122}
+html[lang="en"]{--body:"Nunito","Noto Sans SC","PingFang SC",system-ui,sans-serif;--display:"Nunito","ZCOOL QingKe HuangYou","Noto Sans SC",sans-serif;--mono:"Nunito",system-ui,sans-serif}
+html[lang="en"] .ath-btn,html[lang="en"] .ath-box,html[lang="en"] .ath-arrow,html[lang="en"] body>div[role=dialog]:not(#athMask){font-family:"Nunito","Noto Sans SC","PingFang SC",system-ui,sans-serif!important}
+html[lang="en"] .tag{letter-spacing:.02em}
 </style>
 
+<nav class="lang-sw" aria-label="Language / 语言"><a href="?lang=zh" lang="zh" data-l="zh">中文</a><i aria-hidden="true">/</i><a href="?lang=en" lang="en" data-l="en">English</a></nav>
 <div class="app">
   <header class="side">
     <div class="head">
       <div>
         <div class="kicker">羽毛球球路</div>
-        <div class="brand"><span>想三拍</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 126 126" class="brand-ico" aria-hidden="true">
+        <div class="brand"><span lang="zh">想三拍</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 126 126" class="brand-ico" aria-hidden="true">
   <defs>
     <pattern id="lg-str" width="2.4" height="2.4" patternUnits="userSpaceOnUse">
       <path d="M0 0H2.4M0 0V2.4" stroke="#e9efe9" stroke-width=".45"/>
@@ -186,7 +251,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
       </div>
       
     </div>
-    <div class="codes"><button class="ath-btn code-btn" data-bookcode-btn type="button" onclick="window.BookCode&&BookCode.open()">🔑 输入书码</button> <a class="ath-btn code-btn" data-buy hidden>🛒 买书</a></div>
+    <div class="tops"><a class="try-top" data-try href="../game/"><span class="t-new">免费试练</span><span class="t-on">闯关</span></a><div class="codes"><button class="ath-btn code-btn" data-bookcode-btn type="button" onclick="window.BookCode&&BookCode.open()">🔑 输入书码</button> <a class="ath-btn code-btn" data-buy hidden>🛒 买书码</a></div></div>
     <h1>出手之前，先把这三拍想好</h1>
     <p>会打球的孩子很多，会想球的不多。教小球员出手前多想两拍：我打过去，对手会回哪，我下一拍怎么接。书上看到第几页，动画、闯关就练第几页。</p>
     <div class="formula" aria-label="球路的写法：我，对手，我">
@@ -199,7 +264,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
       <li><b>④ 打</b><span>比赛时用<a class="step-link" href="/book/beta/courtside/">场边打点</a>记比分，赛后剪出精简版看回放</span></li>
     </ol>
     <div class="phone"><figure class="qr"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iMjdtbSIgaGVpZ2h0PSIyN21tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAyNyAyNyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMSwxSDJWMkgxek0yLDFIM1YySDJ6TTMsMUg0VjJIM3pNNCwxSDVWMkg0ek01LDFINlYySDV6TTYsMUg3VjJINnpNNywxSDhWMkg3ek05LDFIMTBWMkg5ek0xMiwxSDEzVjJIMTJ6TTEzLDFIMTRWMkgxM3pNMTUsMUgxNlYySDE1ek0xOSwxSDIwVjJIMTl6TTIwLDFIMjFWMkgyMHpNMjEsMUgyMlYySDIxek0yMiwxSDIzVjJIMjJ6TTIzLDFIMjRWMkgyM3pNMjQsMUgyNVYySDI0ek0yNSwxSDI2VjJIMjV6TTEsMkgyVjNIMXpNNywySDhWM0g3ek05LDJIMTBWM0g5ek0xNywySDE4VjNIMTd6TTE5LDJIMjBWM0gxOXpNMjUsMkgyNlYzSDI1ek0xLDNIMlY0SDF6TTMsM0g0VjRIM3pNNCwzSDVWNEg0ek01LDNINlY0SDV6TTcsM0g4VjRIN3pNOSwzSDEwVjRIOXpNMTAsM0gxMVY0SDEwek0xNCwzSDE1VjRIMTR6TTE1LDNIMTZWNEgxNXpNMTcsM0gxOFY0SDE3ek0xOSwzSDIwVjRIMTl6TTIxLDNIMjJWNEgyMXpNMjIsM0gyM1Y0SDIyek0yMywzSDI0VjRIMjN6TTI1LDNIMjZWNEgyNXpNMSw0SDJWNUgxek0zLDRINFY1SDN6TTQsNEg1VjVINHpNNSw0SDZWNUg1ek03LDRIOFY1SDd6TTEyLDRIMTNWNUgxMnpNMTMsNEgxNFY1SDEzek0xNCw0SDE1VjVIMTR6TTE3LDRIMThWNUgxN3pNMTksNEgyMFY1SDE5ek0yMSw0SDIyVjVIMjF6TTIyLDRIMjNWNUgyMnpNMjMsNEgyNFY1SDIzek0yNSw0SDI2VjVIMjV6TTEsNUgyVjZIMXpNMyw1SDRWNkgzek00LDVINVY2SDR6TTUsNUg2VjZINXpNNyw1SDhWNkg3ek05LDVIMTBWNkg5ek0xMSw1SDEyVjZIMTF6TTEyLDVIMTNWNkgxMnpNMTQsNUgxNVY2SDE0ek0xNSw1SDE2VjZIMTV6TTE3LDVIMThWNkgxN3pNMTksNUgyMFY2SDE5ek0yMSw1SDIyVjZIMjF6TTIyLDVIMjNWNkgyMnpNMjMsNUgyNFY2SDIzek0yNSw1SDI2VjZIMjV6TTEsNkgyVjdIMXpNNyw2SDhWN0g3ek0xMCw2SDExVjdIMTB6TTE1LDZIMTZWN0gxNXpNMTcsNkgxOFY3SDE3ek0xOSw2SDIwVjdIMTl6TTI1LDZIMjZWN0gyNXpNMSw3SDJWOEgxek0yLDdIM1Y4SDJ6TTMsN0g0VjhIM3pNNCw3SDVWOEg0ek01LDdINlY4SDV6TTYsN0g3VjhINnpNNyw3SDhWOEg3ek05LDdIMTBWOEg5ek0xMSw3SDEyVjhIMTF6TTEzLDdIMTRWOEgxM3pNMTUsN0gxNlY4SDE1ek0xNyw3SDE4VjhIMTd6TTE5LDdIMjBWOEgxOXpNMjAsN0gyMVY4SDIwek0yMSw3SDIyVjhIMjF6TTIyLDdIMjNWOEgyMnpNMjMsN0gyNFY4SDIzek0yNCw3SDI1VjhIMjR6TTI1LDdIMjZWOEgyNXpNMTAsOEgxMVY5SDEwek0xMSw4SDEyVjlIMTF6TTEyLDhIMTNWOUgxMnpNMTMsOEgxNFY5SDEzek0xNCw4SDE1VjlIMTR6TTE2LDhIMTdWOUgxNnpNMTcsOEgxOFY5SDE3ek0xLDlIMlYxMEgxek00LDlINVYxMEg0ek01LDlINlYxMEg1ek02LDlIN1YxMEg2ek03LDlIOFYxMEg3ek04LDlIOVYxMEg4ek05LDlIMTBWMTBIOXpNMTIsOUgxM1YxMEgxMnpNMTMsOUgxNFYxMEgxM3pNMTcsOUgxOFYxMEgxN3pNMTgsOUgxOVYxMEgxOHpNMjEsOUgyMlYxMEgyMXpNMjMsOUgyNFYxMEgyM3pNMjQsOUgyNVYxMEgyNHpNMjUsOUgyNlYxMEgyNXpNMywxMEg0VjExSDN6TTQsMTBINVYxMUg0ek01LDEwSDZWMTFINXpNMTEsMTBIMTJWMTFIMTF6TTE0LDEwSDE1VjExSDE0ek0xNSwxMEgxNlYxMUgxNXpNMTYsMTBIMTdWMTFIMTZ6TTE3LDEwSDE4VjExSDE3ek0yMCwxMEgyMVYxMUgyMHpNMjEsMTBIMjJWMTFIMjF6TTIyLDEwSDIzVjExSDIyek0yMywxMEgyNFYxMUgyM3pNMjQsMTBIMjVWMTFIMjR6TTEsMTFIMlYxMkgxek0zLDExSDRWMTJIM3pNNiwxMUg3VjEySDZ6TTcsMTFIOFYxMkg3ek04LDExSDlWMTJIOHpNOSwxMUgxMFYxMkg5ek0xMCwxMUgxMVYxMkgxMHpNMTIsMTFIMTNWMTJIMTJ6TTEzLDExSDE0VjEySDEzek0xNCwxMUgxNVYxMkgxNHpNMTYsMTFIMTdWMTJIMTZ6TTIxLDExSDIyVjEySDIxek0yMiwxMUgyM1YxMkgyMnpNMjUsMTFIMjZWMTJIMjV6TTEsMTJIMlYxM0gxek0zLDEySDRWMTNIM3pNNSwxMkg2VjEzSDV6TTEwLDEySDExVjEzSDEwek0xNSwxMkgxNlYxM0gxNXpNMTcsMTJIMThWMTNIMTd6TTIyLDEySDIzVjEzSDIyek0yMywxMkgyNFYxM0gyM3pNMjQsMTJIMjVWMTNIMjR6TTI1LDEySDI2VjEzSDI1ek00LDEzSDVWMTRINHpNNywxM0g4VjE0SDd6TTksMTNIMTBWMTRIOXpNMTIsMTNIMTNWMTRIMTJ6TTEzLDEzSDE0VjE0SDEzek0xNiwxM0gxN1YxNEgxNnpNMTksMTNIMjBWMTRIMTl6TTI1LDEzSDI2VjE0SDI1ek0xLDE0SDJWMTVIMXpNMiwxNEgzVjE1SDJ6TTUsMTRINlYxNUg1ek04LDE0SDlWMTVIOHpNOSwxNEgxMFYxNUg5ek0xMCwxNEgxMVYxNUgxMHpNMTEsMTRIMTJWMTVIMTF6TTE0LDE0SDE1VjE1SDE0ek0xNSwxNEgxNlYxNUgxNXpNMTYsMTRIMTdWMTVIMTZ6TTE3LDE0SDE4VjE1SDE3ek0xOCwxNEgxOVYxNUgxOHpNMjEsMTRIMjJWMTVIMjF6TTI0LDE0SDI1VjE1SDI0ek0xLDE1SDJWMTZIMXpNMiwxNUgzVjE2SDJ6TTYsMTVIN1YxNkg2ek03LDE1SDhWMTZIN3pNMTIsMTVIMTNWMTZIMTJ6TTEzLDE1SDE0VjE2SDEzek0xNiwxNUgxN1YxNkgxNnpNMTksMTVIMjBWMTZIMTl6TTIxLDE1SDIyVjE2SDIxek0yMiwxNUgyM1YxNkgyMnpNMjMsMTVIMjRWMTZIMjN6TTI0LDE1SDI1VjE2SDI0ek0yNSwxNUgyNlYxNkgyNXpNMSwxNkgyVjE3SDF6TTMsMTZINFYxN0gzek00LDE2SDVWMTdINHpNNSwxNkg2VjE3SDV6TTYsMTZIN1YxN0g2ek04LDE2SDlWMTdIOHpNMTAsMTZIMTFWMTdIMTB6TTExLDE2SDEyVjE3SDExek0xMiwxNkgxM1YxN0gxMnpNMTUsMTZIMTZWMTdIMTV6TTE3LDE2SDE4VjE3SDE3ek0xOCwxNkgxOVYxN0gxOHpNMjAsMTZIMjFWMTdIMjB6TTIyLDE2SDIzVjE3SDIyek0yMywxNkgyNFYxN0gyM3pNMjUsMTZIMjZWMTdIMjV6TTEsMTdIMlYxOEgxek03LDE3SDhWMThIN3pNOCwxN0g5VjE4SDh6TTksMTdIMTBWMThIOXpNMTEsMTdIMTJWMThIMTF6TTEzLDE3SDE0VjE4SDEzek0xNCwxN0gxNVYxOEgxNHpNMTYsMTdIMTdWMThIMTZ6TTE3LDE3SDE4VjE4SDE3ek0xOCwxN0gxOVYxOEgxOHpNMTksMTdIMjBWMThIMTl6TTIwLDE3SDIxVjE4SDIwek0yMSwxN0gyMlYxOEgyMXpNMjMsMTdIMjRWMThIMjN6TTI0LDE3SDI1VjE4SDI0ek05LDE4SDEwVjE5SDl6TTEwLDE4SDExVjE5SDEwek0xMiwxOEgxM1YxOUgxMnpNMTMsMThIMTRWMTlIMTN6TTE0LDE4SDE1VjE5SDE0ek0xNywxOEgxOFYxOUgxN3pNMjEsMThIMjJWMTlIMjF6TTIzLDE4SDI0VjE5SDIzek0yNCwxOEgyNVYxOUgyNHpNMSwxOUgyVjIwSDF6TTIsMTlIM1YyMEgyek0zLDE5SDRWMjBIM3pNNCwxOUg1VjIwSDR6TTUsMTlINlYyMEg1ek02LDE5SDdWMjBINnpNNywxOUg4VjIwSDd6TTksMTlIMTBWMjBIOXpNMTIsMTlIMTNWMjBIMTJ6TTE3LDE5SDE4VjIwSDE3ek0xOSwxOUgyMFYyMEgxOXpNMjEsMTlIMjJWMjBIMjF6TTI1LDE5SDI2VjIwSDI1ek0xLDIwSDJWMjFIMXpNNywyMEg4VjIxSDd6TTksMjBIMTBWMjFIOXpNMTAsMjBIMTFWMjFIMTB6TTExLDIwSDEyVjIxSDExek0xMiwyMEgxM1YyMUgxMnpNMTQsMjBIMTVWMjFIMTR6TTE2LDIwSDE3VjIxSDE2ek0xNywyMEgxOFYyMUgxN3pNMjEsMjBIMjJWMjFIMjF6TTI0LDIwSDI1VjIxSDI0ek0yNSwyMEgyNlYyMUgyNXpNMSwyMUgyVjIySDF6TTMsMjFINFYyMkgzek00LDIxSDVWMjJINHpNNSwyMUg2VjIySDV6TTcsMjFIOFYyMkg3ek05LDIxSDEwVjIySDl6TTEwLDIxSDExVjIySDEwek0xMiwyMUgxM1YyMkgxMnpNMTMsMjFIMTRWMjJIMTN6TTE1LDIxSDE2VjIySDE1ek0xNiwyMUgxN1YyMkgxNnpNMTcsMjFIMThWMjJIMTd6TTE4LDIxSDE5VjIySDE4ek0xOSwyMUgyMFYyMkgxOXpNMjAsMjFIMjFWMjJIMjB6TTIxLDIxSDIyVjIySDIxek0xLDIySDJWMjNIMXpNMywyMkg0VjIzSDN6TTQsMjJINVYyM0g0ek01LDIySDZWMjNINXpNNywyMkg4VjIzSDd6TTksMjJIMTBWMjNIOXpNMTAsMjJIMTFWMjNIMTB6TTExLDIySDEyVjIzSDExek0xMiwyMkgxM1YyM0gxMnpNMTMsMjJIMTRWMjNIMTN6TTE0LDIySDE1VjIzSDE0ek0xNSwyMkgxNlYyM0gxNXpNMTYsMjJIMTdWMjNIMTZ6TTE4LDIySDE5VjIzSDE4ek0xOSwyMkgyMFYyM0gxOXpNMjQsMjJIMjVWMjNIMjR6TTI1LDIySDI2VjIzSDI1ek0xLDIzSDJWMjRIMXpNMywyM0g0VjI0SDN6TTQsMjNINVYyNEg0ek01LDIzSDZWMjRINXpNNywyM0g4VjI0SDd6TTExLDIzSDEyVjI0SDExek0xMiwyM0gxM1YyNEgxMnpNMTQsMjNIMTVWMjRIMTR6TTE2LDIzSDE3VjI0SDE2ek0xOCwyM0gxOVYyNEgxOHpNMjEsMjNIMjJWMjRIMjF6TTIyLDIzSDIzVjI0SDIyek0yMywyM0gyNFYyNEgyM3pNMjQsMjNIMjVWMjRIMjR6TTI1LDIzSDI2VjI0SDI1ek0xLDI0SDJWMjVIMXpNNywyNEg4VjI1SDd6TTEzLDI0SDE0VjI1SDEzek0xNSwyNEgxNlYyNUgxNXpNMTksMjRIMjBWMjVIMTl6TTIwLDI0SDIxVjI1SDIwek0yMSwyNEgyMlYyNUgyMXpNMjMsMjRIMjRWMjVIMjN6TTI0LDI0SDI1VjI1SDI0ek0yNSwyNEgyNlYyNUgyNXpNMSwyNUgyVjI2SDF6TTIsMjVIM1YyNkgyek0zLDI1SDRWMjZIM3pNNCwyNUg1VjI2SDR6TTUsMjVINlYyNkg1ek02LDI1SDdWMjZINnpNNywyNUg4VjI2SDd6TTksMjVIMTBWMjZIOXpNMTEsMjVIMTJWMjZIMTF6TTEzLDI1SDE0VjI2SDEzek0xNywyNUgxOFYyNkgxN3pNMTksMjVIMjBWMjZIMTl6TTIyLDI1SDIzVjI2SDIyek0yNSwyNUgyNlYyNkgyNXoiIGlkPSJxci1wYXRoIiBmaWxsPSIjMDAwMDAwIiBmaWxsLW9wYWNpdHk9IjEiIGZpbGwtcnVsZT0ibm9uemVybyIgc3Ryb2tlPSJub25lIiAvPjwvc3ZnPg==" alt="二维码：用微信扫一扫打开这一页"><figcaption>微信扫一扫</figcaption></figure><div class="ph-r"><button class="ath-btn" data-ath type="button">📲 放到手机桌面</button><p class="privacy">闯关进度、场边打点的记录和视频只存在你自己的设备上，请记得备份。</p></div></div>
-    <div class="note">© 2026 Luke · 保留所有权利<br>由 PoseCap 出品</div>
+    <div class="note">© 2026 Luke · 保留所有权利<br>由 PoseCap 出品<span class="sep"> · </span><a class="priv-link" href="/book/privacy/#zh" data-en-href="/book/privacy/#en">隐私说明</a></div>
   </header>
 
   <main class="tools" aria-label="全部工具">
@@ -235,7 +300,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
         <div class="chips"><span>家长手机上用</span><span>整场带比分视频</span><span>回合数据</span></div>
         <ul class="locks"><li><span>记分和整场比赛视频</span><b class="pill p-free">免费</b></li><li><span>＋ 自动挑的分连着放、导出 ★ 和合集</span><b class="pill p-pro">Pro</b></li></ul></div>
     </a>
-    <section class="status" aria-live="polite"><div class="st-new"><b>先看看，再决定</b><p>基础篇、闯关 1–3 级、场边打点都免费。买书解锁全部内容。</p><div class="cta"><a class="sbtn main" data-buy hidden>买书</a><button class="sbtn" type="button" onclick="window.BookCode&&BookCode.open()">我有书码</button></div></div><div class="st-book"><b>✓ 内容已全部解锁</b><p>书、动画、闯关的全部内容，这台设备上都能用。</p></div></section>
+    <section class="status" aria-live="polite"><div class="st-new"><b>先看看，再决定</b><p>基础篇、闯关 1–3 级、场边打点都免费。买书码解锁全部内容。</p><div class="cta"><a class="sbtn main" data-buy hidden>买书码</a><button class="sbtn" type="button" onclick="window.BookCode&&BookCode.open()">我有书码</button></div></div><div class="st-book"><b>✓ 内容已全部解锁</b><p>书、动画、闯关的全部内容，这台设备上都能用。</p></div></section>
   </main>
 </div>
 
@@ -259,6 +324,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
 .ath-box .k svg{width:16px;height:16px}
 .ath-box .go{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;padding:12px;background:#2F7FD9;color:#fff;font:800 16px/1 inherit;cursor:pointer}
 .ath-box [hidden]{display:none!important}
+.ath-box button{font-family:inherit}   /* .go / .close 的 font 简写里写了 inherit，整条不生效，按钮掉回浏览器默认字体（Arial / 系统字）；这里补上跟随说明框的字体（R-120 12-05 逐字核字体时查到） */
 .ath-box .msg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#FFF3D6;color:#7a4b00;font-size:14px}
 .ath-box .close{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:10px;background:#E7EEF8;color:#2F7FD9;font:700 15px/1 inherit;cursor:pointer}
 .ath-arrow{position:fixed;right:14px;top:6px;z-index:51;display:none;flex-direction:column;align-items:flex-end;color:#fff;font:800 15px/1.4 "Noto Sans SC",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none}
@@ -295,11 +361,25 @@ a.code-btn{text-decoration:none;cursor:pointer}
     pc: { sub: "这是在电脑上。手机上用浏览器打开这一页，再点这个按钮，就能放到手机桌面。",
           steps: ['电脑上可以按 <span class="k">Ctrl</span> / <span class="k">⌘</span> + <span class="k">D</span> 收藏', 'Chrome / Edge 地址栏右边有个「安装」图标，点了就像一个软件，从开始菜单 / 程序坞打开'] },
   };
+  /* 英文（R-130）：页面 <html lang> 以 en 开头就用这一套（入口页由 scripts/lang.js 定语言）；没接英文的页面照旧中文 */
+  const EN = /^en/i.test(document.documentElement.lang || "");
+  const STEPS_EN = {
+    wx: { sub: "Pages opened inside WeChat can't be added to the home screen. Open it in your phone's browser first.",
+          steps: ['Tap <span class="k">···</span> at the top right',
+                  isIOS || q === "wx" ? 'Choose "Open in Safari" (on Android: "Open in browser")' : 'Choose "Open in browser" (on iPhone: "Open in Safari")',
+                  'In the browser, tap "Add to home screen" again and follow the steps'], arrow: true },
+    ios: { sub: "Open it in Safari (Chrome works too, same steps).",
+           steps: [`Tap the Share button ${SHARE} at the bottom of the screen (top on iPad)`, 'Scroll down and tap "Add to Home Screen"', 'Tap "Add" at the top right. Think Three is now on your home screen'] },
+    android: { sub: "Open it in Chrome or your phone's own browser.",
+               steps: ['Tap the menu <span class="k">⋮</span> at the top right (bottom in some browsers)', 'Tap "Add to Home screen" or "Install app"', 'Tap "Add". Think Three is now on your home screen'] },
+    pc: { sub: "You're on a computer. Open this page in your phone's browser and tap this button there to add it to your home screen.",
+          steps: ['On a computer, press <span class="k">Ctrl</span> / <span class="k">⌘</span> + <span class="k">D</span> to bookmark it', 'In Chrome / Edge, click the "Install" icon at the right of the address bar to open it like an app'] },
+  };
   let deferred = null;   // 安卓 Chrome：浏览器允许时直接弹「安装」
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; });
   const $ = (id) => document.getElementById(id);
   function open() {
-    const s = STEPS[kind] || STEPS.pc;
+    const S = EN ? STEPS_EN : STEPS, s = S[kind] || S.pc;
     $("athSub").textContent = s.sub;
     $("athSteps").innerHTML = s.steps.map((t, i) => `<li><b>${i + 1}</b><span>${t}</span></li>`).join("");
     $("athGo").hidden = !(deferred && kind !== "wx"); $("athMsg").hidden = true;
@@ -311,7 +391,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
   /* 一键安装：浏览器报过「能装」才有这个按钮；可有的浏览器（试用者 2026-11-03 实测）点了不弹框也不报错——
      2 秒内没有回音、或者报错，就换成文字提示，照上面的步骤在菜单里加 */
   function manual() { $("athGo").hidden = true; const m = $("athMsg"); m.hidden = false;
-    m.textContent = "这个浏览器没弹出安装框：照上面 1、2、3 步，在浏览器菜单里点「添加到主屏幕」。"; }
+    m.textContent = EN ? 'This browser didn\'t show an install box. Follow steps 1–3 above and tap "Add to Home screen" in the browser menu.' : "这个浏览器没弹出安装框：照上面 1、2、3 步，在浏览器菜单里点「添加到主屏幕」。"; }
   $("athGo").onclick = async () => {
     const e = deferred; if (!e) return manual();
     let answered = false; const t = setTimeout(() => { if (!answered) manual(); }, 2000);
@@ -365,7 +445,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
      计时只在第一次成功激活时开始（服务端定 exp）：选魁北克被拦、输错码都不写凭据，本模块不在本机自己算起算日；不设兑换截止日。
      测试码（审查稿 / 本机）的本机凭据按 3 年算，日期和上线版一个样子。 */
 (function () {
-  const BOOKCODE_VERSION = "14";   // 两边打包时核对是不是同一版：改了接口或行为就加一
+  const BOOKCODE_VERSION = "15";   // 两边打包时核对是不是同一版：改了接口或行为就加一
   const TX = {   // 文案兜底（以配置 texts 为准；键名同 tactics-book docs/book/v3.0/bookcode_copy.md 第 5 节）
     title: "输入书码", lead: "", placeholder: "", go: "解锁", cancel: "取消", ok: "已解锁。", ok_nodate: "已解锁。",
     invalid: "这个书码不对，请再核对一下。", revoked: "这个书码已停用。", rate_limited: "输错太多次了，请稍后再试。", unavailable: "现在验不了书码，请稍后再试。",
@@ -373,6 +453,28 @@ a.code-btn{text-decoration:none;cursor:pointer}
     not_open: "输入书码的地方还没开放，开放以后就在这里输入。", network: "连不上验码服务，请检查网络后再试。", badge: "已解锁", btn: "🔑 输入书码", btn_on: "🔑 已解锁", empty: "先输入书码",
     checking: "正在核对……", term_draft: "", buy_soon: "购买即将开放。", title_on: "书码", close: "关闭",   // title_on / close：第 13 版已解锁时框的标题和按钮（配置 texts 没给就用这里）
   };
+  /* 第 15 版：英文（R-130，产品负责人 12-05「1 选 A」只翻界面，Coordinator 按默认：模块内置英文兜底 TX_EN，tactics-ai 以后在配置 texts_en 覆盖）。
+     用哪种语言跟页面走：<html lang> 以 en 开头就出英文（页面按 xsp_lang 定好再设 lang；没接英文的页面照旧中文，框不会单独变英文）。
+     have_text / buy_text / pro_text / term_text / term_pro_text 英文也走 texts_en（同名键）；英文缺了照出中文，不悄悄去掉（条款类不能漏）。 */
+  const TX_EN = {
+    title: "Enter book code", lead: "Enter it once and the flipbook, animations and challenge levels all work on this device.", placeholder: "e.g. ABCD-EFGH-JKLM",
+    go: "Unlock", cancel: "Cancel", ok: "Unlocked.", ok_nodate: "Unlocked.",
+    invalid: "That code doesn't look right. Please check it and try again.", revoked: "This book code has been deactivated.",
+    rate_limited: "Too many tries. Please wait a little and try again.", unavailable: "Book codes can't be checked right now. Please try again later.",
+    region_not_available: "For now, book codes can only be used in Canada (outside Quebec).",
+    province_title: "Choose your province or territory", province_prompt: "Choose once, the first time you use this code. Other devices won't ask again.",
+    devices_left: "This code can be used on {left} more device(s).", expired: "This book code expired on {date}.",
+    device_limit: "This book code is already used on {n} devices and can't be added to another one.",
+    devices: "One book code works on up to {n} devices. Each browser counts: two browsers on one phone count as two, and entering the code again after clearing site data uses one more.",
+    reset: "All devices used up? Email us and we can reset them: {email}",
+    not_open: "Book code entry isn't open yet. When it opens, you'll enter your code here.", network: "Can't reach the code check. Please check your connection and try again.",
+    badge: "Unlocked", btn: "🔑 Enter book code", btn_on: "🔑 Unlocked", empty: "Enter your book code first.", checking: "Checking…", term_draft: "",
+    buy_soon: "Buying opens soon.", title_on: "Book code", close: "Close",
+    have_text: "Already have a book code? Enter it here.", buy_text: "Don't have one? Buy it at posecap.com.",
+  };
+  const PROV_EN = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia",
+    NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon", OUTSIDE: "Outside Canada" };
+  const isEn = () => { try { return /^en/i.test(document.documentElement.lang || ""); } catch (e) { return false; } };
   const ENV = (() => { try { const h = location.hostname.replace(/^www\./, ""), beta = /^\/book\/beta(\/|$)/.test(location.pathname);
     return h === "posecap.com" ? (beta ? "beta" : "prod") : "test"; } catch (e) { return "test"; } })();   // 出错落在测试那一侧
   const envKey = (k) => (ENV === "prod" ? k : k + "_beta");
@@ -389,10 +491,12 @@ a.code-btn{text-decoration:none;cursor:pointer}
       if (st && /^prod/i.test(String(st.env || ""))) return; } catch (x) { /* 问不到 status 不拦：验码时后台自己会拒 */ }
     C.verify_url = v; C.buy_url = b;
   }).catch(() => {});
-  const texts = Object.assign({}, TX, RAW.texts || RAW.text || {});
-  const T = (k, date) => String(texts[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
+  const RAW_EN = RAW.texts_en || {};
+  const texts = () => isEn() ? Object.assign({}, TX_EN, RAW_EN) : Object.assign({}, TX, RAW.texts || RAW.text || {});
+  const CT = (k) => (isEn() && (RAW_EN[k] || TX_EN[k])) || C[k] || "";   // 配置里的整句（have_text 等）：英文先 texts_en、再内置英文；都没有（Pro、期限句）照出中文
+  const T = (k, date) => String(texts()[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
   // 第 14 版：带到期日的状态文字；日期拿不到就把「，有效期到 」「 · 到 」这类空半句去掉（不留空的「到」）
-  const Td = (k, date) => date ? T(k, date) : T(k, "").replace(/\s*[，,·]?\s*(有效期)?(到|至)\s*(为止)?\s*(?=[。.]?$)/, "");
+  const Td = (k, date) => date ? T(k, date) : T(k, "").replace(/\s*[，,·]?\s*(有效期)?(到|至)\s*(为止)?\s*(?=[。.]?$)/, "").replace(/,?\s*(valid\s+)?(until|through)\s*(?=\.?$)/i, "");
   const subs = [];
   function read() { try { return JSON.parse(localStorage.getItem(C.storage_key) || "null"); } catch (e) { return null; } }
   function write(v) { try { localStorage.setItem(C.storage_key, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -503,19 +607,20 @@ a.code-btn{text-decoration:none;cursor:pointer}
     if (inf) { q("h").textContent = "🔑 " + T("title_on"); q("x").textContent = T("close"); box.setAttribute("aria-label", T("title_on")); }
     for (const k of ["i", "ok", "b", "t", "m"]) q(k).style.display = inf ? "none" : "";
     q("why").textContent = inf ? Td("badge", localDay(inf.expires_at)) : (opt.reason || "");   // 第 14 版：badge 带 {date} 时写到期日（合规结论后改回）；到期提示 expired 照旧带日期
-    q("have").textContent = inf ? "" : C.have_text; q("r").textContent = T("lead"); q("dev").textContent = T("devices");
+    q("have").textContent = inf ? "" : CT("have_text"); q("r").textContent = T("lead"); q("dev").textContent = T("devices");
     q("m").textContent = ""; q("i").value = ""; q("prov").style.display = "none";
-    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");   // 省份表以配置为准
+    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${(isEn() && PROV_EN[k]) || v}</option>`).join("");   // 省份表以配置为准
     const b = q("b"); b.textContent = "";
+    const buyText = CT("buy_text");
     if (C.buy_url) {   // 只把句子里的网址那几个字做成链接（产品负责人 11-16「这个能加上链接吗」）；新窗口打开，闯关里点了不丢进度。句子里找不到网址就整句做链接
       let host = ""; try { host = new URL(C.buy_url).hostname.replace(/^www\./, ""); } catch (e) {}
-      const k = host ? C.buy_text.indexOf(host) : -1, lk = k >= 0 ? host : C.buy_text, at = k >= 0 ? k : 0;
+      const k = host ? buyText.indexOf(host) : -1, lk = k >= 0 ? host : buyText, at = k >= 0 ? k : 0;
       const a = document.createElement("a"); a.href = C.buy_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = lk; a.style.color = "#c25a12"; a.style.textDecoration = "underline";
-      b.append(C.buy_text.slice(0, at), a, C.buy_text.slice(at + lk.length));
+      b.append(buyText.slice(0, at), a, buyText.slice(at + lk.length));
     }
     else if (ENV === "beta") b.textContent = T("buy_soon");   // beta 读不到测试支付地址：购买「即将开放」
-    else if (C.buy_text) b.textContent = C.buy_text;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
-    q("t").textContent = [C.pro_text, C.term_text, C.term_pro_text].filter(Boolean).join("　");   // Pro 那句、期限句、「订阅 Pro 不会延长或暂停书码的 3 年。」：配置给了才出（第 14 版加第三句）
+    else if (buyText) b.textContent = buyText;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
+    q("t").textContent = [C.pro_text && CT("pro_text"), C.term_text && CT("term_text"), C.term_pro_text && CT("term_pro_text")].filter(Boolean).join(isEn() ? " " : "　");   // Pro 那句、期限句、「订阅 Pro 不会延长或暂停书码的 3 年。」：配置给了才出（第 14 版加第三句）
     box.style.display = "flex"; setTimeout(() => (inf ? q("x") : q("i")).focus(), 30);
   }
   /* 第 12 版：页面上带 data-bookcode-btn 的入口按钮跟着状态换字——没解锁「🔑 输入书码」，解锁后「🔑 已解锁」（点开是同一个框；第 13 版起已解锁时只看状态、不能输码）。
@@ -526,7 +631,7 @@ a.code-btn{text-decoration:none;cursor:pointer}
   window.BookCode = { version: BOOKCODE_VERSION, unlocked, info, open, onChange: (f) => subs.push(f), submit,
     pageOpen, levelOpen, isFreePage, isFreeLevel, cfg: C, env: ENV, key: envKey, label: btnLabel, paint: paintBtns };   // label() / paint()：入口按钮的字（第 12 版）   // env / key(k)：闯关存档等按同一条判定分开正式和测试（第 11 版）
 })();
-</script><script>(function(){function p(){var on=!!(window.BookCode&&BookCode.unlocked());document.documentElement.classList.toggle("bc-on",on);}p();if(window.BookCode)BookCode.onChange(p);})();</script><script>(function(){var B=[].slice.call(document.querySelectorAll("[data-buy]"));if(!B.length)return;var env=window.BookCode&&BookCode.env||"test",soon="购买即将开放。";function show(u,nw){B.forEach(function(b){b.hidden=false;if(u){b.href=u;b.removeAttribute("role");if(nw){b.target="_blank";b.rel="noopener";}}else{b.removeAttribute("href");b.setAttribute("role","button");b.tabIndex=0;b.onclick=function(ev){ev.preventDefault();toast();};}});}var tt;function toast(){var d=document.getElementById("buy-toast");if(!d){d=document.createElement("div");d.id="buy-toast";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;background:#16241e;color:#fff;font:600 14px/1.4 var(--body,sans-serif);box-shadow:0 6px 16px #0004";document.body.appendChild(d);}d.textContent=soon;d.hidden=false;clearTimeout(tt);tt=setTimeout(function(){d.hidden=true;},2500);}if(env==="prod"){var p="";if(p)show(p);return;}if(env!=="beta"){show("",true);return;}fetch("/book/beta/_env.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{};}).then(function(e){show(String(e&&e.buy_url||""));},function(){show("");});})();</script><script>(function(){function chk(){if(location.hash!=="#enter-code")return;try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}if(window.BookCode)BookCode.open();}window.addEventListener("hashchange",chk);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",chk);else chk();})();</script>
+</script><script>(function(){function p(){var on=!!(window.BookCode&&BookCode.unlocked());document.documentElement.classList.toggle("bc-on",on);}p();if(window.BookCode)BookCode.onChange(p);})();</script><script>(function(){var B=[].slice.call(document.querySelectorAll("[data-buy]"));if(!B.length)return;var env=window.BookCode&&BookCode.env||"test",soon=window.XSP_LANG==="en"?"Buying opens soon.":"购买即将开放。";function show(u,nw){B.forEach(function(b){b.hidden=false;if(u){b.href=u;b.removeAttribute("role");if(nw){b.target="_blank";b.rel="noopener";}}else{b.removeAttribute("href");b.setAttribute("role","button");b.tabIndex=0;b.onclick=function(ev){ev.preventDefault();toast();};}});}var tt;function toast(){var d=document.getElementById("buy-toast");if(!d){d=document.createElement("div");d.id="buy-toast";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:99;max-width:calc(100vw - 32px);padding:10px 18px;border-radius:999px;background:#16241e;color:#fff;font:600 14px/1.4 var(--body,sans-serif);box-shadow:0 6px 16px #0004";document.body.appendChild(d);}d.textContent=soon;d.hidden=false;clearTimeout(tt);tt=setTimeout(function(){d.hidden=true;},2500);}if(env==="prod"){var p="";if(p)show(p);return;}if(env!=="beta"){show("",true);return;}fetch("/book/beta/_env.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{};}).then(function(e){show(String(e&&e.buy_url||""));},function(){show("");});})();</script><script>(function(){function chk(){if(location.hash!=="#enter-code")return;try{history.replaceState(history.state,"",location.pathname+location.search);}catch(e){}if(window.BookCode)BookCode.open();}window.addEventListener("hashchange",chk);if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",chk);else chk();})();</script><script>(function(){var h=document.documentElement;try{if(window.XSP_LANG!=="en")return;var D={"\u60f3\u4e09\u62cd\uff5c\u7fbd\u6bdb\u7403\u5355\u6253\u7403\u8def\u5c0f\u624b\u518c": "Think Three \u00b7 Badminton singles shot patterns", "\u7fbd\u6bdb\u7403\u7403\u8def": "BADMINTON SHOT PATTERNS", "\u4e8c\u7ef4\u7801\uff1a\u7528\u5fae\u4fe1\u626b\u4e00\u626b\u6253\u5f00\u8fd9\u4e00\u9875": "QR code: scan to open this page on your phone", "\u5fae\u4fe1\u626b\u4e00\u626b": "Scan with your phone", "\u51fa\u624b\u4e4b\u524d\uff0c\u5148\u628a\u8fd9\u4e09\u62cd\u60f3\u597d": "Before you hit, think three shots ahead", "\u4f1a\u6253\u7403\u7684\u5b69\u5b50\u5f88\u591a\uff0c\u4f1a\u60f3\u7403\u7684\u4e0d\u591a\u3002\u6559\u5c0f\u7403\u5458\u51fa\u624b\u524d\u591a\u60f3\u4e24\u62cd\uff1a\u6211\u6253\u8fc7\u53bb\uff0c\u5bf9\u624b\u4f1a\u56de\u54ea\uff0c\u6211\u4e0b\u4e00\u62cd\u600e\u4e48\u63a5\u3002\u4e66\u4e0a\u770b\u5230\u7b2c\u51e0\u9875\uff0c\u52a8\u753b\u3001\u95ef\u5173\u5c31\u7ec3\u7b2c\u51e0\u9875\u3002": "Lots of kids can hit. Few think ahead. Teach young players to think two shots ahead: where I hit, where it comes back, what I hit next. The book, the animations and the challenge all use the same page numbers.", "\u7403\u8def\u7684\u5199\u6cd5\uff1a\u6211\uff0c\u5bf9\u624b\uff0c\u6211": "How a shot pattern is written: me, opponent, me", "\u6211": "me", "\u5bf9\u624b": "opponent", "\u6bcf\u6761\u7403\u8def\u90fd\u8fd9\u4e48\u5199": "every pattern", "\u56db\u6b65\u5b66\u4f1a\u4e00\u6761\u7403\u8def": "Learn a pattern in four steps", "\u2460 \u8bfb": "\u2460 Read", "\u2461 \u770b": "\u2461 Watch", "\u2462 \u7ec3": "\u2462 Practise", "\u2463 \u6253": "\u2463 Play", "\u7ffb\u5f00\u5c0f\u624b\u518c\u90a3\u4e00\u9875\uff0c\u770b\u4ec0\u4e48\u65f6\u5019\u7528\u3001\u5f80\u54ea\u6253\u3001\u5c0f\u5fc3\u4ec0\u4e48": "Open the handbook page: when to use it, where to hit, what to avoid", "\u6253\u5f00\u90a3\u4e00\u9875\u7684\u52a8\u753b\uff0c\u770b\u5bf9\u7684\u3001\u9519\u7684\u6253\u6cd5\u5404\u6f14\u4e00\u904d": "Watch that page's animation, done right and done wrong", "\u73a9\u95ef\u5173\uff0c\u7ec3\u8fd9\u6761\u7403\u8def\uff1a\u7403\u6765\u4e86\u56de\u54ea\u4e00\u62cd\u3001\u6253\u5b8c\u7ad9\u5230\u54ea\u91cc": "Play the challenge: pick your return, then get into position", "\u6bd4\u8d5b\u65f6\u7528": "In matches, use the ", "\u8bb0\u6bd4\u5206\uff0c\u8d5b\u540e\u526a\u51fa\u7cbe\u7b80\u7248\u770b\u56de\u653e": " to keep score and cut a short replay", "\u95ef\u5173\u8fdb\u5ea6\u3001\u573a\u8fb9\u6253\u70b9\u7684\u8bb0\u5f55\u548c\u89c6\u9891\u53ea\u5b58\u5728\u4f60\u81ea\u5df1\u7684\u8bbe\u5907\u4e0a\uff0c\u8bf7\u8bb0\u5f97\u5907\u4efd\u3002": "Challenge progress, courtside records and videos stay only on this device. Back them up.", "\u573a\u8fb9\u6253\u70b9\u7684\u8bb0\u5f55\u548c\u89c6\u9891\u53ea\u5b58\u5728\u4f60\u81ea\u5df1\u7684\u8bbe\u5907\u4e0a\uff0c\u8bf7\u8bb0\u5f97\u5907\u4efd\u3002": "Courtside records and videos stay only on your device. Remember to back them up.", "\u00a9 2026 Luke \u00b7 \u4fdd\u7559\u6240\u6709\u6743\u5229": "\u00a9 2026 Luke \u00b7 All rights reserved", "\u7531 PoseCap \u51fa\u54c1": "Made by PoseCap", "\u9690\u79c1\u8bf4\u660e": "Privacy", "\u5168\u90e8\u5de5\u5177": "All tools", "\ud83d\uded2 \u4e70\u4e66\u7801": "\ud83d\uded2 Buy code", "\ud83d\udcf2 \u653e\u5230\u624b\u673a\u684c\u9762": "\ud83d\udcf2 Add to home screen", "\u5c0f\u624b\u518c \u00b7 \u7b2c 3 \u7248": "Handbook \u00b7 3rd edition", "\u5c0f\u624b\u518c\u7b2c 3 \u7248\u5c01\u9762": "Cover of the handbook", "\u5b69\u5b50\u603b\u662f\u60f3\u5230\u54ea\u6253\u5230\u54ea\uff1f\u6bcf\u9875\u8bb2\u900f\u4e00\u6761\u7403\u8def\uff1a\u4ec0\u4e48\u65f6\u5019\u7528\u3001\u5f80\u54ea\u6253\u3001\u8981\u5c0f\u5fc3\u4ec0\u4e48\u3002": "Does your child just hit wherever? Each page covers one shot pattern in full: when to use it, where to hit, what to watch out for.", "\u7403\u8def\u52a8\u753b \u00b7 \u7b2c 3 \u7248": "Pattern animations \u00b7 3rd edition", "\u7b2c 3 \u7248\u52a8\u753b\u622a\u56fe": "Screenshot of a 3rd edition animation", "\u5b57\u770b\u4e0d\u8fdb\u53bb\uff0c\u5c31\u770b\u7403\u600e\u4e48\u98de\u3002\u5bf9\u7684\u3001\u9519\u7684\u6253\u6cd5\u5404\u6f14\u4e00\u904d\uff0c\u5b69\u5b50\u4e00\u773c\u770b\u51fa\u5dee\u5728\u54ea\u3002": "Not into reading? Watch how the shuttle flies. Each pattern is played the right way and the wrong way, so kids see the difference at a glance.", "\u7403\u8def\u95ef\u5173": "Pattern challenge", "\u7403\u8def\u95ef\u5173\u6bd4\u8d5b\u4e2d\uff1a\u5bf9\u624b\u63a8\u8fc7\u6765\uff0c\u7403\u573a\u4e0a\u753b\u51fa 1\u30012\u30013 \u4e09\u6761\u56de\u7403\u8f68\u8ff9": "Pattern challenge in play: the opponent pushes, and the court shows three return paths, 1, 2 and 3", "\u7403\u5728\u7a7a\u4e2d\u5c31\u9009\u597d\u56de\u54ea\u62cd\uff0c\u6253\u5b8c\u7ad9\u5bf9\u4f4d\uff1b\u4e66\u4e0a\u6ca1\u6709\u7684\u542f\u52a8\u6b65\u3001\u627e\u5bf9\u624b\u5f31\u70b9\u3001\u590d\u76d8\uff0c\u8fd9\u91cc\u90fd\u7ec3\u3002": "Pick your return while the shuttle is in the air, then get into position. Split steps, finding your opponent's weak spots and match review are all practised here, beyond the book.", "\u573a\u8fb9\u6253\u70b9": "Courtside scorer", "\u573a\u8fb9\u6253\u70b9\u7684\u56fe\u6807\uff1a\u8bb0\u5206\u724c 15:13\uff0c\u4e0b\u9762 A\u3001B \u4e24\u4e2a\u6309\u94ae": "Courtside scorer icon: scoreboard at 15:13 with A and B buttons below", "\u6bcf\u5206\u70b9\u4e00\u4e0b\uff0c\u6bd4\u5206\u81ea\u52a8\u7b97\uff1b\u8d5b\u540e\u51fa\u6574\u573a\u5e26\u6bd4\u5206\u7684\u6bd4\u8d5b\u89c6\u9891\u548c\u6bcf\u4e2a\u56de\u5408\u7684\u6570\u636e\uff0c\u590d\u76d8\u6709\u636e\u53ef\u67e5\u3002": "Tap once per point and the score keeps itself. Afterwards you get a full match video with the score on it, plus data for every rally to review.", "\u00b7 \u63a8\u8350\u5148\u770b": "\u00b7 Start here", "\u00b7 \u6bd4\u8d5b\u65f6\u7528": "\u00b7 For matches", "\u6253\u5f00 \u2197": "Open \u2197", "\u7ffb\u9875 \u2197": "Read \u2197", "\u5f00\u59cb\u73a9 \u2197": "Play \u2197", "\u5b69\u5b50\u80fd\u81ea\u5df1\u8bfb": "Written in Chinese", "\u6709\u58f0\u8bb2\u89e3": "Chinese narration", "\u5206\u4e09\u6863": "Three age levels", "\u542f\u52a8\u6b65": "Split step", "\u627e\u5f31\u70b9": "Weak spots", "\u590d\u76d8": "Review", "\u5bb6\u957f\u624b\u673a\u4e0a\u7528": "On a parent's phone", "\u6574\u573a\u5e26\u6bd4\u5206\u89c6\u9891": "Full match video with score", "\u56de\u5408\u6570\u636e": "Rally data", "\u57fa\u7840\u7bc7 7 \u9875": "Basics: 7 pages", "\u5168\u4e66 35 \u9875": "All 35 pages", "\u57fa\u7840\u7bc7\u52a8\u753b": "Basics animations", "\u5168\u90e8\u52a8\u753b": "All animations", "1\u20133 \u7ea7": "Levels 1\u20133", "4\u20139 \u7ea7": "Levels 4\u20139", "\u8bb0\u5206\u548c\u6574\u573a\u6bd4\u8d5b\u89c6\u9891": "Scoring and full match video", "\uff0b \u81ea\u52a8\u6311\u7684\u5206\u8fde\u7740\u653e\u3001\u5bfc\u51fa \u2605 \u548c\u5408\u96c6": "+ Auto-picked points played back to back, export \u2605 and highlight reels", "\u514d\u8d39": "Free", "\u4e66\u7801": "Book code", "\u2713 \u5df2\u89e3\u9501": "\u2713 Unlocked", "\u5148\u770b\u770b\uff0c\u518d\u51b3\u5b9a": "Try it first, then decide", "\u57fa\u7840\u7bc7\u3001\u95ef\u5173 1\u20133 \u7ea7\u3001\u573a\u8fb9\u6253\u70b9\u90fd\u514d\u8d39\u3002\u4e70\u4e66\u7801\u89e3\u9501\u5168\u90e8\u5185\u5bb9\u3002": "The basics, challenge levels 1\u20133 and the courtside scorer are free. Buy the book to unlock everything.", "\u2713 \u5185\u5bb9\u5df2\u5168\u90e8\u89e3\u9501": "\u2713 Everything is unlocked", "\u4e66\u3001\u52a8\u753b\u3001\u95ef\u5173\u7684\u5168\u90e8\u5185\u5bb9\uff0c\u8fd9\u53f0\u8bbe\u5907\u4e0a\u90fd\u80fd\u7528\u3002": "All of the book, animations and challenge levels work on this device.", "\u4e70\u4e66\u7801": "Buy code", "\u6211\u6709\u4e66\u7801": "I have a book code", "\u514d\u8d39\u8bd5\u7ec3": "Try it free", "\u95ef\u5173": "Take the challenge", "\u628a\u300c\u60f3\u4e09\u62cd\u300d\u653e\u5230\u624b\u673a\u684c\u9762": "Add Think Three to your home screen", "\u4ee5\u540e\u70b9\u684c\u9762\u4e0a\u7684\u56fe\u6807\u5c31\u80fd\u6253\u5f00\uff0c\u4e0d\u7528\u518d\u53bb\u5fae\u4fe1\u804a\u5929\u91cc\u627e\u94fe\u63a5\u3002": "Then just tap the icon to open it. No more hunting for the link.", "\u4e00\u952e\u653e\u5230\u684c\u9762": "Add to home screen", "\u77e5\u9053\u4e86": "Got it", "\u70b9\u8fd9\u91cc\u300c\u00b7\u00b7\u00b7\u300d": "Tap \u00b7\u00b7\u00b7 here"},has=Object.prototype.hasOwnProperty;function t(s){var k=String(s).replace(/\s+/g," ").trim();return k&&has.call(D,k)?String(s).replace(/\S[\s\S]*\S|\S/,D[k]):null;}var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);L.forEach(function(n){var p=n.parentElement;if(!p||p.closest("script,style,[lang=zh]"))return;var r=t(n.nodeValue);if(r!=null)n.nodeValue=r;});[].forEach.call(document.querySelectorAll("[alt],[aria-label],[title],[placeholder]"),function(e){["alt","aria-label","title","placeholder"].forEach(function(a){var x=e.getAttribute(a);if(x){var r=t(x);if(r!=null)e.setAttribute(a,r);}});});[].forEach.call(document.querySelectorAll("[data-en-href]"),function(e){e.href=e.getAttribute("data-en-href");});var r=t(document.title);if(r!=null)document.title=r;var b=document.querySelector(".brand span[lang=zh]");if(b){b.textContent="Think Three";b.lang="en";}[["link[rel=manifest]","href","manifest-en.webmanifest"],["link[rel=apple-touch-icon]","href","en-apple-touch-icon.png"],["meta[name=apple-mobile-web-app-title]","content",/\u6d4b\u8bd5/.test((document.querySelector("meta[name=apple-mobile-web-app-title]")||{}).content||"")?"Think Three Beta":"Think Three"],["#athMask .ath-box h3 img","src","en-icon-192.png"]].forEach(function(x){var e=document.querySelector(x[0]);if(e&&!/^data:/.test(e.getAttribute(x[1])||""))e.setAttribute(x[1],x[2]);});}catch(e){}finally{h.classList.remove("xsp-en-wait");}})();</script><script>[].forEach.call(document.querySelectorAll(".lang-sw a"),function(a){a.addEventListener("click",function(ev){var l=a.getAttribute("data-l");try{localStorage.setItem("xsp-lang",l);if(localStorage.getItem("xsp-lang")!==l)return;}catch(e){return;}ev.preventDefault();location.reload();});});</script>
 <button id="xsReload" type="button" hidden aria-label="刷新" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:5;border:0;background:#185943;color:#F2B01E;font:800 15px/1 'Noto Sans SC','PingFang SC',sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer">↻</button>
 <script>(function(){var b=document.getElementById("xsReload");if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){b.hidden=false;
 b.onclick=function(){location.replace(location.pathname+"?r="+Date.now()+location.hash);};}})();</script>

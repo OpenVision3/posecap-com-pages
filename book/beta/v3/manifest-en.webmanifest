@@ -1,0 +1,29 @@
+{
+ "name": "Think Three Beta",
+ "short_name": "Think Three Beta",
+ "lang": "en",
+ "id": "./",
+ "start_url": "./",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#0f4c5c",
+ "theme_color": "#185943",
+ "icons": [
+  {
+   "src": "en-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "en-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "en-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
