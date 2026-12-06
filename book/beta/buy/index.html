@@ -70,6 +70,8 @@ h1 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.3 var(--display); margin: 0 0 8px; t
 .banner .buy { display: inline-block; margin-top: 12px; text-decoration: none; }
 .banner .note { margin-top: 8px; font-size: .85rem; color: var(--muted); }
 .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+/* 只卖书码（纸质书不可买时不画那张卡，R-120 12-05）：一张卡不铺满整行 */
+.products.single { grid-template-columns: minmax(0, 420px); }
 /* 同一行的两张卡等高（网格默认拉伸）；卡内竖排，价格 margin-top:auto 把价格和按钮压到底部 ⇒
    说明条数或折行不同时，两张卡的价格、按钮仍在同一水平线上（R-120 12-01） */
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
@@ -158,6 +160,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       sub: "羽毛球球路小手册",
       h1: "买《想三拍》",
       lead: "可以买纸质书，也可以只买网页版书码。付款后，书码会马上发到你的邮箱。",
+      leadWeb: "买网页版书码，解锁网页版全部内容。付款后，书码会马上发到你的邮箱。",
       print: "纸质书（含书码）", printTag: "寄书 + 书码",
       printLi: ["加拿大境内包邮，寄到你填的地址", "附书码：解锁网页版全部内容（动画、翻页版、闯关）"],
       web: "网页版书码", webTag: "只发书码，不寄书",
@@ -171,6 +174,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       fail: "付款页没打开，请稍后再试。",
       howTitle: "怎么用",
       step1: "选一样，去 Stripe 付款页付款。",
+      step1Web: "点「去付款」，在 Stripe 付款页付款。",
       step2: "付款成功后，查收邮件里的书码。",
       step3: ["打开 ", "，点「输入书码」。"],
       back: "← 返回想三拍", enterCode: "去输入书码",
@@ -178,6 +182,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       region: "目前只向加拿大（魁北克以外）的读者销售，付款时的账单地址需要在这个范围内。",
       regionQc: "目前只向加拿大的读者销售，付款时的账单地址需要在加拿大。",
       ship: "纸质书加拿大境内包邮，由我们手工寄出；网页版书码不寄书。",
+      shipWeb: "网页版书码只发到邮箱，不寄书。",
       help: "有问题，直接回复发码邮件。",
       ok: "付款成功。书码已发到你付款时填的邮箱；几分钟内没收到，请看看垃圾邮件。",
       cancel: "付款已取消，没有扣款。",
@@ -188,6 +193,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       sub: "A badminton shot-pattern handbook",
       h1: "Buy Think Three",
       lead: "Get the printed book, or just a code for the web edition. Your book code is emailed to you as soon as you pay.",
+      leadWeb: "Get a code that unlocks the full web edition. Your book code is emailed to you as soon as you pay.",
       print: "Printed book (with code)", printTag: "Book + code",
       printLi: ["Free shipping within Canada to the address you enter", "Includes a book code that unlocks the full web edition (animations, flipbook, challenges)"],
       web: "Web edition code", webTag: "Code only, no book",
@@ -202,6 +208,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       fail: "We couldn't open the payment page. Please try again in a moment.",
       howTitle: "How it works",
       step1: "Pick one and pay on the Stripe payment page.",
+      step1Web: "Tap “Go to payment” and pay on the Stripe payment page.",
       step2: "Find your book code in the email we send.",
       step3: ["Open ", " and tap “输入书码” (Enter book code)."],
       back: "← Back to Think Three", enterCode: "Enter your book code",
@@ -210,6 +217,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       region: "For now we sell only to readers in Canada outside Quebec. Your billing address needs to be in that area.",
       regionQc: "For now we sell only to readers in Canada. Your billing address needs to be in Canada.",
       ship: "Printed books ship free within Canada; we mail them ourselves. The web edition code comes without a book.",
+      shipWeb: "Your web edition code is emailed to you. No printed book is mailed.",
       help: "Questions? Reply to the email with your code.",
       ok: "Payment received. Your book code is on its way to the email you used at checkout. If it isn't there in a few minutes, check your spam folder.",
       cancel: "Payment cancelled. You were not charged.",
@@ -245,7 +253,11 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
     var t = T[lang];
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
     if (!PREVIEW) document.title = t.title;
-    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t[el.getAttribute("data-t")]; });
+    // 纸质书不可买（后端没配价格或最晚寄出日，R-120 12-05 首发只卖书码）⇒ 不画那张卡，导语 / 第 1 步 / 页脚换只卖书码的那套；
+    // 变量填上、后端报 available=true，卡片和原来的文字自己回来
+    var showPrint = products.some(function (p) { return p.id === "print" && p.available; });
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var k = el.getAttribute("data-t"); el.textContent = (!showPrint && t[k + "Web"]) || t[k]; });
     document.querySelectorAll(".lang button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
@@ -281,7 +293,9 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
 
     var box = document.getElementById("products");
     box.textContent = "";
-    products.forEach(function (p) {
+    var shown = products.filter(function (p) { return p.id !== "print" || showPrint; });
+    box.classList.toggle("single", shown.length === 1);
+    shown.forEach(function (p) {
       var card = document.createElement("article");
       card.className = "card";
       var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = t[p.id + "Tag"];
@@ -332,7 +346,8 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
 
   if (PREVIEW) {
     // 审查稿：不连后端；价格按 11-16 定价写死在这里（正式页从 /book/products 取，后端读 POSE_TACTICS_PRICE_*_LABEL）
-    products = [{ id: "print", available: true, price_label: "C$29", ships: true },
+    // 12-05 起首发只卖书码：审查稿里纸质书按不可买处理（不显示）
+    products = [{ id: "print", available: false, price_label: null, ships: true },
                 { id: "web", available: true, price_label: "C$19", ships: false }];
     var rv = document.getElementById("review");
     rv.hidden = false;
