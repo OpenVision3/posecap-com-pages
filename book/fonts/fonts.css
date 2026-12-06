@@ -1,4 +1,6 @@
-/* Self-hosted subsets (SIL OFL 1.1): only the characters used on this page. Licenses: OFL-*.txt */
+/* Self-hosted subsets (SIL OFL 1.1), same origin, no third-party font service. Licenses: OFL-*.txt
+   CJK subsets cover the 想三拍 entry page; Nunito covers Latin (Basic Latin, Latin-1, Œœ, common punctuation) for the English UI (R-130). */
 @font-face{font-family:"ZCOOL QingKe HuangYou";src:url("ZCOOLQingKeHuangYou-subset.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Noto Sans SC";src:url("NotoSansSC-subset.woff2") format("woff2-variations"),url("NotoSansSC-subset.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url("JetBrainsMono-500-subset.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Nunito";src:url("Nunito-latin-400-700.woff2") format("woff2-variations"),url("Nunito-latin-400-700.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122}
