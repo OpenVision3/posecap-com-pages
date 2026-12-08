@@ -17,7 +17,8 @@
   <meta property="og:site_name" content="PoseCap Inc.">
   <meta property="og:locale" content="fr_CA">
 
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/posecap-icon-small.svg">
+  <link rel="icon" href="/assets/branding/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="/assets/css/tailwind.css">
@@ -32,8 +33,8 @@
 <header class="border-b border-ink-100 bg-white/80 backdrop-blur dark:border-ink-800 dark:bg-ink-950/80 sticky top-0 z-40">
   <div class="container-page flex h-10 items-center gap-6">
     <a href="/fr/" class="flex items-center gap-3 text-ink-900 dark:text-white" aria-label="PoseCap">
-      <img src="/assets/branding/posecap_wordmark.svg" alt="PoseCap" width="76" height="28" class="h-7 w-auto block dark:hidden">
-      <span class="hidden dark:inline font-semibold tracking-tight text-lg">PoseCap</span>
+      <img src="/assets/branding/posecap-wordmark-color.svg" alt="PoseCap" width="127" height="28" class="h-7 w-auto block dark:hidden">
+      <img src="/assets/branding/posecap-wordmark-reverse.svg" alt="PoseCap" width="127" height="28" class="h-7 w-auto hidden dark:block">
     </a>
     <nav class="ml-auto hidden md:flex items-center gap-6 text-sm">
       <a class="text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white" href="/fr/#products">Produits</a>
@@ -53,7 +54,7 @@
   <div class="container-page max-w-3xl">
     <header class="space-y-2 mb-10">
       <h1 class="text-4xl font-semibold tracking-tight text-ink-900 dark:text-white">Politique de confidentialité</h1>
-      <p class="text-sm text-ink-500 dark:text-ink-400">Dernière mise à jour : 2026-05-10</p>
+      <p class="text-sm text-ink-500 dark:text-ink-400">Dernière mise à jour : 2026-12-08</p>
     </header>
 
     <div class="prose-legal">
@@ -64,6 +65,7 @@
         <li><strong>PoseCap</strong> — application appareil photo iOS pour la capture automatique de photos et de vidéos.</li>
         <li><strong>Pose Coach</strong> — application iOS qui enregistre le mouvement corporel en 3D pour l'entraînement sportif (actuellement le badminton et la course), avec intégration facultative d'Apple Watch.</li>
         <li><strong>Pose CLI</strong> — plateforme d'analyse en ligne de commande et auto-hébergée pour les données de pose 3D.</li>
+        <li><strong>posecap.com</strong> — le présent site Web. Lorsqu'une page comporte son propre avis de confidentialité (comme les pages du livre Think Three), cet avis s'applique à cette page.</li>
       </ul>
 
       <h2>2. Renseignements que nous recueillons</h2>
@@ -76,6 +78,8 @@
       <h3>2.3 Pose CLI</h3>
       <p>Pose CLI est fourni aux partenaires en accès anticipé et s'exécute sur une infrastructure que vous contrôlez. Lorsque vous traitez des données de pose (CSV ou binaire) dans votre instance Pose CLI auto-hébergée, toutes les données demeurent à l'intérieur de cette instance — nous n'accédons pas à vos données de séance. Pose CLI ne recueille aujourd'hui aucune donnée de télémétrie d'utilisation.</p>
 
+      <p><strong>Visite de notre site Web.</strong> Pour savoir combien de personnes visitent posecap.com et d'où elles viennent, nous utilisons Cloudflare Web Analytics. Cet outil n'utilise ni témoins (cookies) ni aucun autre identifiant stocké sur votre appareil, et il ne vous suit ni d'une visite à l'autre ni sur d'autres sites Web. Pour comptabiliser une visite, votre navigateur transmet à Cloudflare l'adresse de la page, la page d'où vous venez ainsi que le type général de votre navigateur et de votre appareil ; Cloudflare reçoit aussi votre adresse IP dans le cadre de la connexion. Nous ne voyons que des totaux, par exemple le nombre de visites d'une page et les sites qui ont dirigé ces visites vers nous. Le site Web est hébergé sur GitHub Pages, et GitHub consigne l'adresse IP des visiteurs à des fins de sécurité. Cloudflare et GitHub sont des entreprises établies aux États-Unis et peuvent traiter ces renseignements à l'extérieur du Canada. Nous n'utilisons pas cet outil d'analyse sur les pages du livre Think Three ni dans l'outil de bord de terrain (courtside).</p>
+
       <h2>3. Traitement sur l'appareil</h2>
       <p>Dans la mesure du possible, le traitement se fait sur votre appareil. La reconnaissance de pose, la notation locale et la lecture de Pose Coach s'exécutent toutes sur l'appareil ; ce n'est qu'au moment où vous faites appel au coach IA que les données du squelette sont téléversées aux fins d'analyse — la vidéo et les images brutes ne font pas partie de ce téléversement. Pose Coach utilise Apple Foundation Models sur le matériel pris en charge pour une partie de l'inférence IA réalisée sur l'appareil.</p>
 
@@ -86,7 +90,7 @@
       </ul>
 
       <h2>5. Partage et tiers</h2>
-      <p>Nous ne vendons pas vos renseignements. Nous ne partageons pas vos données de mouvement avec des tiers. Nous n'intégrons aucune trousse de développement (SDK) tierce de publicité ou d'analyse dans aucun de nos produits.</p>
+      <p>Nous ne vendons pas vos renseignements. Nous ne partageons pas vos données de mouvement avec des tiers. Nous n'intégrons aucune trousse de développement (SDK) tierce de publicité ou d'analyse dans nos applications. Sur notre site Web, nous utilisons uniquement l'outil d'analyse sans témoins décrit à la section 2, et aucun traceur publicitaire.</p>
 
       <h2>6. Conservation et exportation des données</h2>
       <p>PoseCap et Pose Coach conservent les données localement sur votre appareil — vous contrôlez la durée de conservation en supprimant vos captures ou vos séances. Les données de squelette anonymisées téléversées vers nos serveurs pour le coach IA de Pose Coach ne sont conservées que le temps nécessaire à l'analyse, puis effacées selon une cadence raisonnable. Pose CLI est auto-hébergé par vous ; la conservation et la suppression des données de séance relèvent entièrement de votre contrôle.</p>
@@ -122,8 +126,8 @@
   <div class="container-page py-12 grid gap-8 md:grid-cols-4">
     <div class="space-y-3">
       <a href="/fr/" class="flex items-center gap-3 text-ink-900 dark:text-white" aria-label="PoseCap">
-        <img src="/assets/branding/posecap_wordmark.svg" alt="PoseCap" width="65" height="24" class="h-6 w-auto block dark:hidden">
-        <span class="hidden dark:inline font-semibold tracking-tight text-lg">PoseCap</span>
+        <img src="/assets/branding/posecap-wordmark-color.svg" alt="PoseCap" width="109" height="24" class="h-6 w-auto block dark:hidden">
+        <img src="/assets/branding/posecap-wordmark-reverse.svg" alt="PoseCap" width="109" height="24" class="h-6 w-auto hidden dark:block">
       </a>
       <p class="text-sm text-ink-500 dark:text-ink-400 max-w-xs">Une intelligence du mouvement précise pour chaque sportif.</p>
     </div>
@@ -153,10 +157,12 @@
   </div>
   <div class="border-t border-ink-100 dark:border-ink-800">
     <div class="container-page py-6 text-xs text-ink-500 dark:text-ink-400">
-      © 2026 PoseCap Inc. Tous droits réservés.
+      © 2027 PoseCap Inc. Tous droits réservés.
     </div>
   </div>
 </footer>
+
+  
 
   <script>
     // YouTube facade: swap thumbnail+button for iframe on click.

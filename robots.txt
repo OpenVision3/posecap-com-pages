@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://posecap.com/sitemap.xml

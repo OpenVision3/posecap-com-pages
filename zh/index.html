@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PoseCap Inc.</title>
-  <meta name="description" content="PoseCap Inc. 为运动爱好者、创作者与研究者打造动作分析产品 — 从 iPhone 自动抓拍到开发者命令行工具。">
+  <meta name="description" content="PoseCap Inc. 做帮人看清自己动作的软件。《想三拍》：给小球员的羽毛球单打球路小手册，书、动画和闯关。">
   <link rel="alternate" hreflang="en" href="https://posecap.com/">
   <link rel="alternate" hreflang="zh" href="https://posecap.com/zh/">
   <link rel="alternate" hreflang="fr" href="https://posecap.com/fr/">
@@ -12,12 +12,13 @@
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="PoseCap Inc.">
-  <meta property="og:description" content="PoseCap Inc. 为运动爱好者、创作者与研究者打造动作分析产品 — 从 iPhone 自动抓拍到开发者命令行工具。">
+  <meta property="og:description" content="PoseCap Inc. 做帮人看清自己动作的软件。《想三拍》：给小球员的羽毛球单打球路小手册，书、动画和闯关。">
   <meta property="og:url" content="https://posecap.com/zh/">
   <meta property="og:site_name" content="PoseCap Inc.">
   <meta property="og:locale" content="zh_CN">
 
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/branding/posecap-icon-small.svg">
+  <link rel="icon" href="/assets/branding/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <link rel="stylesheet" href="/assets/css/tailwind.css">
@@ -32,8 +33,8 @@
 <header class="border-b border-ink-100 bg-white/80 backdrop-blur dark:border-ink-800 dark:bg-ink-950/80 sticky top-0 z-40">
   <div class="container-page flex h-10 items-center gap-6">
     <a href="/zh/" class="flex items-center gap-3 text-ink-900 dark:text-white" aria-label="PoseCap">
-      <img src="/assets/branding/posecap_wordmark.svg" alt="PoseCap" width="76" height="28" class="h-7 w-auto block dark:hidden">
-      <span class="hidden dark:inline font-semibold tracking-tight text-lg">PoseCap</span>
+      <img src="/assets/branding/posecap-wordmark-color.svg" alt="PoseCap" width="127" height="28" class="h-7 w-auto block dark:hidden">
+      <img src="/assets/branding/posecap-wordmark-reverse.svg" alt="PoseCap" width="127" height="28" class="h-7 w-auto hidden dark:block">
     </a>
     <nav class="ml-auto hidden md:flex items-center gap-6 text-sm">
       <a class="text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white" href="/zh/#products">产品</a>
@@ -49,283 +50,101 @@
 </header>
 
   <main class="flex-1">
-    <section class="section pt-4 sm:pt-6">
-  <div class="container-page grid gap-10 md:grid-cols-12 items-start" data-carousel role="group" aria-roledescription="carousel" aria-label="Pose Coach 最新特性">
-    <div class="md:col-span-7 space-y-6">
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-ink-900 dark:text-white pt-4"><br>为每一位运动爱好者，<br>提供精准的动作分析。</h1>
-      <p class="max-w-prose text-lg text-ink-600 dark:text-ink-300">我们打造软件与工具，把人体动作转化为有用的数据 — 服务于运动爱好者、家长、运动员，以及研究他们的科研人员。</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="#products" class="btn-primary">查看我们的产品</a>
-        <a href="/about/zh/" class="btn-secondary">关于我们</a>
+    <style>[data-carousel] .text-posecoach{color:var(--pc-t,#1f5fe0)}[data-carousel] .bg-posecoach{background-color:var(--pc-d,#1f5fe0)}[data-carousel] .bg-posecoach\/10{background-color:rgb(31 95 224/.1)}@media (min-width:1024px){[data-photo] picture{display:block;height:100%}}</style>
+<h1 class="sr-only">PoseCap Inc.</h1>
+<section id="products" class="pt-4 sm:pt-6 scroll-mt-20">
+  <div class="container-page grid gap-4 lg:gap-6 lg:grid-cols-2">
+<div class="relative flex flex-col overflow-hidden rounded-3xl bg-[#0f4d5c] text-white order-1 lg:col-span-2 lg:grid lg:grid-cols-2">
+  <div class="space-y-4 p-6 sm:p-10 lg:p-14 lg:self-center">
+    <div class="inline-flex items-center rounded-full bg-[#f5b324] text-[#0f4d5c] px-3 py-1 text-xs font-bold">学羽毛球 · 想三拍</div>
+    <h2 class="text-3xl sm:text-4xl xl:text-5xl font-semibold tracking-tight !text-white leading-tight">出手之前，<br>先把这三拍想好。</h2>
+    <p class="max-w-prose text-white/85">球路小手册《想三拍》：给学羽毛球的小球员，和陪他们的家长、教练。基础篇第 1–7 页，书和动画都能免费看；闯关第 1–⁠3 级也免费。</p>
+    <div class="flex flex-col items-start gap-3 pt-1 sm:flex-row sm:items-center sm:gap-x-5">
+      <a href="/book/" class="btn-primary !bg-[#f5b324] !text-[#0f4d5c] hover:!bg-[#ffc94d] !font-bold !px-5 !py-2.5 !text-base w-full justify-center text-center sm:w-auto">免费看基础篇</a>
+      <div class="flex items-center gap-x-5">
+        <a href="/book/game/" class="whitespace-nowrap text-sm font-medium underline underline-offset-4 !text-white decoration-white/40 hover:decoration-white">先闯一关</a>
+        <a href="/zh/videos/" class="whitespace-nowrap text-sm font-medium underline underline-offset-4 !text-white decoration-white/40 hover:decoration-white">视频讲解</a>
       </div>
-      
-
-
-  
-
-<div class="pt-4">
-  <div class="grid">
-    
-    
-    <div data-caption class="col-start-1 row-start-1 transition-opacity duration-500 ease-out">
-      <div class="space-y-2 text-left md:text-right">
-        <div class="flex items-center gap-2 justify-start md:justify-end">
-          
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#c8ff3d] px-2.5 py-0.5 text-xs font-semibold text-ink-900"><span class="h-1.5 w-1.5 rounded-full bg-ink-900"></span>全新</span>
-          
-        </div>
-        <h3 class="text-xl font-semibold text-ink-900 dark:text-white leading-snug">Pose Coach v1.0 现已上架</h3>
-        <p class="text-sm text-ink-600 dark:text-ink-300">多运动 AI 动作教练，现已登陆 App Store。</p>
-        <a href="/posecoach/zh/" class="inline-block text-sm font-medium text-brand-600 dark:text-brand-300 hover:underline">了解更多 →</a>
-      </div>
-    </div>
-    
-    
-    <div data-caption class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-      <div class="space-y-2 text-left md:text-right">
-        <div class="flex items-center gap-2 justify-start md:justify-end">
-          
-          <span class="text-xs font-medium uppercase tracking-wider text-posecoach">Pose Coach</span>
-          
-        </div>
-        <h3 class="text-xl font-semibold text-ink-900 dark:text-white leading-snug">逐拍 S/A/B/C 评分</h3>
-        <p class="text-sm text-ink-600 dark:text-ink-300">每一拍按五个维度评分，并给出最值得改的建议。</p>
-        <a href="/posecoach/zh/#features" class="inline-block text-sm font-medium text-brand-600 dark:text-brand-300 hover:underline">了解更多 →</a>
-      </div>
-    </div>
-    
-    
-    <div data-caption class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-      <div class="space-y-2 text-left md:text-right">
-        <div class="flex items-center gap-2 justify-start md:justify-end">
-          
-          <span class="text-xs font-medium uppercase tracking-wider text-posecoach">Pose Coach</span>
-          
-        </div>
-        <h3 class="text-xl font-semibold text-ink-900 dark:text-white leading-snug">高光片段一键导出</h3>
-        <p class="text-sm text-ink-600 dark:text-ink-300">自动剪出高光片段，一键导出分享。</p>
-        <a href="/posecoach/zh/#features" class="inline-block text-sm font-medium text-brand-600 dark:text-brand-300 hover:underline">了解更多 →</a>
-      </div>
-    </div>
-    
-    
-    <div data-caption class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-      <div class="space-y-2 text-left md:text-right">
-        <div class="flex items-center gap-2 justify-start md:justify-end">
-          
-          <span class="text-xs font-medium uppercase tracking-wider text-posecoach">Pose Coach</span>
-          
-        </div>
-        <h3 class="text-xl font-semibold text-ink-900 dark:text-white leading-snug">动作并排对比</h3>
-        <p class="text-sm text-ink-600 dark:text-ink-300">与参考动作逐帧并排对比，差别一目了然。</p>
-        <a href="/posecoach/zh/#features" class="inline-block text-sm font-medium text-brand-600 dark:text-brand-300 hover:underline">了解更多 →</a>
-      </div>
-    </div>
-    
-    
-    <div data-caption class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-      <div class="space-y-2 text-left md:text-right">
-        <div class="flex items-center gap-2 justify-start md:justify-end">
-          
-          <span class="text-xs font-medium uppercase tracking-wider text-posecoach">Pose Coach</span>
-          
-        </div>
-        <h3 class="text-xl font-semibold text-ink-900 dark:text-white leading-snug">短跑测速与效率</h3>
-        <p class="text-sm text-ink-600 dark:text-ink-300">设备端实测峰值跑速，给出效率评分卡。</p>
-        <a href="/posecoach/zh/#features" class="inline-block text-sm font-medium text-brand-600 dark:text-brand-300 hover:underline">了解更多 →</a>
-      </div>
-    </div>
-    
-  </div>
-</div>
-
-    </div>
-    
-
-<div class="md:col-span-5">
-  <div class="mx-auto w-full max-w-[260px]">
-    <div class="grid">
-      
-      
-      <div data-photo class="col-start-1 row-start-1 transition-opacity duration-500 ease-out">
-        <div class="rounded-[2rem] bg-gradient-to-br from-brand-500 via-posecoach to-posecli p-1 shadow-soft">
-          <div class="rounded-[1.7rem] overflow-hidden bg-white dark:bg-ink-900">
-            
-            <picture><source type="image/webp" srcset="/posecoach/images/screen-chat-zh-260w.webp 260w, /posecoach/images/screen-chat-zh-520w.webp 520w" sizes="260px"><source type="image/jpeg" srcset="/posecoach/images/screen-chat-zh-260w.jpeg 260w, /posecoach/images/screen-chat-zh-520w.jpeg 520w" sizes="260px"><img src="/posecoach/images/screen-chat-zh-260w.jpeg" alt="Pose Coach v1.0 现已上架" width="260" height="563" class="block w-full" loading="lazy" decoding="async"></picture>
-          </div>
-        </div>
-      </div>
-      
-      
-      <div data-photo class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-        <div class="rounded-[2rem] bg-gradient-to-br from-brand-500 via-posecoach to-posecli p-1 shadow-soft">
-          <div class="rounded-[1.7rem] overflow-hidden bg-white dark:bg-ink-900">
-            
-            <picture><source type="image/webp" srcset="/posecoach/images/screen-score-zh-260w.webp 260w, /posecoach/images/screen-score-zh-520w.webp 520w" sizes="260px"><source type="image/jpeg" srcset="/posecoach/images/screen-score-zh-260w.jpeg 260w, /posecoach/images/screen-score-zh-520w.jpeg 520w" sizes="260px"><img src="/posecoach/images/screen-score-zh-260w.jpeg" alt="逐拍 S/A/B/C 评分" width="260" height="563" class="block w-full" loading="lazy" decoding="async"></picture>
-          </div>
-        </div>
-      </div>
-      
-      
-      <div data-photo class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-        <div class="rounded-[2rem] bg-gradient-to-br from-brand-500 via-posecoach to-posecli p-1 shadow-soft">
-          <div class="rounded-[1.7rem] overflow-hidden bg-white dark:bg-ink-900">
-            
-            <picture><source type="image/webp" srcset="/posecoach/images/screen-highlight-zh-260w.webp 260w, /posecoach/images/screen-highlight-zh-520w.webp 520w" sizes="260px"><source type="image/jpeg" srcset="/posecoach/images/screen-highlight-zh-260w.jpeg 260w, /posecoach/images/screen-highlight-zh-520w.jpeg 520w" sizes="260px"><img src="/posecoach/images/screen-highlight-zh-260w.jpeg" alt="高光片段一键导出" width="260" height="563" class="block w-full" loading="lazy" decoding="async"></picture>
-          </div>
-        </div>
-      </div>
-      
-      
-      <div data-photo class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-        <div class="rounded-[2rem] bg-gradient-to-br from-brand-500 via-posecoach to-posecli p-1 shadow-soft">
-          <div class="rounded-[1.7rem] overflow-hidden bg-white dark:bg-ink-900">
-            
-            <picture><source type="image/webp" srcset="/posecoach/images/screen-compare-zh-260w.webp 260w, /posecoach/images/screen-compare-zh-520w.webp 520w" sizes="260px"><source type="image/jpeg" srcset="/posecoach/images/screen-compare-zh-260w.jpeg 260w, /posecoach/images/screen-compare-zh-520w.jpeg 520w" sizes="260px"><img src="/posecoach/images/screen-compare-zh-260w.jpeg" alt="动作并排对比" width="260" height="563" class="block w-full" loading="lazy" decoding="async"></picture>
-          </div>
-        </div>
-      </div>
-      
-      
-      <div data-photo class="col-start-1 row-start-1 transition-opacity duration-500 ease-out opacity-0 pointer-events-none" aria-hidden="true">
-        <div class="rounded-[2rem] bg-gradient-to-br from-brand-500 via-posecoach to-posecli p-1 shadow-soft">
-          <div class="rounded-[1.7rem] overflow-hidden bg-white dark:bg-ink-900">
-            
-            <picture><source type="image/webp" srcset="/posecoach/images/screen-running-zh-260w.webp 260w, /posecoach/images/screen-running-zh-520w.webp 520w" sizes="260px"><source type="image/jpeg" srcset="/posecoach/images/screen-running-zh-260w.jpeg 260w, /posecoach/images/screen-running-zh-520w.jpeg 520w" sizes="260px"><img src="/posecoach/images/screen-running-zh-260w.jpeg" alt="短跑测速与效率" width="260" height="563" class="block w-full" loading="lazy" decoding="async"></picture>
-          </div>
-        </div>
-      </div>
-      
     </div>
   </div>
+  <a href="/book/" class="mt-auto block lg:relative lg:mt-0 lg:min-h-[460px]" aria-hidden="true" tabindex="-1">
+    <img src="/assets/xiangsanpai-cover-800.jpg" alt="" width="800" height="800" decoding="async" class="block w-full aspect-[3/2] sm:aspect-[2/1] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full object-cover object-[center_56%]">
+  </a>
 </div>
-
-    
-
-<div class="md:col-span-12 flex justify-center gap-2 pt-4">
-  
-  <button type="button" data-dot class="h-2 rounded-full transition-all w-4 bg-posecoach" aria-label="显示第 1"></button>
-  
-  <button type="button" data-dot class="h-2 rounded-full transition-all w-2 bg-ink-300 dark:bg-ink-600" aria-label="显示第 2"></button>
-  
-  <button type="button" data-dot class="h-2 rounded-full transition-all w-2 bg-ink-300 dark:bg-ink-600" aria-label="显示第 3"></button>
-  
-  <button type="button" data-dot class="h-2 rounded-full transition-all w-2 bg-ink-300 dark:bg-ink-600" aria-label="显示第 4"></button>
-  
-  <button type="button" data-dot class="h-2 rounded-full transition-all w-2 bg-ink-300 dark:bg-ink-600" aria-label="显示第 5"></button>
-  
-</div>
-
+  </div>
+</section>
+<section class="pt-12 sm:pt-16 pb-14 sm:pb-20">
+  <div class="container-page space-y-5">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-900 dark:text-white">《想三拍》视频讲解 · 基础篇</h2>
+        <p class="mt-1 text-ink-600 dark:text-ink-300">基础篇第 1–7 页，每页一条。书和动画都能免费看。</p>
+      </div>
+      <a href="/zh/videos/" class="text-sm font-medium">全部 7 条 →</a>
+    </div>
+    <div class="-mx-6 sm:mx-0 overflow-x-auto">
+      <div class="flex gap-3 px-6 sm:px-0 lg:grid lg:grid-cols-7">
+        <a href="/p1/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p1-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">高发球，先站稳</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">发得高，发得远，他回来，我再拉。</div>
+        </a>
+        <a href="/p2/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p2-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">短发球，等他挑</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">发得短，贴着网，他一挑，我就拉。</div>
+        </a>
+        <a href="/p3/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p3-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">被杀了别慌，挑高球</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">他杀球，我别慌，挑得高，挑得远。</div>
+        </a>
+        <a href="/p4/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p4-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">挡一下，再挑高</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">球太低，先挡网，他放网，我挑高。</div>
+        </a>
+        <a href="/p5/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p5-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">被动时，挑回平手</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">被动了，先挑高，他拉我拉，又平手。</div>
+        </a>
+        <a href="/p6/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p6-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">后场对拉，比耐心</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">拉得高，拉得深，你来我往比耐心。</div>
+        </a>
+        <a href="/p7/" class="group block w-40 shrink-0 lg:w-auto space-y-2">
+          <div class="relative overflow-hidden rounded-xl bg-[#083526]">
+            <img src="/media/xsp/p7-thumb.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" class="block w-full aspect-[4/5] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+            <span class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-black/45 text-white" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5 translate-x-px" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          </div>
+          <div class="text-sm font-semibold text-ink-900 dark:text-white group-hover:underline">网前对放，逼他挑</div>
+          <div class="text-xs leading-relaxed text-ink-500 dark:text-ink-400">放得轻，贴着网，谁先挑高谁吃亏。</div>
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section bg-ink-50 dark:bg-ink-900/40">
-  <div class="container-page space-y-6">
-    <h2 class="section-title">我们的使命</h2>
-    <p class="section-lead text-lg">每一位运动爱好者都值得拥有曾经只属于职业运动实验室的反馈。PoseCap Inc. 把精准、设备端运行的动作分析带到消费者手机，也带给那些推动行业前进的研究者。</p>
-  </div>
-</section>
-
-<section id="products" class="section">
-  <div class="container-page">
-    <div class="space-y-3 mb-10">
-      <h2 class="section-title">三款产品，同一套动作技术栈</h2>
-      <p class="section-lead">从消费级 iPhone 抓拍，到为科研工作流提供支持的命令行工具，我们的产品共享同一套 3D 姿态数据格式与分析内核。</p>
-    </div>
-    <div class="grid gap-6 md:grid-cols-3">
-      
-        
-
-
-
-
-  
-
-
-  
-
-<a href="/posecap/zh/" class="card group flex flex-col gap-4">
-  <div class="flex items-center gap-3">
-    
-	    
-	    
-	    <picture>
-	      <source type="image/webp" srcset="/posecap/images/app-icon-48w.webp 1x, /posecap/images/app-icon-96w.webp 2x">
-	      <img src="/posecap/images/app-icon-48w.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm bg-white dark:bg-ink-800 p-0.5">
-	    </picture>
-	    
-    <div>
-      <div class="text-lg font-semibold text-ink-900 dark:text-white">PoseCap</div>
-      <span class="badge-released mt-1">已上架 App Store</span>
-    </div>
-  </div>
-  <p class="text-sm text-ink-600 dark:text-ink-300">用 iPhone 自动抓拍精彩瞬间。</p>
-  <p class="text-sm text-ink-500 dark:text-ink-400">面向创作者、家长与宠物爱好者的免持式视频与照片自动抓拍，全程依靠设备端姿态识别。</p>
-  <span class="mt-auto text-sm font-medium text-brand-600 dark:text-brand-300 group-hover:underline">进入 →</span>
-</a>
-
-      
-        
-
-
-
-
-  
-
-
-  
-
-<a href="/posecoach/zh/" class="card group flex flex-col gap-4">
-  <div class="flex items-center gap-3">
-    
-	    
-	    
-	    <picture>
-	      <source type="image/webp" srcset="/posecoach/images/app-icon-48w.webp 1x, /posecoach/images/app-icon-96w.webp 2x">
-	      <img src="/posecoach/images/app-icon-48w.jpeg" alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm bg-white dark:bg-ink-800 p-0.5">
-	    </picture>
-	    
-    <div>
-      <div class="text-lg font-semibold text-ink-900 dark:text-white">Pose Coach</div>
-      <span class="badge-released mt-1">已上架 App Store</span>
-    </div>
-  </div>
-  <p class="text-sm text-ink-600 dark:text-ink-300">AI 运动动作教练，3D 分析全程在设备端完成——覆盖羽毛球与跑步。</p>
-  <p class="text-sm text-ink-500 dark:text-ink-400">记录全身动作，获得即时评分，并与 AI 教练对话——全部在 iPhone 上完成。</p>
-  <span class="mt-auto text-sm font-medium text-brand-600 dark:text-brand-300 group-hover:underline">进入 →</span>
-</a>
-
-      
-        
-
-
-
-
-  
-
-
-  
-
-<a href="/posecli/zh/" class="card group flex flex-col gap-4">
-  <div class="flex items-center gap-3">
-    
-	    
-	    <img src="/posecli/images/logo.svg" alt="" width="48" height="48" loading="lazy" decoding="async" class="h-12 w-12 rounded-xl object-cover shadow-sm bg-white dark:bg-ink-800 p-0.5">
-	    
-    <div>
-      <div class="text-lg font-semibold text-ink-900 dark:text-white">Pose CLI</div>
-      <span class="badge-early mt-1">PyPI 开源可用</span>
-    </div>
-  </div>
-  <p class="text-sm text-ink-600 dark:text-ink-300">面向运动科研人员与团队的动作分析平台。</p>
-  <p class="text-sm text-ink-500 dark:text-ink-400">命令行 + MCP 工具集，将 3D 姿态数据转化为可复现的运动分析报告。</p>
-  <span class="mt-auto text-sm font-medium text-brand-600 dark:text-brand-300 group-hover:underline">进入 →</span>
-</a>
-
-      
-    </div>
-  </div>
-</section>
 
   </main>
   
@@ -340,10 +159,10 @@
   <div class="container-page py-12 grid gap-8 md:grid-cols-4">
     <div class="space-y-3">
       <a href="/zh/" class="flex items-center gap-3 text-ink-900 dark:text-white" aria-label="PoseCap">
-        <img src="/assets/branding/posecap_wordmark.svg" alt="PoseCap" width="65" height="24" class="h-6 w-auto block dark:hidden">
-        <span class="hidden dark:inline font-semibold tracking-tight text-lg">PoseCap</span>
+        <img src="/assets/branding/posecap-wordmark-color.svg" alt="PoseCap" width="109" height="24" class="h-6 w-auto block dark:hidden">
+        <img src="/assets/branding/posecap-wordmark-reverse.svg" alt="PoseCap" width="109" height="24" class="h-6 w-auto hidden dark:block">
       </a>
-      <p class="text-sm text-ink-500 dark:text-ink-400 max-w-xs">为每一位运动爱好者，提供精准的动作分析。</p>
+      <p class="text-sm text-ink-500 dark:text-ink-400 max-w-xs">练得更高效，学得更专业。</p>
     </div>
     <div>
       <h4 class="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-3">资源</h4>
@@ -371,10 +190,12 @@
   </div>
   <div class="border-t border-ink-100 dark:border-ink-800">
     <div class="container-page py-6 text-xs text-ink-500 dark:text-ink-400">
-      © 2026 PoseCap Inc. 保留所有权利。
+      © 2027 PoseCap Inc. 保留所有权利。
     </div>
   </div>
 </footer>
+
+  
 
   <script>
     // YouTube facade: swap thumbnail+button for iframe on click.
