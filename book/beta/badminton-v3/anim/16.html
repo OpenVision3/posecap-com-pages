@@ -112,12 +112,14 @@ html.hl h1{font-size:calc(var(--fs)*1.3)}
 #mz{position:absolute;visibility:hidden;left:-9999px;top:0}
 /* 全屏打开时让开状态栏、底部横条（R-120 11-18）：单独打开这页时自己让；放在网页版弹框（iframe）里时由外框四边让，这里不再让，免得有的浏览器把 inset 也给 iframe、让两遍 */
 html.framed #app{padding:var(--pad)}
-</style></head><body><script>window.BOOKCODE_CONFIG={"storage_key": "xsp_bookcode_v1", "verify_url": "", "test_codes": [], "buy_url": "", "buy_text": "没有？到 posecap.com 购买。", "term_text": "", "pro_text": "", "device_limit": 5, "support_email": "privacy@posecap.com", "have_text": "已有书码？在这里输入。", "provinces": [{"code": "AB", "name": "艾伯塔"}, {"code": "BC", "name": "不列颠哥伦比亚"}, {"code": "MB", "name": "曼尼托巴"}, {"code": "NB", "name": "新不伦瑞克"}, {"code": "NL", "name": "纽芬兰与拉布拉多"}, {"code": "NS", "name": "新斯科舍"}, {"code": "NT", "name": "西北地区"}, {"code": "NU", "name": "努纳武特"}, {"code": "ON", "name": "安大略"}, {"code": "PE", "name": "爱德华王子岛"}, {"code": "QC", "name": "魁北克"}, {"code": "SK", "name": "萨斯喀彻温"}, {"code": "YT", "name": "育空"}, {"code": "OUTSIDE", "name": "加拿大以外"}], "free_pages": [1, 2, 3, 4, 5, 6, 7], "front_matter_free": true, "texts": {"title": "输入书码", "lead": "输一次，这台设备上的翻页版、动画和闯关都能用。", "placeholder": "例如 ABCD-EFGH-JKLM", "go": "解锁", "cancel": "取消", "ok": "已解锁。", "invalid": "这个书码不对，请再核对一下。", "expired": "这个书码已在 {date} 到期。纸质书照样能看。", "device_limit": "这个书码已经用在 5 台设备上了，不能再加新的设备。", "devices": "一个书码最多用在 5 台设备上。按浏览器算：同一台手机上的两个浏览器算两台；清掉网站数据后再输入，会多占一台。", "reset": "设备用满了，写信给我们，可以帮你重置：privacy@posecap.com", "not_open": "输入书码的地方还没开放，开放以后就在这里输入。", "network": "连不上验码服务，请检查网络后再试。", "province_title": "选你所在的省份", "province_prompt": "第一次用这个书码要选一次省份，以后换设备不用再选。", "region_not_available": "这个书码目前只能在加拿大使用（魁北克除外）。纸质书照样能看。", "revoked": "这个书码已停用。", "rate_limited": "试错太多次了，请过一会儿再试。", "badge": "已解锁", "pro": ""}};</script><script>/* 书码软锁：共用的解锁小模块（R-120，产品负责人 2026-11-14「锁还没派人做：三句话定了才能开工；按建议」：先做软锁）。
+/* 录素材（?record=1，产品负责人 11-23 中文媒体方案 §6 第 3 件「3 可以」，§4.4，R-120）：按钮、转一转 / 拖一拖提示、声音弹窗都藏起来，画面只留球场、局面和讲解字 */
+html.rec button,html.rec .chip,html.rec #ctrl,html.rec #vpop{display:none!important}
+</style><script>if(/[?&]record=1(&|$)/.test(location.search)) document.documentElement.classList.add("rec");</script></head><body><script>window.BOOKCODE_CONFIG={"storage_key": "xsp_bookcode_v1", "verify_url": "", "test_codes": [], "buy_url": "", "buy_text": "没有？到 posecap.com 购买。", "term_text": "", "term_pro_text": "", "pro_text": "", "device_limit": 5, "support_email": "privacy@posecap.com", "have_text": "已有书码？在这里输入。", "provinces": [{"code": "AB", "name": "艾伯塔"}, {"code": "BC", "name": "不列颠哥伦比亚"}, {"code": "MB", "name": "曼尼托巴"}, {"code": "NB", "name": "新不伦瑞克"}, {"code": "NL", "name": "纽芬兰与拉布拉多"}, {"code": "NS", "name": "新斯科舍"}, {"code": "NT", "name": "西北地区"}, {"code": "NU", "name": "努纳武特"}, {"code": "ON", "name": "安大略"}, {"code": "PE", "name": "爱德华王子岛"}, {"code": "QC", "name": "魁北克"}, {"code": "SK", "name": "萨斯喀彻温"}, {"code": "YT", "name": "育空"}, {"code": "OUTSIDE", "name": "加拿大以外"}], "free_pages": [1, 2, 3, 4, 5, 6, 7], "front_matter_free": true, "texts": {"title": "输入书码", "lead": "输一次，这台设备上的翻页版、动画和闯关都能用。", "placeholder": "例如 ABCD-EFGH-JKLM", "go": "解锁", "cancel": "取消", "ok": "已解锁。", "invalid": "这个书码不对，请再核对一下。", "expired": "这个书码已在 {date} 到期。纸质书照样能看。", "device_limit": "这个书码已经用在 5 台设备上了，不能再加新的设备。", "devices": "一个书码最多用在 5 台设备上。按浏览器算：同一台手机上的两个浏览器算两台；清掉网站数据后再输入，会多占一台。", "reset": "设备用满了，写信给我们，可以帮你重置：privacy@posecap.com", "not_open": "输入书码的地方还没开放，开放以后就在这里输入。", "network": "连不上验码服务，请检查网络后再试。", "province_title": "选你所在的省份", "province_prompt": "第一次用这个书码要选一次省份，以后换设备不用再选。", "region_not_available": "这个书码目前只能在加拿大使用（魁北克除外）。纸质书照样能看。", "revoked": "这个书码已停用。", "rate_limited": "试错太多次了，请过一会儿再试。", "badge": "已解锁", "pro": ""}};</script><script>/* 书码软锁：共用的解锁小模块（R-120，产品负责人 2026-11-14「锁还没派人做：三句话定了才能开工；按建议」：先做软锁）。
    构建时内联进入口页、球路闯关（tactics-anim）、第 3 版网页动画、翻页版（tactics-book）；各页只调 window.BookCode。
    ⚠ 软锁：只在页面上拦，内容照样在页面里（不是硬锁）。
 
    配置：页面在内联本文件之前放 window.BOOKCODE_CONFIG（tactics-book 的叫法；BOOKCODE_CFG 也认），值来自 config/access.yaml：
-     storage_key, verify_url, test_codes, buy_url, have_text, buy_text, term_text, pro_text, device_limit, support_email, texts（输码框文字，tactics-book 出稿，键见下面 TX），
+     storage_key, verify_url, test_codes, buy_url, have_text, buy_text, term_text, term_pro_text（第 14 版）, pro_text, device_limit, support_email, texts（输码框文字，tactics-book 出稿，键见下面 TX），
      free_pages（页码表）, front_matter_free, free_levels {first, last}（闯关、入口页用；动画 / 翻页版可以不给）。
    公开包 test_codes 必须是空数组（pack_posecap 查；scripts/bookcode.py 也查）。
 
@@ -145,9 +147,15 @@ html.framed #app{padding:var(--pad)}
    入口按钮（第 12 版，产品负责人 11-18「输入书码后，入口页还显示“输入书码”」，Coordinator 转，R-120）：
      页面上的「输入书码」按钮加属性 data-bookcode-btn，载入时和验码成功后由本模块换字：没解锁「🔑 输入书码」，解锁后「🔑 已解锁」，点开还是同一个框（看状态、换码）。
      label() 返回当前该写的字、paint() 重画一遍（自己管按钮字的页面用）。文案键 btn / btn_on，配置 texts 里给了以配置为准。
-     页面上不显示到期日（11-14「期限句先不上」，term_status = omitted）：状态行写 texts.badge、验码成功写 texts.ok，都读共享配置（tactics-ai 11-18 已改成「已解锁」「已解锁。」）；兜底文案同步去日期，配置里万一还带 {date} 也不留「到」字。只有到期提示 expired 带日期。 */
+     （第 12 版曾不显示到期日：11-14「期限句先不上」，term_status = omitted；第 14 版改回，见下）
+   期限和到期日（第 14 版，R-125 / R-120 11-24：pose-docs 合规包 §15 结论「书码不算预付卡」，产品负责人 11-24「两样都可以。」——3 年从第一次输码那天算起，订 Pro 不暂停、不延长）：
+     状态行 texts.badge、验码成功 texts.ok 里的 {date} 换成到期日（服务端回的 expires_at，没有就取凭据 exp）；写不带 {date} 的文字照旧只写「已解锁」，所以共享配置没改之前页面不变。
+     日期拿不到时，「，有效期到 」「 · 到 」这类剩下的半句一起去掉，不留空的「到」。
+     输码框底下一行：Pro 那句 pro_text、期限句 term_text（§4.2 短版）、term_pro_text（「订阅 Pro 不会延长或暂停书码的 3 年。」），配置给了才出。
+     计时只在第一次成功激活时开始（服务端定 exp）：选魁北克被拦、输错码都不写凭据，本模块不在本机自己算起算日；不设兑换截止日。
+     测试码（审查稿 / 本机）的本机凭据按 3 年算，日期和上线版一个样子。 */
 (function () {
-  const BOOKCODE_VERSION = "13";   // 两边打包时核对是不是同一版：改了接口或行为就加一
+  const BOOKCODE_VERSION = "15";   // 两边打包时核对是不是同一版：改了接口或行为就加一
   const TX = {   // 文案兜底（以配置 texts 为准；键名同 tactics-book docs/book/v3.0/bookcode_copy.md 第 5 节）
     title: "输入书码", lead: "", placeholder: "", go: "解锁", cancel: "取消", ok: "已解锁。", ok_nodate: "已解锁。",
     invalid: "这个书码不对，请再核对一下。", revoked: "这个书码已停用。", rate_limited: "输错太多次了，请稍后再试。", unavailable: "现在验不了书码，请稍后再试。",
@@ -155,11 +163,33 @@ html.framed #app{padding:var(--pad)}
     not_open: "输入书码的地方还没开放，开放以后就在这里输入。", network: "连不上验码服务，请检查网络后再试。", badge: "已解锁", btn: "🔑 输入书码", btn_on: "🔑 已解锁", empty: "先输入书码",
     checking: "正在核对……", term_draft: "", buy_soon: "购买即将开放。", title_on: "书码", close: "关闭",   // title_on / close：第 13 版已解锁时框的标题和按钮（配置 texts 没给就用这里）
   };
+  /* 第 15 版：英文（R-130，产品负责人 12-05「1 选 A」只翻界面，Coordinator 按默认：模块内置英文兜底 TX_EN，tactics-ai 以后在配置 texts_en 覆盖）。
+     用哪种语言跟页面走：<html lang> 以 en 开头就出英文（页面按 xsp_lang 定好再设 lang；没接英文的页面照旧中文，框不会单独变英文）。
+     have_text / buy_text / pro_text / term_text / term_pro_text 英文也走 texts_en（同名键）；英文缺了照出中文，不悄悄去掉（条款类不能漏）。 */
+  const TX_EN = {
+    title: "Enter book code", lead: "Enter it once and the flipbook, animations and challenge levels all work on this device.", placeholder: "e.g. ABCD-EFGH-JKLM",
+    go: "Unlock", cancel: "Cancel", ok: "Unlocked.", ok_nodate: "Unlocked.",
+    invalid: "That code doesn't look right. Please check it and try again.", revoked: "This book code has been deactivated.",
+    rate_limited: "Too many tries. Please wait a little and try again.", unavailable: "Book codes can't be checked right now. Please try again later.",
+    region_not_available: "For now, book codes can only be used in Canada (outside Quebec).",
+    province_title: "Choose your province or territory", province_prompt: "Choose once, the first time you use this code. Other devices won't ask again.",
+    devices_left: "This code can be used on {left} more device(s).", expired: "This book code expired on {date}.",
+    device_limit: "This book code is already used on {n} devices and can't be added to another one.",
+    devices: "One book code works on up to {n} devices. Each browser counts: two browsers on one phone count as two, and entering the code again after clearing site data uses one more.",
+    reset: "All devices used up? Email us and we can reset them: {email}",
+    not_open: "Book code entry isn't open yet. When it opens, you'll enter your code here.", network: "Can't reach the code check. Please check your connection and try again.",
+    badge: "Unlocked", btn: "🔑 Enter book code", btn_on: "🔑 Unlocked", empty: "Enter your book code first.", checking: "Checking…", term_draft: "",
+    buy_soon: "Buying opens soon.", title_on: "Book code", close: "Close",
+    have_text: "Already have a book code? Enter it here.", buy_text: "Don't have one? Buy it at posecap.com.",
+  };
+  const PROV_EN = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia",
+    NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon", OUTSIDE: "Outside Canada" };
+  const isEn = () => { try { return /^en/i.test(document.documentElement.lang || ""); } catch (e) { return false; } };
   const ENV = (() => { try { const h = location.hostname.replace(/^www\./, ""), beta = /^\/book\/beta(\/|$)/.test(location.pathname);
     return h === "posecap.com" ? (beta ? "beta" : "prod") : "test"; } catch (e) { return "test"; } })();   // 出错落在测试那一侧
   const envKey = (k) => (ENV === "prod" ? k : k + "_beta");
   const RAW = window.BOOKCODE_CONFIG || window.BOOKCODE_CFG || {};
-  const C = Object.assign({ storage_key: "xsp_bookcode_v1", verify_url: "", test_codes: [], buy_url: "", have_text: "", buy_text: "", term_text: "", pro_text: "", device_limit: 5, support_email: "",
+  const C = Object.assign({ storage_key: "xsp_bookcode_v1", verify_url: "", test_codes: [], buy_url: "", have_text: "", buy_text: "", term_text: "", term_pro_text: "", pro_text: "", device_limit: 5, support_email: "",
     free_pages: [1, 2, 3, 4, 5, 6, 7], front_matter_free: true, free_levels: { first: 1, last: 3 } }, RAW);
   C.storage_key = envKey(C.storage_key);
   if (ENV === "prod") C.test_codes = [];                       // 正式一侧不认测试码（公开包本来就不带）
@@ -171,8 +201,12 @@ html.framed #app{padding:var(--pad)}
       if (st && /^prod/i.test(String(st.env || ""))) return; } catch (x) { /* 问不到 status 不拦：验码时后台自己会拒 */ }
     C.verify_url = v; C.buy_url = b;
   }).catch(() => {});
-  const texts = Object.assign({}, TX, RAW.texts || RAW.text || {});
-  const T = (k, date) => String(texts[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
+  const RAW_EN = RAW.texts_en || {};
+  const texts = () => isEn() ? Object.assign({}, TX_EN, RAW_EN) : Object.assign({}, TX, RAW.texts || RAW.text || {});
+  const CT = (k) => (isEn() && (RAW_EN[k] || TX_EN[k])) || C[k] || "";   // 配置里的整句（have_text 等）：英文先 texts_en、再内置英文；都没有（Pro、期限句）照出中文
+  const T = (k, date) => String(texts()[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
+  // 第 14 版：带到期日的状态文字；日期拿不到就把「，有效期到 」「 · 到 」这类空半句去掉（不留空的「到」）
+  const Td = (k, date) => date ? T(k, date) : T(k, "").replace(/\s*[，,·]?\s*(有效期)?(到|至)\s*(为止)?\s*(?=[。.]?$)/, "").replace(/,?\s*(valid\s+)?(until|through)\s*(?=\.?$)/i, "");
   const subs = [];
   function read() { try { return JSON.parse(localStorage.getItem(C.storage_key) || "null"); } catch (e) { return null; } }
   function write(v) { try { localStorage.setItem(C.storage_key, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -193,6 +227,7 @@ html.framed #app{padding:var(--pad)}
   function info() { if (!unlocked()) return null; const s = read(), pl = payload(s.credential); return { expires_at: new Date(pl.exp * 1000).toISOString(), code_tail: String(s.code_tail || "") }; }
   const norm = (c) => String(c || "").trim().toUpperCase().replace(/\s+/g, "");
   const day = (iso) => (iso ? String(iso).slice(0, 10) : "");
+  const localDay = (iso) => { try { const d = new Date(iso); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); } catch (e) { return ""; } };   // 凭据 exp → 本地日期（toISOString 是 UTC，晚上会差一天）
   const ERR = { invalid_code: "invalid", code_revoked: "revoked", code_expired: "expired", device_limit: "device_limit", rate_limited: "rate_limited",
     province_required: "province", region_not_available: "region_not_available", disabled: "unavailable", not_configured: "unavailable", bad_request: "invalid" };
   const endpoint = () => /\/book\/verify\/?$/.test(C.verify_url) ? C.verify_url : C.verify_url.replace(/\/+$/, "") + "/book/verify";
@@ -214,7 +249,8 @@ html.framed #app{padding:var(--pad)}
       if (province === "QC") return { ok: false, reason: "region_not_available" };    // 模拟 403 region_not_available
       if (province) { s0.test_activated = true; write(s0); }
       const now = Math.floor(Date.now() / 1000);
-      return { ok: true, credential: `bc1.${b64url({ v: 1, s: "book3", exp: now + 30 * 86400, iat: now })}.test`, expires_at: null, test: true };
+      const end = new Date(); end.setFullYear(end.getFullYear() + 3);   // 第 14 版：测试凭据也按 3 年（从这次成功激活起），日期和上线版一个样子
+      return { ok: true, credential: `bc1.${b64url({ v: 1, s: "book3", exp: Math.floor(end.getTime() / 1000), iat: now })}.test`, expires_at: null, test: true };
     }
     return { ok: false, reason: "not_open" };
   }
@@ -262,7 +298,8 @@ html.framed #app{padding:var(--pad)}
       if (!r.ok && r.reason === "province") { m.textContent = ""; q("pt").textContent = T("province_title"); q("pq").textContent = T("province_prompt"); /* 标题、说明分两行（tactics-book 11-14：挤在一行没标点） */ q("prov").style.display = "block"; return; }   // 首次激活：选省份后再点一次
       if (r.ok) {
         const left = r.devices && r.devices.max ? r.devices.max - r.devices.used : null;
-        m.style.color = "#2d7a4f"; m.textContent = T("ok").replace(/[，,]\s*到\s*为止/, "") + (left != null ? " " + T("devices_left").replace("{left}", left) : "");   // 契约：对外先不写期限（不显示到期日）
+        const inf = info(), until = day(r.expires_at) || (inf ? localDay(inf.expires_at) : "");
+        m.style.color = "#2d7a4f"; m.textContent = Td("ok", until) + (left != null ? " " + T("devices_left").replace("{left}", left) : "");   // 第 14 版：成功写到期日（texts.ok 带 {date} 时）
         setTimeout(() => { close(); paintBtns(); if (subs.length) subs.forEach((f) => { try { f(true); } catch (e) {} }); else location.reload(); }, 900);   // 有人订阅就不刷新（翻页版要停在原处）
       } else { m.style.color = "#b4462b"; m.textContent = (T(r.reason, day(r.expires_at)) || T("invalid")) + (r.reason === "device_limit" && T("reset") ? " " + T("reset") : ""); }
     });
@@ -279,20 +316,21 @@ html.framed #app{padding:var(--pad)}
     box.dataset.on = inf ? "1" : "";
     if (inf) { q("h").textContent = "🔑 " + T("title_on"); q("x").textContent = T("close"); box.setAttribute("aria-label", T("title_on")); }
     for (const k of ["i", "ok", "b", "t", "m"]) q(k).style.display = inf ? "none" : "";
-    q("why").textContent = inf ? T("badge").replace(/ · 到 $/, "") : (opt.reason || "");   // 第 12 版：不显示到期日（11-14「期限句先不上」，term_status = omitted；到期提示 expired 照旧带日期）
-    q("have").textContent = inf ? "" : C.have_text; q("r").textContent = T("lead"); q("dev").textContent = T("devices");
+    q("why").textContent = inf ? Td("badge", localDay(inf.expires_at)) : (opt.reason || "");   // 第 14 版：badge 带 {date} 时写到期日（合规结论后改回）；到期提示 expired 照旧带日期
+    q("have").textContent = inf ? "" : CT("have_text"); q("r").textContent = T("lead"); q("dev").textContent = T("devices");
     q("m").textContent = ""; q("i").value = ""; q("prov").style.display = "none";
-    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");   // 省份表以配置为准
+    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${(isEn() && PROV_EN[k]) || v}</option>`).join("");   // 省份表以配置为准
     const b = q("b"); b.textContent = "";
+    const buyText = CT("buy_text");
     if (C.buy_url) {   // 只把句子里的网址那几个字做成链接（产品负责人 11-16「这个能加上链接吗」）；新窗口打开，闯关里点了不丢进度。句子里找不到网址就整句做链接
       let host = ""; try { host = new URL(C.buy_url).hostname.replace(/^www\./, ""); } catch (e) {}
-      const k = host ? C.buy_text.indexOf(host) : -1, lk = k >= 0 ? host : C.buy_text, at = k >= 0 ? k : 0;
+      const k = host ? buyText.indexOf(host) : -1, lk = k >= 0 ? host : buyText, at = k >= 0 ? k : 0;
       const a = document.createElement("a"); a.href = C.buy_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = lk; a.style.color = "#c25a12"; a.style.textDecoration = "underline";
-      b.append(C.buy_text.slice(0, at), a, C.buy_text.slice(at + lk.length));
+      b.append(buyText.slice(0, at), a, buyText.slice(at + lk.length));
     }
     else if (ENV === "beta") b.textContent = T("buy_soon");   // beta 读不到测试支付地址：购买「即将开放」
-    else if (C.buy_text) b.textContent = C.buy_text;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
-    q("t").textContent = [C.pro_text, C.term_text].filter(Boolean).join("　");   // Pro 那句、期限句：配置给了才出（现在都不带）   // 期限句：config 里有就用；空着时只在审查稿出草稿
+    else if (buyText) b.textContent = buyText;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
+    q("t").textContent = [C.pro_text && CT("pro_text"), C.term_text && CT("term_text"), C.term_pro_text && CT("term_pro_text")].filter(Boolean).join(isEn() ? " " : "　");   // Pro 那句、期限句、「订阅 Pro 不会延长或暂停书码的 3 年。」：配置给了才出（第 14 版加第三句）
     box.style.display = "flex"; setTimeout(() => (inf ? q("x") : q("i")).focus(), 30);
   }
   /* 第 12 版：页面上带 data-bookcode-btn 的入口按钮跟着状态换字——没解锁「🔑 输入书码」，解锁后「🔑 已解锁」（点开是同一个框；第 13 版起已解锁时只看状态、不能输码）。
@@ -303,47 +341,47 @@ html.framed #app{padding:var(--pad)}
   window.BookCode = { version: BOOKCODE_VERSION, unlocked, info, open, onChange: (f) => subs.push(f), submit,
     pageOpen, levelOpen, isFreePage, isFreeLevel, cfg: C, env: ENV, key: envKey, label: btnLabel, paint: paintBtns };   // label() / paint()：入口按钮的字（第 12 版）   // env / key(k)：闯关存档等按同一条判定分开正式和测试（第 11 版）
 })();
-</script><script>if(!(window.BookCode&&BookCode.unlocked())){document.documentElement.style.visibility="hidden";if(top===self) location.replace("../index.html#p16");}</script>
+</script><script>if(!(window.BookCode&&BookCode.unlocked())&&!(/[?&]record=1(&|$)/.test(location.search)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&(()=>{try{return localStorage.getItem("xsp_record")==="1"}catch(e){return false}})())){document.documentElement.style.visibility="hidden";if(top===self) location.replace("../index.html#p16");}</script>
 <div id="app">
 <div id="top"><button class="b" id="back" aria-label="回到书页"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="no">第 16 页</div><h1>杀完上网，扑！</h1>
 <button class="chip" id="spin" type="button"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>转一转</button><button class="chip" id="view" type="button">看立体</button></div>
 <div id="court"><svg id="c2" viewBox="0 4 440 589" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><defs><marker id="amF07A2A" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#F07A2A"/></marker><marker id="am2F7FD9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2F7FD9"/></marker><marker id="am6B6B6B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6B6B6B"/></marker></defs><g id="field"></g><defs><marker id="amE0301E" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#E0301E"/></marker><marker id="am6B6B6B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6B6B6B"/></marker></defs><g id="right" style="transition:opacity .4s"><mask id="m0" maskUnits="userSpaceOnUse" x="-20" y="-20" width="480" height="660"><path d="M126 520 L 126 203" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask><path id="s0" d="M126 520 L 126 203" fill="none" stroke="#F07A2A" stroke-width="6" stroke-linecap="round" style="visibility:hidden"/><mask id="m1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="480" height="660"><path d="M126 203 Q 204 300 250 335" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask><path id="s1" d="M126 203 Q 204 300 250 335" fill="none" stroke="#2F7FD9" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 8" style="visibility:hidden"/><mask id="m2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="480" height="660"><path d="M250 335 L 360 190" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask><path id="s2" d="M250 335 L 360 190" fill="none" stroke="#F07A2A" stroke-width="6" stroke-linecap="round" style="visibility:hidden"/></g><g id="wrongG"><mask id="m3" maskUnits="userSpaceOnUse" x="-20" y="-20" width="480" height="660"><path d="M126 520 L 126 203" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask><path id="s3" d="M126 520 L 126 203" fill="none" stroke="#F07A2A" stroke-width="6" stroke-linecap="round" style="visibility:hidden"/><mask id="m4" maskUnits="userSpaceOnUse" x="-20" y="-20" width="480" height="660"><path d="M126 203 Q 204 300 314 362" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/></mask><path id="s4" d="M126 203 Q 204 300 314 362" fill="none" stroke="#2F7FD9" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 8" style="visibility:hidden"/><mask id="m5" maskUnits="userSpaceOnUse" x="-20" y="-20" width="480" height="660"><path d="M316 372 L 320 316" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask><path id="s5" d="M316 372 L 320 316" fill="none" stroke="#E0301E" stroke-width="6" stroke-linecap="round" style="visibility:hidden"/><g id="x1" style="opacity:0;transition:opacity .2s"><path d="M302 350 l24 24 M326 350 l-24 24" stroke="#E0301E" stroke-width="6" stroke-linecap="round"/></g><g id="x2" style="opacity:0;transition:opacity .2s"><path d="M308 299 l24 24 M332 299 l-24 24" stroke="#E0301E" stroke-width="6" stroke-linecap="round"/><text x="372" y="290" text-anchor="middle" font-size="18" font-weight="900" fill="#E0301E" stroke="#fff" stroke-width="4" paint-order="stroke">下网</text></g></g><g id="op" transform="translate(220 150)"><g class="mood" data-mood="smile" style="display:inline">
-    <g>
+    <g class="ply" data-who="op">
       <circle cx="0" cy="-22" r="16" fill="#FFE2C4" stroke="#333" stroke-width="2"/>
       <circle cx="-5" cy="-25" r="2" fill="#333"/><circle cx="5" cy="-25" r="2" fill="#333"/><path d="M-6 -17 q6 5 12 0" stroke="#333" stroke-width="2" fill="none"/>
       <rect x="-14" y="-6" width="28" height="34" rx="8" fill="#2F7FD9"/>
-      <text x="0" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">对手</text>
+      <text x="0" y="15.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">对手</text>
     </g></g><g class="mood" data-mood="worry" style="display:none">
-    <g>
+    <g class="ply" data-who="op">
       <circle cx="0" cy="-22" r="16" fill="#FFE2C4" stroke="#333" stroke-width="2"/>
       <path d="M-10 -31 l7 3 M10 -31 l-7 3" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-25" r="2" fill="#333"/><circle cx="5" cy="-25" r="2" fill="#333"/><path d="M-6 -14 q6 -5 12 0" stroke="#333" stroke-width="2" fill="none"/><path d="M15 -36 q4 6 0 9 q-4 -3 0 -9z" fill="#7CC7F2" stroke="#3A8FC4" stroke-width="1"/>
       <rect x="-14" y="-6" width="28" height="34" rx="8" fill="#2F7FD9"/>
-      <text x="0" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">对手</text>
+      <text x="0" y="15.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">对手</text>
     </g></g><g class="mood" data-mood="fierce" style="display:none">
-    <g>
+    <g class="ply" data-who="op">
       <circle cx="0" cy="-22" r="16" fill="#FFE2C4" stroke="#333" stroke-width="2"/>
       <path d="M-10 -32 l7 4 M10 -32 l-7 4" stroke="#333" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-25" r="2.2" fill="#333"/><circle cx="5" cy="-25" r="2.2" fill="#333"/><path d="M-6 -18 q6 9 12 0z" fill="#B23A2A" stroke="#333" stroke-width="1.6"/>
       <rect x="-14" y="-6" width="28" height="34" rx="8" fill="#2F7FD9"/>
-      <text x="0" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">对手</text>
+      <text x="0" y="15.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">对手</text>
     </g></g></g><g id="me" transform="translate(103 505)"><g class="mood" data-mood="smile" style="display:inline">
-    <g>
+    <g class="ply" data-who="me">
       <circle cx="0" cy="-22" r="16" fill="#FFE2C4" stroke="#333" stroke-width="2"/>
       <circle cx="-5" cy="-25" r="2" fill="#333"/><circle cx="5" cy="-25" r="2" fill="#333"/><path d="M-6 -17 q6 5 12 0" stroke="#333" stroke-width="2" fill="none"/>
       <rect x="-14" y="-6" width="28" height="34" rx="8" fill="#F07A2A"/>
-      <text x="0" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">我</text>
+      <text x="0" y="15.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">我</text>
     </g></g><g class="mood" data-mood="worry" style="display:none">
-    <g>
+    <g class="ply" data-who="me">
       <circle cx="0" cy="-22" r="16" fill="#FFE2C4" stroke="#333" stroke-width="2"/>
       <path d="M-10 -31 l7 3 M10 -31 l-7 3" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-25" r="2" fill="#333"/><circle cx="5" cy="-25" r="2" fill="#333"/><path d="M-6 -14 q6 -5 12 0" stroke="#333" stroke-width="2" fill="none"/><path d="M15 -36 q4 6 0 9 q-4 -3 0 -9z" fill="#7CC7F2" stroke="#3A8FC4" stroke-width="1"/>
       <rect x="-14" y="-6" width="28" height="34" rx="8" fill="#F07A2A"/>
-      <text x="0" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">我</text>
+      <text x="0" y="15.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">我</text>
     </g></g><g class="mood" data-mood="fierce" style="display:none">
-    <g>
+    <g class="ply" data-who="me">
       <circle cx="0" cy="-22" r="16" fill="#FFE2C4" stroke="#333" stroke-width="2"/>
       <path d="M-10 -32 l7 4 M10 -32 l-7 4" stroke="#333" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-5" cy="-25" r="2.2" fill="#333"/><circle cx="5" cy="-25" r="2.2" fill="#333"/><path d="M-6 -18 q6 9 12 0z" fill="#B23A2A" stroke="#333" stroke-width="1.6"/>
       <rect x="-14" y="-6" width="28" height="34" rx="8" fill="#F07A2A"/>
-      <text x="0" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">我</text>
-    </g></g></g><g id="b0" class="bub" style="opacity:0;transition:opacity .3s"><g><path d="M269 367 L262 381 L283 367z" fill="#fff" stroke="#F07A2A" stroke-width="2.5"/><rect x="252" y="337.0" width="97" height="30" rx="15" fill="#fff" stroke="#F07A2A" stroke-width="2.5"/><rect x="270" y="364" width="12" height="4" fill="#fff"/><text x="300" y="358" text-anchor="middle" font-size="16" font-weight="900" fill="#F07A2A">杀完就冲！</text></g></g><g id="b1" class="bub" style="opacity:0;transition:opacity .3s"><g><path d="M147 132 L140 146 L161 132z" fill="#fff" stroke="#2F7FD9" stroke-width="2.5"/><rect x="126" y="102.0" width="112" height="30" rx="15" fill="#fff" stroke="#2F7FD9" stroke-width="2.5"/><rect x="148" y="129" width="12" height="4" fill="#fff"/><text x="182" y="123" text-anchor="middle" font-size="16" font-weight="900" fill="#2F7FD9">只能挡了……</text></g></g><g id="b2" class="bub" style="opacity:0;transition:opacity .3s"><g><path d="M230 393 L251 379 L244 393z" fill="#fff" stroke="#F07A2A" stroke-width="2.5"/><rect x="198" y="393.0" width="52" height="30" rx="15" fill="#fff" stroke="#F07A2A" stroke-width="2.5"/><rect x="231" y="394" width="12" height="4" fill="#fff"/><text x="224" y="414" text-anchor="middle" font-size="16" font-weight="900" fill="#F07A2A">扑！</text></g></g><g id="ball" style="opacity:0"><g transform="scale(.95)"><polygon points="0,10 -9,-8 9,-8" fill="#fff" stroke="#555" stroke-width="1.5"/><line x1="-3" y1="-8" x2="-1" y2="9" stroke="#bbb" stroke-width="1"/><line x1="3" y1="-8" x2="1" y2="9" stroke="#bbb" stroke-width="1"/><circle cx="0" cy="11" r="4.5" fill="#F7F7F7" stroke="#555" stroke-width="1.5"/></g></g></svg><svg id="v3" aria-label="立体球场，拖一拖换个角度看"></svg>
+      <text x="0" y="15.6" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">我</text>
+    </g></g></g><g id="b0" class="bub" style="opacity:0;transition:opacity .3s"><g class="bub" data-who="me" data-ty="1"><path d="M266.5 337 L333.5 337 A15 15 0 0 1 333.5 367 L282.8 367 L261.8 381 L268.8 367 L266.5 367 A15 15 0 0 1 266.5 337Z" fill="#fff" stroke="#F07A2A" stroke-width="2.5" stroke-linejoin="round"/><text x="300" y="358" text-anchor="middle" font-size="16" font-weight="900" fill="#F07A2A">杀完就冲！</text></g></g><g id="b1" class="bub" style="opacity:0;transition:opacity .3s"><g class="bub" data-who="op" data-ty="1"><path d="M141 102 L223 102 A15 15 0 0 1 223 132 L161 132 L140 146 L147 132 L141 132 A15 15 0 0 1 141 102Z" fill="#fff" stroke="#2F7FD9" stroke-width="2.5" stroke-linejoin="round"/><text x="182" y="123" text-anchor="middle" font-size="16" font-weight="900" fill="#2F7FD9">只能挡了……</text></g></g><g id="b2" class="bub" style="opacity:0;transition:opacity .3s"><g class="bub" data-who="me" data-ty="-1"><path d="M213 393 L221 393 L251 379 L235 393 L235 393 A15 15 0 0 1 235 423 L213 423 A15 15 0 0 1 213 393Z" fill="#fff" stroke="#F07A2A" stroke-width="2.5" stroke-linejoin="round"/><text x="224" y="414" text-anchor="middle" font-size="16" font-weight="900" fill="#F07A2A">扑！</text></g></g><g id="ball" style="opacity:0"><g transform="scale(.95)"><polygon points="0,10 -9,-8 9,-8" fill="#fff" stroke="#555" stroke-width="1.5"/><line x1="-3" y1="-8" x2="-1" y2="9" stroke="#bbb" stroke-width="1"/><line x1="3" y1="-8" x2="1" y2="9" stroke="#bbb" stroke-width="1"/><circle cx="0" cy="11" r="4.5" fill="#F7F7F7" stroke="#555" stroke-width="1.5"/></g></g></svg><svg id="v3" aria-label="立体球场，拖一拖换个角度看"></svg>
 <span class="chip" id="hint">拖一拖，换个角度看</span><div id="chips"><span class="r"><button class="chip" id="spin2" type="button"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>转一转</button><button class="chip" id="home" type="button"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>回到正面</button></span></div>
 <div class="badge" id="badge">✕ 错误打法</div></div>
 <div id="talk"><div class="hd"><span id="tl">讲解</span><span class="dot" data-i="0">1</span><span class="dot" data-i="1">2</span><span class="dot" data-i="2">3</span></div><p id="say">点「播放」，一拍一拍看。</p>
@@ -359,6 +397,7 @@ const SIDE=false, BEATS=[{"say": "我在后场杀球。杀完别站着看，马�
 const WRONG=[{"say": "杀完站着看……", "voice": "小心！杀完站在原地看，", "players": {"op": [220, 150], "me": [112, 510]}, "moods": {"op": "smile", "me": "smile"}, "clear": null, "line": 3, "x": false, "bubble": false}, {"say": "他一挡网，你就够不着。杀完马上冲！", "voice": "他一挡网，你就够不着了。杀完要马上冲上网。", "players": {"op": [140, 181]}, "moods": {"op": "smile", "me": "worry"}, "clear": null, "line": 4, "x": true, "bubble": false}, {"say": "球比网低就别扑，改成放网；拍子别碰网。", "voice": "还有，球掉得比网低了就别扑，会下网，改成放网。扑的时候拍子别碰网、别过网。", "players": {"op": [220, 150], "me": [302, 372]}, "moods": {"op": "smile", "me": "worry"}, "clear": true, "line": 5, "x": true, "bubble": false}], CARES=["杀完别站着看，马上冲上网。", "扑球拍子别碰网、别过网；球比网低就别扑，改成放网。"], N_OK=3, N_LINES=6, DUR=[480, 1000, 480, 480, 900, 380], ARROW={"0": true, "1": true, "2": true, "3": true, "4": true, "5": true};
 const KOUJUE="杀一拍，别停下，他一挡，冲上去扑。", END_VOICE="这就是杀完上网，扑！。杀球是开始，扑球才是结束。记住口诀：杀一拍，别停下，他一挡，冲上去扑。", ICON={"back": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4.5v15l12.5-7.5z\" fill=\"currentColor\" stroke-width=\"2\"/></svg>", "pause": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\" stroke-width=\"3.6\"/></svg>", "again": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12a7.5 7.5 0 1 0 2.2-5.3\"/><path d=\"M4.5 4.5v4h4\"/></svg>", "next": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 6l8 6-8 6z\" fill=\"currentColor\"/><path d=\"M18 6v12\"/></svg>", "reset": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12a7.5 7.5 0 1 0 2.2-5.3\"/><path d=\"M4.5 4.5v4h4\"/></svg>", "sound": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3.5L12 5.5v13l-4.5-4H4z\" fill=\"currentColor\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\"/></svg>", "mute": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9.5h3.5L12 5.5v13l-4.5-4H4z\" fill=\"currentColor\"/><path d=\"M16 9.5l5 5M21 9.5l-5 5\"/></svg>", "spin": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 4v4.5h-4.5\"/></svg>"}, INIT="点「播放」，一拍一拍看。";
 const V3={"lines": [{"t": "smash", "kind": "down", "z0": 2.8, "H": 0, "ua": 0.5, "c": 0.15, "flat": false, "land": [3.0, 6.6], "z1": 0.8}, {"t": "block", "kind": "net", "z0": 0.8, "H": 0, "ua": 0.5, "c": 0.15, "flat": false, "land": [0.3, 2.0], "z1": 2.0}, {"t": "net_kill", "kind": "down", "z0": 2.0, "H": 0, "ua": 0.5, "c": 0.05, "flat": false, "land": [1.0, 3.2], "z1": 0}, {"t": "smash", "kind": "down", "z0": 2.8, "H": 0, "ua": 0.5, "c": 0.15, "flat": false, "land": [3.0, 6.6], "z1": 0.8}, {"t": "block", "kind": "net", "z0": 0.8, "H": 0, "ua": 0.5, "c": 0.15, "flat": false, "land": [0.3, 2.0], "z1": 0}, {"t": "kill_net", "kind": "down", "z0": 1.2, "H": 0, "ua": 0.5, "c": -0.65, "flat": false, "land": [], "z1": 0}], "x": [null, [314, 362], [320, 311]], "bubs": {"b0": ["me", "杀完就冲！"], "b1": ["op", "只能挡了……"], "b2": ["me", "扑！"]}}, PXM_X=57.915057915057915, PXM_Y=40.4040404040404, NET_Y=311, MID_X=220; let CUR=null;
+const REC=document.documentElement.classList.contains("rec");   // ?record=1：head 里先判，免得按钮闪一下
 const $=id=>document.getElementById(id); let wbusy=false, pendingWrong=false, pendingNext=false, pendingPlay=false, k=0, busy=false, auto=false, halt=false, timer=null, pendingReset=false, done=false;
 const POS={};
 /* ---------- 布局：横竖 × 平板 / 手机，四种；球场坐标：页面数据（纵向压扁）→ 真实比例的屏幕坐标 ---------- */
@@ -548,6 +587,15 @@ $("back").onclick=()=>{ if(TTS) TTS.cancel(); if(top!==self){ try{ parent.postMe
 document.addEventListener("touchstart",()=>{},{passive:true});
 if(!SIDE) for(const w of ["me","op"]) POS[w]=[...START[w]];
 layout(); if(document.fonts) document.fonts.ready.then(()=>{ fitTalk(); fitBtns(); }); addEventListener("resize",()=>{ clearTimeout(layout.t); layout.t=setTimeout(layout,120); }); ui(); setSay("讲解",INIT);
+/* 录素材（?record=1，R-120 中文媒体方案 §4.4）：不朗读（不改读者存的开关）；给录制脚本两个口子——
+   window.__beats：每拍 {say 讲解字, voice 朗读稿}；window.__playBeat(i)：前 i 拍瞬间摆好（线画上、人到位），再正常放第 i 拍，放完 resolve。
+   第 i 拍是最后一拍时，接着演错误打法、出口诀（和点「播放」放到底一样）。i 超出范围 reject */
+if(REC){ voiceOn=false; if(TTS) TTS.cancel();
+  window.__beats=BEATS.map(b=>({say:b.say, voice:b.voice}));
+  window.__playBeat=async i=>{ i=+i; if(!(i>=0&&i<BEATS.length)) throw new RangeError("__playBeat: 0.."+(BEATS.length-1));
+    stop(); while(busy) await new Promise(r=>setTimeout(r,30)); reset();
+    while(k<i){ halt=true; await beat(); } halt=false; await beat(); };
+}
 
 </script><script>
 /* ---------- 3D 视图：读 2D 动画的状态（人在哪、哪条线露出来、球飞到哪），换成米再投影；拖着转 360 度、上下看、滚轮 / 双指缩放 ---------- */
