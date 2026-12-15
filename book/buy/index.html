@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- @page-start -->
+<title>想三拍 · 购买</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- 只加载站内同源字体（R-127：访客 IP 不发给第三方）：英文界面用站内 Nunito（R-130 12-05），中文仍用访客设备上已有的字体 -->
+<style>
+/* 布局：单栏窄版，页头 → 两张商品卡（窄屏叠成一列）→ 三步说明 → 范围说明。球场绿作强调色，场地白线作分隔。 */
+:root {
+  --paper: #f5f7f4;
+  --card: #ffffff;
+  --ink: #17231d;
+  --muted: #5d6b63;
+  --line: #d9e1db;
+  --court: #1d6b4c;
+  --court-ink: #ffffff;
+  --cork: #b8874e;
+  --warn-bg: #fff4e2;
+  --ok-bg: #e6f3ec;
+  --err: #b3402a;
+  --display: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1713; --card: #16211b; --ink: #e7efe9; --muted: #9db0a5; --line: #2a3a31;
+    --court: #3fa57a; --court-ink: #06140d; --cork: #d6a66b; --warn-bg: #2e2416; --ok-bg: #12291d; --err: #f08b74;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1713; --card: #16211b; --ink: #e7efe9; --muted: #9db0a5; --line: #2a3a31;
+  --court: #3fa57a; --court-ink: #06140d; --cork: #d6a66b; --warn-bg: #2e2416; --ok-bg: #12291d; --err: #f08b74;
+  color-scheme: dark;
+}
+/* 英文界面字体（R-130 12-05 产品负责人「界面英文字体也用B」）：站内同源 Nunito 拉丁子集（posecap-web bf3d00a）。
+   ⛔ 不引 /book/fonts/fonts.css：那里的 "Noto Sans SC" 是入口页用字子集，引进来中文页会逐字混用两种字体。只在英文时生效，中文不动 */
+@font-face { font-family: "Nunito"; src: url("/book/fonts/Nunito-latin-400-700.woff2") format("woff2-variations"), url("/book/fonts/Nunito-latin-400-700.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122; }
+:root[lang="en"] { --display: "Nunito", "Noto Sans SC", system-ui, sans-serif; --body: "Nunito", "Noto Sans SC", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* .products 等带 display 的块也要能被 hidden 收起 */
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 16px/1.65 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 28px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+/* 页头不折行（R-120 12-04：360 宽时语言切换曾掉到标志下一行）：标志区可收窄、副标题自己折行，窄屏标志缩小 */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/* 顶上一行：左「返回」、右语言切换（R-130 12-06 方案二）。语言只显示另一种。
+   「返回」照闯关页 a.entrybtn（产品负责人 12-06「改成和闯关一样的深绿底金字按钮」）：底色、描边、圆角、字号字重、44 高都照抄；字体走 --body（英文页 Nunito）。
+   金字提亮成入口页「免费试练」的 #F5C533（12-06「金字提亮，闯关一起改」：原 #F2B01E 对底 4.32 不到 AA） */
+.back { font-size: .85rem; margin: 0 0 -12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.steps a { color: var(--court); }
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; border-radius: 8px; min-width: 0; }
+.brand svg { width: 64px; height: 40px; flex: none; }
+.brand b { font: 700 1.5rem/1.2 var(--display); letter-spacing: .02em; white-space: nowrap; }
+.brand span { display: block; color: var(--muted); font-size: .85rem; }
+.lang { flex: none; display: flex; }
+.back a { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; background: #185943; color: #F5C533; font: 800 15px/1 var(--body); padding: 10px 16px; border-radius: 999px; border: 1px solid #2f5e47; box-shadow: 0 3px 10px rgba(0,0,0,.25); text-decoration: none; white-space: nowrap; }
+.lang button { display: inline-block; border: 1px solid var(--line); border-radius: 999px; background: transparent; box-shadow: none; color: var(--muted); font: 600 12.5px/1.4 var(--body); padding: 3px 12px; cursor: pointer; }
+.lang button:hover { color: var(--ink); }
+.lang button[aria-pressed="true"] { display: none; }
+h1 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.3 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 36em; }
+.banner { border-radius: 10px; padding: 12px 16px; }
+.banner.ok { background: var(--ok-bg); }
+.banner.warn { background: var(--warn-bg); }
+.banner p { margin: 0; }
+.review { font-size: .85rem; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.review button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 2px 10px; font: inherit; cursor: pointer; }
+.review button[aria-pressed="true"] { background: var(--court); color: var(--court-ink); border-color: var(--court); }
+.banner .buy { display: inline-block; margin-top: 12px; text-decoration: none; }
+.banner .note { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+/* 只卖书码（纸质书不可买时不画那张卡，R-120 12-05）：一张卡不铺满整行 */
+.products.single { grid-template-columns: minmax(0, 420px); }
+/* 同一行的两张卡等高（网格默认拉伸）；卡内竖排，价格 margin-top:auto 把价格和按钮压到底部 ⇒
+   说明条数或折行不同时，两张卡的价格、按钮仍在同一水平线上（R-120 12-01） */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card h2 { font: 700 1.2rem/1.35 var(--display); margin: 0; }
+.tag { display: inline-block; font-size: .78rem; letter-spacing: .04em; color: var(--cork); font-weight: 500; }
+.card ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
+/* 内容语言说明（R-130 ⑧ 第 3 项，英文页才有）：付款按钮上方，比要点更醒目 */
+.content-lang { margin: 0; font-size: .9rem; color: var(--ink); border-left: 3px solid var(--cork); padding-left: 10px; }
+.price { font: 700 1.6rem/1 var(--body); font-variant-numeric: tabular-nums; margin-top: auto; }
+.price.pending { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.buy { appearance: none; border: 0; border-radius: 10px; padding: 12px 16px; font: 700 1rem var(--body); background: var(--court); color: var(--court-ink); cursor: pointer; }
+.buy:disabled { background: var(--line); color: var(--muted); cursor: not-allowed; }
+.buy:focus-visible, .lang button:focus-visible, .brand:focus-visible, .back a:focus-visible, .steps a:focus-visible { outline: 3px solid var(--cork); outline-offset: 2px; }
+.err { color: var(--err); font-size: .9rem; margin: 0; }
+section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.steps li { border-top: 2px solid var(--court); padding-top: 10px; min-width: 0; }
+.steps b { display: block; font-variant-numeric: tabular-nums; color: var(--court); font-size: .85rem; }
+.fine { color: var(--muted); font-size: .9rem; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+.fine p { margin: 0; }
+.fine a { color: var(--court); }
+@media (prefers-reduced-motion: no-preference) { .buy { transition: filter .15s; } .buy:not(:disabled):hover { filter: brightness(1.08); } }
+/* 窄屏页头：放在最后，盖过上面的 .brand / .lang 基础规则 */
+@media (max-width: 400px) { .brand { gap: 8px; } .brand svg { width: 48px; height: 30px; } .brand span { display: none; } }
+@media (max-width: 350px) { .brand b { font-size: 1.2rem; } .brand svg { width: 40px; height: 25px; } }
+</style>
+<!-- @page-body -->
+</head>
+<body>
+<div class="wrap" id="app" data-api-live="https://tactics-book-live-production.up.railway.app" data-preview="">
+  <!-- 回入口页（R-120 12-04）：付款取消、不想买时都靠这行回去；地址按环境由脚本填 -->
+  <p class="back"><a id="back" href="/book/v3/" data-t="back"></a>
+    <span class="lang" id="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-zh" data-lang="zh" lang="zh-Hans" aria-pressed="true">中文</button>
+      <button type="button" id="lang-en" data-lang="en" lang="en" aria-pressed="false">English</button>
+    </span></p>
+  <!-- 审查稿专用（data-preview=1 才显示）：claude.ai 上带不了 ?status=，用这排按钮切三种状态 -->
+  <div class="review" id="review" hidden>审查稿 · 看付款回来后的样子：
+    <button type="button" data-status="">普通</button><button type="button" data-status="success">付款成功</button><button type="button" data-status="cancel">付款取消</button></div>
+  <header>
+    <a class="brand" id="brand" href="/book/v3/">
+      <!-- 半片球场 + 三拍球路：1 对方来球 → 2 我回球 → 3 我抢第三拍 -->
+      <svg viewBox="0 0 64 40" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="38" rx="3" fill="none" stroke="var(--court)" stroke-width="2"/>
+        <line x1="32" y1="1" x2="32" y2="39" stroke="var(--court)" stroke-width="1.2" stroke-dasharray="2 2"/>
+        <path d="M58 8 L36 30" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
+        <path d="M36 30 L58 32" stroke="var(--cork)" stroke-width="1.5" fill="none"/>
+        <path d="M58 32 L8 10" stroke="var(--court)" stroke-width="2" fill="none"/>
+        <circle cx="8" cy="10" r="2.6" fill="var(--court)"/>
+      </svg>
+      <div><b data-t="brand">想三拍</b><span data-t="sub"></span></div>
+    </a>
+  </header>
+
+  <div id="intro">
+    <h1 data-t="h1"></h1>
+    <p class="lead" data-t="lead"></p>
+  </div>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <div class="products" id="products"></div>
+
+  <section>
+    <h3 data-t="howTitle"></h3>
+    <ol class="steps">
+      <li><b>1</b><span data-t="step1"></span></li>
+      <li><b>2</b><span data-t="step2"></span></li>
+      <li><b>3</b><span id="step3"></span></li>
+    </ol>
+  </section>
+
+  <div class="fine">
+    <p data-t="adult"></p>
+    <p id="region"></p>
+    <!-- 隐私说明（R-130 ⑫ 12-05，/book/privacy/ 中 #zh 英 #en，跟页面语言）；条款页上线后并排在同一行 -->
+    <p id="legal"><a id="privacy"></a><span id="terms" hidden><span id="terms-zh"> · <a data-anchor="#zh" lang="zh-Hans">销售条款</a></span><span id="terms-en"> · <a data-anchor="#en" lang="en">Terms of sale</a></span><span id="terms-fr" hidden> · <a data-anchor="#fr" lang="fr">Conditions de vente (français)</a></span></span></p>
+    <p data-t="ship"></p>
+    <p data-t="help"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var T = {
+    zh: {
+      brand: "想三拍", title: "想三拍 · 购买",
+      sub: "羽毛球球路小手册",
+      h1: "买《想三拍》",
+      h1Web: "买《想三拍》书码",  // 只卖书码时（R-120 12-05 产品负责人：标题跟着后端数据变，纸质书开卖自己回到上一句）
+      lead: "可以买纸质书，也可以只买网页版书码。付款后，书码会马上发到你的邮箱。",
+      leadWeb: "买网页版书码，解锁网页版全部内容。付款后，书码会马上发到你的邮箱。",
+      print: "纸质书（含书码）", printTag: "寄书 + 书码",
+      printLi: ["加拿大境内包邮，寄到你填的地址", "附书码：解锁网页版全部内容（动画、翻页版、闯关）"],
+      web: "网页版书码", webTag: "只发书码，不寄书",
+      webLi: ["书码发到你的邮箱", "解锁网页版全部内容（动画、翻页版、闯关）"],
+      pending: "即将开售", buy: "去付款", preorderBtn: "预订", going: "正在打开付款页…",
+      devices: "一个书码最多用在 5 台设备上（每个浏览器算一台）；用满了写信给我们，可以帮你重置。",
+      shipBy: function (d) { return "预订：" + d + "前寄出"; },
+      shipDays: function (n) { return "付款后 " + n + " 天内寄出"; },
+      date: function (y, m, d) { return y + " 年 " + m + " 月 " + d + " 日"; },
+      plusTax: " + 税",
+      fail: "付款页没打开，请稍后再试。",
+      howTitle: "怎么用",
+      step1: "选一样，去 Stripe 付款页付款。",
+      step1Web: "点「去付款」，在 Stripe 付款页付款。",
+      step2: "付款成功后，查收邮件里的书码。",
+      step3: ["打开 ", "，点「输入书码」。"],
+      back: "← 返回想三拍", enterCode: "去输入书码",
+      adult: "购买须由成年人完成。",
+      region: "目前只向加拿大（魁北克以外）的读者销售，付款时的账单地址需要在这个范围内。",
+      regionQc: "目前只向加拿大的读者销售，付款时的账单地址需要在加拿大。",
+      ship: "纸质书加拿大境内包邮，由我们手工寄出；网页版书码不寄书。",
+      shipWeb: "网页版书码只发到邮箱，不寄书。",
+      help: "有问题，直接回复发码邮件。",
+      privacy: "隐私说明",
+      ok: "付款成功。书码已发到你付款时填的邮箱；几分钟内没收到，请看看垃圾邮件。",
+      cancel: "付款已取消，没有扣款。",
+      preview: "审查稿：正式页面这里会跳到 Stripe 付款页。"
+    },
+    en: {
+      brand: "Think Three", title: "Think Three · Buy",
+      sub: "A badminton shot-pattern handbook",
+      h1: "Buy Think Three",
+      h1Web: "Buy a Think Three book code",  // 产品负责人 12-05 审查稿评论：英文版不混中文，书名就是 Think Three
+      lead: "Get the printed book, or just a code for the web edition. Your book code is emailed to you as soon as you pay.",
+      leadWeb: "Get a code that unlocks the full web edition. Your book code is emailed to you as soon as you pay.",
+      print: "Printed book (with code)", printTag: "Book + code",
+      printLi: ["Free shipping within Canada to the address you enter", "Includes a book code that unlocks the full web edition (animations, flipbook, challenges)"],
+      web: "Web edition code", webTag: "Code only, no book",
+      webLi: ["Your code is emailed to you", "Unlocks the full web edition (animations, flipbook, challenges)"],
+      pending: "Coming soon", buy: "Go to payment", preorderBtn: "Pre-order", going: "Opening payment…",
+      devices: "Each book code works on up to 5 devices (each browser counts as one). If you run out, email us and we can reset them.",
+      shipBy: function (d) { return "Pre-order: ships by " + d; },
+      shipDays: function (n) { return "Ships within " + n + " days of payment"; },
+      date: function (y, m, d) { return ["January", "February", "March", "April", "May", "June", "July", "August",
+        "September", "October", "November", "December"][m - 1] + " " + d + ", " + y; },
+      plusTax: " + tax",
+      fail: "We couldn't open the payment page. Please try again in a moment.",
+      howTitle: "How it works",
+      step1: "Pick one and pay on the Stripe payment page.",
+      step1Web: "Tap “Go to payment” and pay on the Stripe payment page.",
+      step2: "Find your book code in the email we send.",
+      step3: ["Open ", " and tap “Enter book code”."],
+      back: "← Back to Think Three", enterCode: "Enter your book code",
+      enterNote: "The box for your code opens by itself.",
+      adult: "Purchases must be made by an adult.",
+      region: "For now we sell only to readers in Canada outside Quebec. Your billing address needs to be in that area.",
+      regionQc: "For now we sell only to readers in Canada. Your billing address needs to be in Canada.",
+      ship: "Printed books ship free within Canada; we mail them ourselves. The web edition code comes without a book.",
+      shipWeb: "Your web edition code is emailed to you. No printed book is mailed.",
+      help: "Questions? Reply to the email with your code.",
+      // R-130 ⑧ 第 3 项：pose-marketing 166a676 定稿（产品负责人 12-05：英文版也会出，先链中文版；不写日期）
+      contentNote: "For now, the pages, animations and game explanations are in Chinese, with menus and buttons in English. An English edition is in the works.",
+      privacy: "Privacy",
+      ok: "Payment received. Your book code is on its way to the email you used at checkout. If it isn't there in a few minutes, check your spam folder.",
+      cancel: "Payment cancelled. You were not charged.",
+      preview: "Review draft: the live page opens the Stripe payment page here."
+    }
+  };
+  var root = document.getElementById("app");
+  // 正式 / 测试：只有在 posecap.com 上、且不在 /book/beta/ 下才算正式，其余一律测试（R-120 11-17）。
+  // 正式后台地址写在页面上（data-api-live）；测试后台地址⛔不写进任何页面，运行时从 /book/beta/_env.json 的
+  // verify_url 取（去掉结尾的 /book/verify 即后台根地址），posecap-web 的部署检查会拦下正式页里的测试域名。
+  var host = location.hostname.replace(/^www\./, "");
+  var ENV = (host === "posecap.com" && location.pathname.indexOf("/book/beta/") !== 0) ? "live" : "test";
+  // 入口页（R-120 12-04）：测试 /book/beta/v3/；正式 /book/v3/（tactics-anim 12-04 定）。
+  // #enter-code：入口页认这个片段（载入时与 hashchange），直接弹输码框并从地址栏去掉（tactics-anim 12-04 定，eadab9b 起正式入口 /book/v3/）。⛔ 链接里永远不带书码。
+  var ENTRY = ENV === "live" ? "/book/v3/" : "/book/beta/v3/";
+  var ENTER_CODE = ENTRY + "#enter-code";
+  // 隐私说明页（R-130 ⑫，pose-docs 定稿；Coordinator 12-05 定地址 /book/privacy/，正式与测试同一页）
+  var PRIVACY_PATH = "/book/privacy/";
+  var API = ENV === "live" ? (root.getAttribute("data-api-live") || "").replace(/\/$/, "") : null;
+  var PREVIEW = root.getAttribute("data-preview") === "1";
+  // 审查稿挂在 claude.ai 上：链接写 posecap.com 全地址（测试入口），显示的域名也写 posecap.com
+  var SITE = PREVIEW ? "https://posecap.com" : "";
+  var SHOWN_HOST = PREVIEW ? "posecap.com" : location.host.replace(/^www\./, "");
+  // 语言（R-130 12-05）：各页共用本机 xsp-lang（zh / en）；没选过 ⇒ 跟浏览器，zh 开头的显示中文、其余英文（与入口页同一条规则）
+  var lang = null;
+  try { var saved = localStorage.getItem("xsp-lang"); if (saved === "zh" || saved === "en") lang = saved; } catch (e) {}
+  if (!lang) {
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    lang = /^zh(?![a-z])/i.test(String(prefs[0] || "")) ? "zh" : "en";
+  }
+  var products = [{ id: "print", available: false, price_label: null, ships: true },
+                  { id: "web", available: false, price_label: null, ships: false }];
+  var status = new URLSearchParams(location.search).get("status");
+  // 魁北克开放（后端 qc_open，R-120 12-01）：范围文字换成不含魁北克的版本、条款行加法文链接
+  // （R-130 12-05 pose-docs：拦魁北克期间不挂法文条款——宪章第 55 条只在卖给魁北克时适用，#fr 未过交叉审）
+  var qcOpen = false;
+  var termsPath = null;        // 条款页（POSE_TACTICS_TERMS_PATH）：posecap-web 建好后才有，没有就不出链接
+  var taxExclusive = false;    // 开了 Stripe Tax（B4）：价格后加「+ 税」
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+    if (!PREVIEW) document.title = t.title;
+    // 纸质书不可买（后端没配价格或最晚寄出日，R-120 12-05 首发只卖书码）⇒ 不画那张卡，导语 / 第 1 步 / 页脚换只卖书码的那套；
+    // 变量填上、后端报 available=true，卡片和原来的文字自己回来
+    var showPrint = products.some(function (p) { return p.id === "print" && p.available; });
+    document.querySelectorAll("[data-t]").forEach(function (el) {
+      var k = el.getAttribute("data-t"); el.textContent = (!showPrint && t[k + "Web"]) || t[k]; });
+    document.getElementById("lang").setAttribute("aria-label", lang === "zh" ? "语言" : "Language");
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+    });
+    document.getElementById("region").textContent = qcOpen ? t.regionQc : t.region;
+    var pv = document.getElementById("privacy");
+    pv.textContent = t.privacy; pv.href = SITE + PRIVACY_PATH + (lang === "zh" ? "#zh" : "#en");
+    var terms = document.getElementById("terms");
+    terms.hidden = !termsPath;
+    // 条款行跟页面语言走（R-130 12-05 默认，未裁）：中文页「销售条款」→ #zh，英文页「Terms of sale」→ #en（两页都中英并列，从哪条进都看得到两种语言）；
+    // 法文只在魁北克开放后出
+    document.getElementById("terms-zh").hidden = lang !== "zh";
+    document.getElementById("terms-en").hidden = lang !== "en";
+    document.getElementById("terms-fr").hidden = !qcOpen;
+    if (termsPath) terms.querySelectorAll("a").forEach(function (a) { a.href = termsPath + a.getAttribute("data-anchor"); });
+    document.getElementById("back").href = SITE + ENTRY;
+    document.getElementById("brand").href = SITE + ENTRY;
+    // 「怎么用」第 3 步：地址做成链接，跟着环境走（显示文字 = 本站域名 + 入口路径）
+    var s3 = document.getElementById("step3");
+    s3.textContent = "";
+    var a3 = document.createElement("a"); a3.href = SITE + ENTER_CODE; a3.textContent = SHOWN_HOST + ENTRY;
+    s3.append(t.step3[0], a3, t.step3[1]);
+    var banner = document.getElementById("banner");
+    var paid = status === "success";
+    banner.hidden = !(paid || status === "cancel");
+    banner.className = "banner " + (paid ? "ok" : "warn");
+    banner.textContent = "";
+    if (paid || status === "cancel") {
+      var msg = document.createElement("p"); msg.textContent = paid ? t.ok : t.cancel; banner.appendChild(msg);
+    }
+    if (paid) {
+      // 付款成功：主按钮回入口页并直接弹输码框；两张商品卡和导语收起，只留提示、按钮、「怎么用」
+      var go = document.createElement("a"); go.className = "buy"; go.id = "enter-code"; go.href = SITE + ENTER_CODE; go.textContent = t.enterCode;
+      banner.appendChild(go);
+      // 入口页只有中文（R-120 12-04 trishot 现象 ①）：英文读者点过去先说一声
+      if (t.enterNote) { var note = document.createElement("p"); note.className = "note"; note.textContent = t.enterNote; banner.appendChild(note); }
+    }
+    // 标题「买《想三拍》」和导语整块收起：付过款不再写「买」（trishot 12-04 默认，PO 看稿时可改）
+    document.getElementById("intro").hidden = paid;
+    document.getElementById("products").hidden = paid;
+
+    var box = document.getElementById("products");
+    box.textContent = "";
+    var shown = products.filter(function (p) { return p.id !== "print" || showPrint; });
+    box.classList.toggle("single", shown.length === 1);
+    shown.forEach(function (p) {
+      var card = document.createElement("article");
+      card.className = "card";
+      var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = t[p.id + "Tag"];
+      var h = document.createElement("h2"); h.textContent = t[p.id];
+      var ul = document.createElement("ul");
+      // 纸质书预订（B1，pose-docs §6.1）：写最晚寄出日；过了日期自动改「付款后 N 天内寄出」、按钮回到「去付款」
+      var lis = t[p.id + "Li"].slice();
+      var pre = p.ships && p.available && p.preorder === true && p.ship_by;
+      if (p.ships && p.available && p.ship_by) {
+        var ymd = String(p.ship_by).split("-").map(Number);
+        lis.push(pre ? t.shipBy(t.date(ymd[0], ymd[1], ymd[2])) : t.shipDays(p.ship_days || 7));
+      }
+      lis.push(t.devices);  // 5 台设备（B8，pose-docs §6.3）：两张卡都写
+      lis.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      var price = document.createElement("div");
+      var priced = p.available && p.price_label;
+      price.className = "price" + (priced ? "" : " pending");
+      price.textContent = priced ? p.price_label + (taxExclusive ? t.plusTax : "") : t.pending;
+      var btn = document.createElement("button");
+      btn.className = "buy"; btn.type = "button"; btn.id = "buy-" + p.id;
+      btn.textContent = pre ? t.preorderBtn : t.buy; btn.disabled = !p.available;
+      var err = document.createElement("p"); err.className = "err"; err.hidden = true;
+      btn.addEventListener("click", function () { checkout(p.id, btn, err); });
+      var parts = [tag, h, ul];
+      // 英文页：付款前讲清书的内容是中文（每张卡都放，按钮上方）
+      if (t.contentNote) { var cn = document.createElement("p"); cn.className = "content-lang"; cn.textContent = t.contentNote; parts.push(cn); }
+      parts.concat([price, btn, err]).forEach(function (n) { card.appendChild(n); });
+      box.appendChild(card);
+    });
+  }
+
+  function checkout(id, btn, err) {
+    var t = T[lang];
+    if (PREVIEW) { err.textContent = t.preview; err.hidden = false; return; }
+    btn.setAttribute("data-label", btn.textContent); btn.disabled = true; btn.textContent = t.going; err.hidden = true;
+    fetch(API + "/book/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product: id, locale: lang })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { if (!j.url) throw new Error("no url"); location.href = j.url; })
+      .catch(function () { btn.disabled = false; btn.textContent = btn.getAttribute("data-label") || t.buy; err.textContent = t.fail; err.hidden = false; });
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("xsp-lang", lang); } catch (e) {}
+      render();
+      // 点过的那个随即隐藏 ⇒ 焦点交给现在显示的另一个，键盘用户不丢位置
+      var other = document.querySelector('.lang button[aria-pressed="false"]'); if (other) other.focus();
+    });
+  });
+
+  if (PREVIEW) {
+    // 审查稿：不连后端；价格按 11-16 定价写死在这里（正式页从 /book/products 取，后端读 POSE_TACTICS_PRICE_*_LABEL）
+    // 12-05 起首发只卖书码：审查稿里纸质书按不可买处理（不显示）
+    products = [{ id: "print", available: false, price_label: null, ships: true },
+                { id: "web", available: true, price_label: "C$19", ships: false }];
+    var rv = document.getElementById("review");
+    rv.hidden = false;
+    rv.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { status = b.getAttribute("data-status") || null; paintReview(); render(); });
+    });
+    function paintReview() { rv.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String((b.getAttribute("data-status") || null) === status)); }); }
+    paintReview();
+    render();
+    return;
+  }
+  render();
+  var apiReady = API !== null ? Promise.resolve(API)
+    : fetch("/book/beta/_env.json").then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (e) { return String(e.verify_url || "").replace(/\/book\/verify\/?$/, ""); });
+  apiReady.then(function (base) { API = base; return fetch(API + "/book/products"); }).then(function (r) { return r.ok ? r.json() : null; })
+    // 后台报的环境与页面判断的不一致（正式页连到测试后台或反过来）⇒ 当作没开，不让买
+    .then(function (j) { if (j && Array.isArray(j.products) && j.env === ENV) { products = j.products; qcOpen = j.qc_open === true;
+      termsPath = typeof j.terms_path === "string" && /^\/[\w\/.-]*$/.test(j.terms_path) ? j.terms_path : null;
+      taxExclusive = j.tax_exclusive === true; render(); } })
+    .catch(function () {});
+})();
+</script>
+<!-- @page-end -->
+</body>
+</html>
