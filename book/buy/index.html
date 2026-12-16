@@ -158,7 +158,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
   <div class="fine">
     <p data-t="adult"></p>
     <p id="region"></p>
-    <!-- 隐私说明（R-130 ⑫ 12-05，/book/privacy/ 中 #zh 英 #en，跟页面语言）；条款页上线后并排在同一行 -->
+    <!-- 隐私说明（R-130 ⑫ 12-05；R-120 12-16 起正式 /book/privacy/、测试 /book/beta/privacy/，中 #zh 英 #en，跟页面语言）；条款页上线后并排在同一行 -->
     <p id="legal"><a id="privacy"></a><span id="terms" hidden><span id="terms-zh"> · <a data-anchor="#zh" lang="zh-Hans">销售条款</a></span><span id="terms-en"> · <a data-anchor="#en" lang="en">Terms of sale</a></span><span id="terms-fr" hidden> · <a data-anchor="#fr" lang="fr">Conditions de vente (français)</a></span></span></p>
     <p data-t="ship"></p>
     <p data-t="help"></p>
@@ -261,8 +261,9 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
   // #enter-code：入口页认这个片段（载入时与 hashchange），直接弹输码框并从地址栏去掉（tactics-anim 12-04 定，eadab9b 起正式入口 /book/v3/）。⛔ 链接里永远不带书码。
   var ENTRY = ENV === "live" ? "/book/v3/" : "/book/beta/v3/";
   var ENTER_CODE = ENTRY + "#enter-code";
-  // 隐私说明页（R-130 ⑫，pose-docs 定稿；Coordinator 12-05 定地址 /book/privacy/，正式与测试同一页）
-  var PRIVACY_PATH = "/book/privacy/";
+  // 隐私说明页（R-130 ⑫，pose-docs 定稿；Coordinator 12-05 定地址 /book/privacy/）。
+  // R-120 12-16：/book/beta/privacy/ 已上线，正式与测试分开——按 ENV 取，测试 /book/beta/privacy/、正式 /book/privacy/（中 #zh 英 #en 同一行代码）。
+  var PRIVACY_PATH = ENV === "live" ? "/book/privacy/" : "/book/beta/privacy/";
   var API = ENV === "live" ? (root.getAttribute("data-api-live") || "").replace(/\/$/, "") : null;
   var PREVIEW = root.getAttribute("data-preview") === "1";
   // 审查稿挂在 claude.ai 上：链接写 posecap.com 全地址（测试入口），显示的域名也写 posecap.com
