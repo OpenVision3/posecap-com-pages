@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>球路闯关 v99</title>
+<title>球路闯关 v100</title>
 </head><body>
 <style>
 /* 一屏游戏：上 = 比分条，中 = 球场（2D 俯视 / 3D 转播，SVG 自己投影），下 = 优势条 + 字幕 + 按钮。球馆深色一种外观，不跟系统深浅色。 */
@@ -72,6 +72,8 @@ button.sm{padding:6px 10px;font-size:13px;border-radius:10px}
 .screen{position:absolute;inset:0;background:var(--hall);display:flex;flex-direction:column;gap:14px;padding:max(18px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));overflow:auto;z-index:5;max-width:560px;margin:0 auto}
 /* v96（产品负责人 11-18「回到首页按钮没法按。」：iPhone 从桌面图标全屏打开，页面顶到状态栏、底到横条）：.app、.screen 上下也让出 env(safe-area-inset-top/bottom)，
    大屏的左右留白也和 inset 取大的（横屏刘海那边）；不在全屏时 inset = 0，和原来一样 */
+/* R-125（产品负责人 12-01 手机 claude.ai App 试玩「界面上方空白太多」）：页面放在别人的框里（claude.ai 审查稿）时，安全区归外壳管，页面自己不再让上下的 inset */
+html.framed .app{padding-top:8px;padding-bottom:8px} html.framed .screen{padding-top:18px;padding-bottom:18px}
 .screen h1{font-size:30px;font-weight:900;margin:0;text-wrap:balance}
 /* v18 游戏化外观（试用者 2026-11-06：更像一个游戏产品） */
 #home{background:radial-gradient(120% 60% at 50% -10%,#2c5a43 0%,var(--hall) 60%),var(--hall)}
@@ -80,7 +82,7 @@ button.sm{padding:6px 10px;font-size:13px;border-radius:10px}
    只放首页（选关页）顶上，对局中、结算页不放（对局里「选关」先回首页）。相对地址 ../v3/，正式 /book/game/ → /book/v3/、测试 /book/beta/game/ → /book/beta/v3/ 都对；
    不在 posecap.com 上（审查稿、本机）没有入口页可回：显示成不能点的灰色 */
 .entryrow{display:flex}
-.entrybtn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#185943;color:#F2B01E;font:800 15px/1 'Noto Sans SC','PingFang SC',sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25);border:1px solid #2f5e47}
+.entrybtn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#185943;color:#F5C533;font:800 15px/1 'Noto Sans SC','PingFang SC',sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25);border:1px solid #2f5e47}
 .entrybtn.off{opacity:.45;pointer-events:none;cursor:default}
 .hero{position:relative;text-align:center;padding:18px 8px 14px;border-radius:20px;background:linear-gradient(160deg,#1f4a36,#132119 70%);border:2px solid #2f5e47;box-shadow:inset 0 0 0 4px rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.35);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),linear-gradient(transparent,rgba(82,183,136,.25));transform:perspective(300px) rotateX(55deg);pointer-events:none}
@@ -131,7 +133,7 @@ button.sm{padding:6px 10px;font-size:13px;border-radius:10px}
 .aihead{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.aihead b{color:var(--good)}
 .aitext{padding:10px 12px;overflow:auto;white-space:pre-wrap;font-size:14px;line-height:1.65}
 .hud.ok{border-color:var(--gold);color:var(--gold)} .hud.early{border-color:var(--bad);color:#ff9a9d} .hud.late{border-color:#f0a23a;color:#ffc37a}
-.hud{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:13px;padding:5px 10px;border-radius:10px;white-space:pre-line;pointer-events:none;z-index:2;font-variant-numeric:tabular-nums}
+.hud{position:absolute;left:8px;top:8px;max-width:46%;background:rgba(0,0,0,.55);border:1px solid var(--gold);color:var(--gold);font-weight:800;font-size:13px;padding:5px 10px;border-radius:10px;white-space:pre-line;pointer-events:none;z-index:2;font-variant-numeric:tabular-nums}
 .handchip{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--fg);font-weight:800;font-size:12px;padding:4px 9px;border-radius:10px;pointer-events:none;z-index:2}
 .handchip.opside{bottom:auto;top:8px;left:auto;right:8px}   /* 对手的握拍手：球场右上角（他那边），不挡左上角的计时牌和中间的高球弧线 */
 .stage:has(#mini:not([hidden])) .handchip.opside{right:72px}
@@ -241,12 +243,14 @@ body:has(#thumbPad:not([hidden])) #backZones{display:none}
 .seg button[aria-pressed="true"]{border-color:var(--me);background:#2a2018}
 .seg button small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
 .seg.tiers{grid-template-columns:repeat(2,1fr)}
+.seg button.wide{grid-column:1/-1} .seg button.dim{opacity:.55;border-style:dashed}   /* 整局比赛（R-125 试玩：手机上找不到入口）：占一整行；入门档灰掉写明换档 */
 .padmap span:nth-child(even){text-align:right}
 .padtest{display:flex;flex-wrap:wrap;gap:6px}
 .padtest b{min-width:44px;padding:6px 8px;border-radius:8px;background:var(--panel);border:2px solid var(--line);text-align:center;font-size:13px}
 .padtest b.on{background:var(--gold);color:#1d1d1d;border-color:var(--gold)}
 .simrow{display:flex;gap:8px;align-items:center;font-weight:700}
-.padtoast{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--gold);color:#1d1d1d;font-weight:800;padding:6px 14px;border-radius:999px;z-index:20;pointer-events:none}
+/* 黄色提示条（R-120 产品负责人 12-08「黄色弱点框能改一下为圆角矩形吗」）：圆角矩形、左右留边；比赛中放在顶栏下面，不盖右上角的按钮（位置在 padToast 里按顶栏量） */
+.padtoast{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(520px,calc(100vw - 24px));box-sizing:border-box;background:var(--gold);color:#1d1d1d;font-weight:800;line-height:1.4;padding:8px 14px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:20;pointer-events:none}
 .rmap{background:#fffdf7;border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .rmap svg{width:100%;min-width:640px;height:auto;display:block}
 .rmap [data-no]{cursor:pointer}
@@ -281,8 +285,34 @@ body:has(#thumbPad:not([hidden])) #backZones{display:none}
 .big{font-size:18px;padding:14px}
 #btnGo{position:sticky;bottom:0;z-index:2;box-shadow:0 -10px 18px 6px var(--hall),0 3px 0 rgba(0,0,0,.35)}   /* 选关页一直看得见「开始比赛」（试用者 2026-11-03：要滚屏才看见，新用户不知道从哪开始） */
 .first{background:#2a2018;border:2px solid var(--me);border-radius:12px;padding:8px 12px;color:var(--fg)!important;font-weight:700}
+.rp{background:var(--panel);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.rp h2{margin:0 0 2px;color:var(--gold);font-size:16px}
+.rp table{border-collapse:collapse;font-size:13px;width:100%}
+.rp td,.rp th{padding:3px 4px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.rp th{color:var(--muted);font-weight:600}
+.rp .num{text-align:right;font-variant-numeric:tabular-nums}
+.rp .line{font-size:14px;line-height:1.7}
+.rp .evid{display:flex;flex-wrap:wrap;gap:6px}
+.rp .turn{color:var(--gold);font-weight:800;text-decoration:underline}
+.rp .krow{border-top:1px solid rgba(255,255,255,.1);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.rp .krow:first-of-type{border-top:0;padding-top:0}
+.rp small{color:var(--muted)}
+/* 简要版（R-125 12-02 分两层）：比分一句话 + 做得好的 1–2 条 + 下一步练什么 2–3 条，手机上一屏看完 */
+.brief .head{font-size:20px;font-weight:800} .brief .head small{display:block;font-size:14px;font-weight:600;color:var(--fg);margin-top:2px}
+.brief h3{margin:6px 0 0;font-size:14px;color:var(--gold)} .brief .good{color:var(--good);font-size:14px}
+.brief .step{display:flex;flex-direction:column;gap:4px;font-size:14px} .brief .step .bacts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:12px} .brief .step .bacts>*{margin:0;width:auto;flex:none}
+details.rp{display:block} details.rp>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.rp>summary::-webkit-details-marker{display:none} details.rp>summary h2{margin:0} details.rp>summary::after{content:"展开 ▾";color:var(--muted);font-size:13px}
+details.rp[open]>summary::after{content:"收起 ▴"} details.rp[open]>summary{margin-bottom:6px} details.rp>div{display:flex;flex-direction:column;gap:6px}
+.rpdet{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px} .rpdet h2{margin:0;font-size:16px}
+.rp svg{width:100%;height:70px}
 .res{display:grid;grid-template-columns:1fr auto;gap:6px 12px;background:var(--panel);border-radius:12px;padding:12px 14px}
 .res span:nth-child(even){font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+/* 结算页成绩表：一行一条，标签和数值同一行放得下就一行，放不下数值换到下一行靠右（R-125 产品负责人 12-01「表格换行太多」） */
+.res.rows{display:flex;flex-direction:column;gap:4px;padding:10px 14px;line-height:1.35}
+.res.rows .r{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+.res.rows .r>span:first-child{flex:1 1 auto}
+.res.rows .r>span:last-child{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
 .stars{font-size:40px;letter-spacing:6px;color:var(--gold);text-align:center}
 .stars .off{color:var(--line)}
 .warm{flex:1;position:relative;background:var(--panel);border-radius:16px;min-height:300px}
@@ -337,12 +367,13 @@ svg text{font-family:var(--font)}
     <div class="entryrow"><a id="btnEntry" class="entrybtn" href="../v3/">← 返回主页</a></div>
     <div class="hero">
       <svg class="shuttle" viewBox="-16 -14 32 32" aria-hidden="true"><g style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))"><polygon points="0,10 -9,-8 9,-8" fill="#fff" stroke="#555" stroke-width="1.5"/><line x1="-3" y1="-8" x2="-1" y2="9" stroke="#bbb" stroke-width="1"/><line x1="3" y1="-8" x2="1" y2="9" stroke="#bbb" stroke-width="1"/><circle cx="0" cy="11" r="4.5" fill="#F7F7F7" stroke="#555" stroke-width="1.5"/></g></svg>
-      <h1>球路闯关<span class="ver">v99</span></h1>
+      <h1>球路闯关<span class="ver">v100</span></h1>
       <p class="tag">羽毛球战术闯关 · 9 级对手 · 35 页球路</p>
       <button class="plbtn" id="btnPlayer">👤 <span id="plName"></span> ▾</button> <button class="plbtn" id="btnCode" data-bookcode-btn>🔑 输入书码</button>
       <div class="hstats" id="hStats"></div>
       <div class="lprog" id="hProg"></div>
     </div>
+    <button class="pri" id="btnLastRep" hidden>📋 上一场比赛的复盘报告</button>   <!-- R-125：放首屏，回到选关、刷新后都找得到 -->
     <p class="first">第一次玩：选好档位，点最下面的「▶ 开始比赛」就行。1–3 级只管选球路，回中、启动都自动帮你做。</p>
     <details class="howto"><summary>怎么玩</summary><p>他击球 → 落点出来 → 球落地前选 1、2、3 打回去。4 级起打完要自己回中（方向键每按一下挪一格），7 级起他一击球还要自己启动（启动步）：按「⚡ 启动」或空格。</p></details>
     <h2>档位</h2>
@@ -352,6 +383,7 @@ svg text{font-family:var(--font)}
     <div class="seg" id="modes">
       <button id="mRespond" aria-pressed="true">应对模式<small>对手怎么打，你就怎么接</small></button>
       <button id="mActive" aria-pressed="false">主动模式<small>先想好球路，再开打</small></button>
+      <button id="mMatch" class="wide" aria-pressed="false" hidden>🏆 整局比赛<small id="mMatchSub">打一整局，打完看复盘报告</small></button>
     </div>
     <div id="planBox" hidden>
       <h2>这一场打哪条球路</h2>
@@ -447,7 +479,9 @@ svg text{font-family:var(--font)}
   <section class="screen" id="end" hidden>
     <h1 id="endTitle">赢了！</h1>
     <div class="stars" id="endStars"></div>
-    <div class="res" id="endRes"></div>
+    <div id="endBrief" hidden></div>   <!-- R-125 12-02「一份报告、分两层」：比赛的结算页只放简要那一屏 -->
+    <button class="pri big" id="btnReport" hidden>📋 看完整报告</button>
+    <div class="res rows" id="endRes"></div>
     <p id="endHint"></p>
     <div class="coach" id="endWeak"></div>
     <div class="coach" id="endCoach"></div>
@@ -455,15 +489,22 @@ svg text{font-family:var(--font)}
     <button class="pri big" id="btnAgain">再打一场</button>
     <button id="btnBack">回到选关</button>
   </section>
+
+  <section class="screen" id="report" hidden>
+    <h1 id="rpTitle">复盘报告</h1>
+    <p class="note" id="rpNote"></p>
+    <div id="rpBody"></div>
+    <button id="rpBack">回到结算页</button>
+  </section>
 </div>
 
-<script>window.BOOKCODE_CONFIG = {"free_pages": [1, 2, 3, 4, 5, 6, 7], "front_matter_free": true, "free_levels": {"first": 1, "last": 3}, "storage_key": "xsp_bookcode_v1", "verify_url": "", "buy_url": "", "buy_text": "没有？到 posecap.com 购买。", "have_text": "已有书码？在这里输入。", "term_text": "", "pro_text": "", "device_limit": 5, "support_email": "privacy@posecap.com", "provinces": [{"code": "AB", "name": "艾伯塔"}, {"code": "BC", "name": "不列颠哥伦比亚"}, {"code": "MB", "name": "曼尼托巴"}, {"code": "NB", "name": "新不伦瑞克"}, {"code": "NL", "name": "纽芬兰与拉布拉多"}, {"code": "NS", "name": "新斯科舍"}, {"code": "NT", "name": "西北地区"}, {"code": "NU", "name": "努纳武特"}, {"code": "ON", "name": "安大略"}, {"code": "PE", "name": "爱德华王子岛"}, {"code": "QC", "name": "魁北克"}, {"code": "SK", "name": "萨斯喀彻温"}, {"code": "YT", "name": "育空"}, {"code": "OUTSIDE", "name": "加拿大以外"}], "test_codes": [], "texts": {"title": "输入书码", "lead": "输一次，这台设备上的翻页版、动画和闯关都能用。", "placeholder": "例如 ABCD-EFGH-JKLM", "go": "解锁", "cancel": "取消", "ok": "已解锁。", "invalid": "这个书码不对，请再核对一下。", "expired": "这个书码已在 {date} 到期。纸质书照样能看。", "device_limit": "这个书码已经用在 {n} 台设备上了，不能再加新的设备。", "devices": "一个书码最多用在 {n} 台设备上。按浏览器算：同一台手机上的两个浏览器算两台；清掉网站数据后再输入，会多占一台。", "reset": "设备用满了，写信给我们，可以帮你重置：{email}", "not_open": "输入书码的地方还没开放，开放以后就在这里输入。", "network": "连不上验码服务，请检查网络后再试。", "province_title": "选你所在的省份", "province_prompt": "第一次用这个书码要选一次省份，以后换设备不用再选。", "region_not_available": "这个书码目前只能在加拿大使用（魁北克除外）。纸质书照样能看。", "revoked": "这个书码已停用。", "rate_limited": "试错太多次了，请过一会儿再试。", "badge": "已解锁"}};</script>
+<script>window.BOOKCODE_CONFIG = {"free_pages": [1, 2, 3, 4, 5, 6, 7], "front_matter_free": true, "free_levels": {"first": 1, "last": 3}, "storage_key": "xsp_bookcode_v1", "verify_url": "https://tactics-book-live-production.up.railway.app/book/verify", "buy_url": "/book/buy/", "buy_text": "没有？到 posecap.com 购买。", "have_text": "已有书码？在这里输入。", "term_text": "书码含 3 年网页版，从你第一次输入书码那天算起。", "pro_text": "", "term_pro_text": "", "device_limit": 5, "support_email": "privacy@posecap.com", "provinces": [{"code": "AB", "name": "艾伯塔"}, {"code": "BC", "name": "不列颠哥伦比亚"}, {"code": "MB", "name": "曼尼托巴"}, {"code": "NB", "name": "新不伦瑞克"}, {"code": "NL", "name": "纽芬兰与拉布拉多"}, {"code": "NS", "name": "新斯科舍"}, {"code": "NT", "name": "西北地区"}, {"code": "NU", "name": "努纳武特"}, {"code": "ON", "name": "安大略"}, {"code": "PE", "name": "爱德华王子岛"}, {"code": "QC", "name": "魁北克"}, {"code": "SK", "name": "萨斯喀彻温"}, {"code": "YT", "name": "育空"}, {"code": "OUTSIDE", "name": "加拿大以外"}], "test_codes": [], "texts": {"title": "输入书码", "lead": "输一次，这台设备上的翻页版、动画和闯关都能用。", "placeholder": "例如 ABCD-EFGH-JKLM", "go": "解锁", "cancel": "取消", "ok": "已解锁，有效期到 {date}。", "invalid": "这个书码不对，请再核对一下。", "expired": "这个书码已在 {date} 到期。纸质书照样能看。", "device_limit": "这个书码已经用在 {n} 台设备上了，不能再加新的设备。", "devices": "一个书码最多用在 {n} 台设备上。按浏览器算：同一台手机上的两个浏览器算两台；清掉网站数据后再输入，会多占一台。", "reset": "设备用满了，写信给我们，可以帮你重置：{email}", "not_open": "输入书码的地方还没开放，开放以后就在这里输入。", "network": "连不上验码服务，请检查网络后再试。", "province_title": "选你所在的省份", "province_prompt": "第一次用这个书码要选一次省份，以后换设备不用再选。", "region_not_available": "这个书码目前只能在加拿大使用（魁北克除外）。纸质书照样能看。", "revoked": "这个书码已停用。", "rate_limited": "试错太多次了，请过一会儿再试。", "badge": "已解锁 · 有效期到 {date}"}, "texts_en": {"term_text": "Your book code includes 3 years of web access, starting from the day you first enter it.", "ok": "Unlocked, valid until {date}.", "badge": "Unlocked, valid until {date}"}};</script>
 <script>/* 书码软锁：共用的解锁小模块（R-120，产品负责人 2026-11-14「锁还没派人做：三句话定了才能开工；按建议」：先做软锁）。
    构建时内联进入口页、球路闯关（tactics-anim）、第 3 版网页动画、翻页版（tactics-book）；各页只调 window.BookCode。
    ⚠ 软锁：只在页面上拦，内容照样在页面里（不是硬锁）。
 
    配置：页面在内联本文件之前放 window.BOOKCODE_CONFIG（tactics-book 的叫法；BOOKCODE_CFG 也认），值来自 config/access.yaml：
-     storage_key, verify_url, test_codes, buy_url, have_text, buy_text, term_text, pro_text, device_limit, support_email, texts（输码框文字，tactics-book 出稿，键见下面 TX），
+     storage_key, verify_url, test_codes, buy_url, have_text, buy_text, term_text, term_pro_text（第 14 版）, pro_text, device_limit, support_email, texts（输码框文字，tactics-book 出稿，键见下面 TX），
      free_pages（页码表）, front_matter_free, free_levels {first, last}（闯关、入口页用；动画 / 翻页版可以不给）。
    公开包 test_codes 必须是空数组（pack_posecap 查；scripts/bookcode.py 也查）。
 
@@ -491,9 +532,15 @@ svg text{font-family:var(--font)}
    入口按钮（第 12 版，产品负责人 11-18「输入书码后，入口页还显示“输入书码”」，Coordinator 转，R-120）：
      页面上的「输入书码」按钮加属性 data-bookcode-btn，载入时和验码成功后由本模块换字：没解锁「🔑 输入书码」，解锁后「🔑 已解锁」，点开还是同一个框（看状态、换码）。
      label() 返回当前该写的字、paint() 重画一遍（自己管按钮字的页面用）。文案键 btn / btn_on，配置 texts 里给了以配置为准。
-     页面上不显示到期日（11-14「期限句先不上」，term_status = omitted）：状态行写 texts.badge、验码成功写 texts.ok，都读共享配置（tactics-ai 11-18 已改成「已解锁」「已解锁。」）；兜底文案同步去日期，配置里万一还带 {date} 也不留「到」字。只有到期提示 expired 带日期。 */
+     （第 12 版曾不显示到期日：11-14「期限句先不上」，term_status = omitted；第 14 版改回，见下）
+   期限和到期日（第 14 版，R-125 / R-120 11-24：pose-docs 合规包 §15 结论「书码不算预付卡」，产品负责人 11-24「两样都可以。」——3 年从第一次输码那天算起，订 Pro 不暂停、不延长）：
+     状态行 texts.badge、验码成功 texts.ok 里的 {date} 换成到期日（服务端回的 expires_at，没有就取凭据 exp）；写不带 {date} 的文字照旧只写「已解锁」，所以共享配置没改之前页面不变。
+     日期拿不到时，「，有效期到 」「 · 到 」这类剩下的半句一起去掉，不留空的「到」。
+     输码框底下一行：Pro 那句 pro_text、期限句 term_text（§4.2 短版）、term_pro_text（「订阅 Pro 不会延长或暂停书码的 3 年。」），配置给了才出。
+     计时只在第一次成功激活时开始（服务端定 exp）：选魁北克被拦、输错码都不写凭据，本模块不在本机自己算起算日；不设兑换截止日。
+     测试码（审查稿 / 本机）的本机凭据按 3 年算，日期和上线版一个样子。 */
 (function () {
-  const BOOKCODE_VERSION = "13";   // 两边打包时核对是不是同一版：改了接口或行为就加一
+  const BOOKCODE_VERSION = "15";   // 两边打包时核对是不是同一版：改了接口或行为就加一
   const TX = {   // 文案兜底（以配置 texts 为准；键名同 tactics-book docs/book/v3.0/bookcode_copy.md 第 5 节）
     title: "输入书码", lead: "", placeholder: "", go: "解锁", cancel: "取消", ok: "已解锁。", ok_nodate: "已解锁。",
     invalid: "这个书码不对，请再核对一下。", revoked: "这个书码已停用。", rate_limited: "输错太多次了，请稍后再试。", unavailable: "现在验不了书码，请稍后再试。",
@@ -501,11 +548,33 @@ svg text{font-family:var(--font)}
     not_open: "输入书码的地方还没开放，开放以后就在这里输入。", network: "连不上验码服务，请检查网络后再试。", badge: "已解锁", btn: "🔑 输入书码", btn_on: "🔑 已解锁", empty: "先输入书码",
     checking: "正在核对……", term_draft: "", buy_soon: "购买即将开放。", title_on: "书码", close: "关闭",   // title_on / close：第 13 版已解锁时框的标题和按钮（配置 texts 没给就用这里）
   };
+  /* 第 15 版：英文（R-130，产品负责人 12-05「1 选 A」只翻界面，Coordinator 按默认：模块内置英文兜底 TX_EN，tactics-ai 以后在配置 texts_en 覆盖）。
+     用哪种语言跟页面走：<html lang="zh-CN"> 以 en 开头就出英文（页面按 xsp_lang 定好再设 lang；没接英文的页面照旧中文，框不会单独变英文）。
+     have_text / buy_text / pro_text / term_text / term_pro_text 英文也走 texts_en（同名键）；英文缺了照出中文，不悄悄去掉（条款类不能漏）。 */
+  const TX_EN = {
+    title: "Enter book code", lead: "Enter it once and the flipbook, animations and challenge levels all work on this device.", placeholder: "e.g. ABCD-EFGH-JKLM",
+    go: "Unlock", cancel: "Cancel", ok: "Unlocked.", ok_nodate: "Unlocked.",
+    invalid: "That code doesn't look right. Please check it and try again.", revoked: "This book code has been deactivated.",
+    rate_limited: "Too many tries. Please wait a little and try again.", unavailable: "Book codes can't be checked right now. Please try again later.",
+    region_not_available: "For now, book codes can only be used in Canada (outside Quebec).",
+    province_title: "Choose your province or territory", province_prompt: "Choose once, the first time you use this code. Other devices won't ask again.",
+    devices_left: "This code can be used on {left} more device(s).", expired: "This book code expired on {date}.",
+    device_limit: "This book code is already used on {n} devices and can't be added to another one.",
+    devices: "One book code works on up to {n} devices. Each browser counts: two browsers on one phone count as two, and entering the code again after clearing site data uses one more.",
+    reset: "All devices used up? Email us and we can reset them: {email}",
+    not_open: "Book code entry isn't open yet. When it opens, you'll enter your code here.", network: "Can't reach the code check. Please check your connection and try again.",
+    badge: "Unlocked", btn: "🔑 Enter book code", btn_on: "🔑 Unlocked", empty: "Enter your book code first.", checking: "Checking…", term_draft: "",
+    buy_soon: "Buying opens soon.", title_on: "Book code", close: "Close",
+    have_text: "Already have a book code? Enter it here.", buy_text: "Don't have one? Buy it at posecap.com.",
+  };
+  const PROV_EN = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia",
+    NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon", OUTSIDE: "Outside Canada" };
+  const isEn = () => { try { return /^en/i.test(document.documentElement.lang || ""); } catch (e) { return false; } };
   const ENV = (() => { try { const h = location.hostname.replace(/^www\./, ""), beta = /^\/book\/beta(\/|$)/.test(location.pathname);
     return h === "posecap.com" ? (beta ? "beta" : "prod") : "test"; } catch (e) { return "test"; } })();   // 出错落在测试那一侧
   const envKey = (k) => (ENV === "prod" ? k : k + "_beta");
   const RAW = window.BOOKCODE_CONFIG || window.BOOKCODE_CFG || {};
-  const C = Object.assign({ storage_key: "xsp_bookcode_v1", verify_url: "", test_codes: [], buy_url: "", have_text: "", buy_text: "", term_text: "", pro_text: "", device_limit: 5, support_email: "",
+  const C = Object.assign({ storage_key: "xsp_bookcode_v1", verify_url: "", test_codes: [], buy_url: "", have_text: "", buy_text: "", term_text: "", term_pro_text: "", pro_text: "", device_limit: 5, support_email: "",
     free_pages: [1, 2, 3, 4, 5, 6, 7], front_matter_free: true, free_levels: { first: 1, last: 3 } }, RAW);
   C.storage_key = envKey(C.storage_key);
   if (ENV === "prod") C.test_codes = [];                       // 正式一侧不认测试码（公开包本来就不带）
@@ -517,8 +586,12 @@ svg text{font-family:var(--font)}
       if (st && /^prod/i.test(String(st.env || ""))) return; } catch (x) { /* 问不到 status 不拦：验码时后台自己会拒 */ }
     C.verify_url = v; C.buy_url = b;
   }).catch(() => {});
-  const texts = Object.assign({}, TX, RAW.texts || RAW.text || {});
-  const T = (k, date) => String(texts[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
+  const RAW_EN = RAW.texts_en || {};
+  const texts = () => isEn() ? Object.assign({}, TX_EN, RAW_EN) : Object.assign({}, TX, RAW.texts || RAW.text || {});
+  const CT = (k) => (isEn() && (RAW_EN[k] || TX_EN[k])) || C[k] || "";   // 配置里的整句（have_text 等）：英文先 texts_en、再内置英文；都没有（Pro、期限句）照出中文
+  const T = (k, date) => String(texts()[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
+  // 第 14 版：带到期日的状态文字；日期拿不到就把「，有效期到 」「 · 到 」这类空半句去掉（不留空的「到」）
+  const Td = (k, date) => date ? T(k, date) : T(k, "").replace(/\s*[，,·]?\s*(有效期)?(到|至)\s*(为止)?\s*(?=[。.]?$)/, "").replace(/,?\s*(valid\s+)?(until|through)\s*(?=\.?$)/i, "");
   const subs = [];
   function read() { try { return JSON.parse(localStorage.getItem(C.storage_key) || "null"); } catch (e) { return null; } }
   function write(v) { try { localStorage.setItem(C.storage_key, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -539,6 +612,7 @@ svg text{font-family:var(--font)}
   function info() { if (!unlocked()) return null; const s = read(), pl = payload(s.credential); return { expires_at: new Date(pl.exp * 1000).toISOString(), code_tail: String(s.code_tail || "") }; }
   const norm = (c) => String(c || "").trim().toUpperCase().replace(/\s+/g, "");
   const day = (iso) => (iso ? String(iso).slice(0, 10) : "");
+  const localDay = (iso) => { try { const d = new Date(iso); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); } catch (e) { return ""; } };   // 凭据 exp → 本地日期（toISOString 是 UTC，晚上会差一天）
   const ERR = { invalid_code: "invalid", code_revoked: "revoked", code_expired: "expired", device_limit: "device_limit", rate_limited: "rate_limited",
     province_required: "province", region_not_available: "region_not_available", disabled: "unavailable", not_configured: "unavailable", bad_request: "invalid" };
   const endpoint = () => /\/book\/verify\/?$/.test(C.verify_url) ? C.verify_url : C.verify_url.replace(/\/+$/, "") + "/book/verify";
@@ -560,7 +634,8 @@ svg text{font-family:var(--font)}
       if (province === "QC") return { ok: false, reason: "region_not_available" };    // 模拟 403 region_not_available
       if (province) { s0.test_activated = true; write(s0); }
       const now = Math.floor(Date.now() / 1000);
-      return { ok: true, credential: `bc1.${b64url({ v: 1, s: "book3", exp: now + 30 * 86400, iat: now })}.test`, expires_at: null, test: true };
+      const end = new Date(); end.setFullYear(end.getFullYear() + 3);   // 第 14 版：测试凭据也按 3 年（从这次成功激活起），日期和上线版一个样子
+      return { ok: true, credential: `bc1.${b64url({ v: 1, s: "book3", exp: Math.floor(end.getTime() / 1000), iat: now })}.test`, expires_at: null, test: true };
     }
     return { ok: false, reason: "not_open" };
   }
@@ -608,7 +683,8 @@ svg text{font-family:var(--font)}
       if (!r.ok && r.reason === "province") { m.textContent = ""; q("pt").textContent = T("province_title"); q("pq").textContent = T("province_prompt"); /* 标题、说明分两行（tactics-book 11-14：挤在一行没标点） */ q("prov").style.display = "block"; return; }   // 首次激活：选省份后再点一次
       if (r.ok) {
         const left = r.devices && r.devices.max ? r.devices.max - r.devices.used : null;
-        m.style.color = "#2d7a4f"; m.textContent = T("ok").replace(/[，,]\s*到\s*为止/, "") + (left != null ? " " + T("devices_left").replace("{left}", left) : "");   // 契约：对外先不写期限（不显示到期日）
+        const inf = info(), until = day(r.expires_at) || (inf ? localDay(inf.expires_at) : "");
+        m.style.color = "#2d7a4f"; m.textContent = Td("ok", until) + (left != null ? " " + T("devices_left").replace("{left}", left) : "");   // 第 14 版：成功写到期日（texts.ok 带 {date} 时）
         setTimeout(() => { close(); paintBtns(); if (subs.length) subs.forEach((f) => { try { f(true); } catch (e) {} }); else location.reload(); }, 900);   // 有人订阅就不刷新（翻页版要停在原处）
       } else { m.style.color = "#b4462b"; m.textContent = (T(r.reason, day(r.expires_at)) || T("invalid")) + (r.reason === "device_limit" && T("reset") ? " " + T("reset") : ""); }
     });
@@ -625,20 +701,21 @@ svg text{font-family:var(--font)}
     box.dataset.on = inf ? "1" : "";
     if (inf) { q("h").textContent = "🔑 " + T("title_on"); q("x").textContent = T("close"); box.setAttribute("aria-label", T("title_on")); }
     for (const k of ["i", "ok", "b", "t", "m"]) q(k).style.display = inf ? "none" : "";
-    q("why").textContent = inf ? T("badge").replace(/ · 到 $/, "") : (opt.reason || "");   // 第 12 版：不显示到期日（11-14「期限句先不上」，term_status = omitted；到期提示 expired 照旧带日期）
-    q("have").textContent = inf ? "" : C.have_text; q("r").textContent = T("lead"); q("dev").textContent = T("devices");
+    q("why").textContent = inf ? Td("badge", localDay(inf.expires_at)) : (opt.reason || "");   // 第 14 版：badge 带 {date} 时写到期日（合规结论后改回）；到期提示 expired 照旧带日期
+    q("have").textContent = inf ? "" : CT("have_text"); q("r").textContent = T("lead"); q("dev").textContent = T("devices");
     q("m").textContent = ""; q("i").value = ""; q("prov").style.display = "none";
-    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");   // 省份表以配置为准
+    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${(isEn() && PROV_EN[k]) || v}</option>`).join("");   // 省份表以配置为准
     const b = q("b"); b.textContent = "";
+    const buyText = CT("buy_text");
     if (C.buy_url) {   // 只把句子里的网址那几个字做成链接（产品负责人 11-16「这个能加上链接吗」）；新窗口打开，闯关里点了不丢进度。句子里找不到网址就整句做链接
       let host = ""; try { host = new URL(C.buy_url).hostname.replace(/^www\./, ""); } catch (e) {}
-      const k = host ? C.buy_text.indexOf(host) : -1, lk = k >= 0 ? host : C.buy_text, at = k >= 0 ? k : 0;
+      const k = host ? buyText.indexOf(host) : -1, lk = k >= 0 ? host : buyText, at = k >= 0 ? k : 0;
       const a = document.createElement("a"); a.href = C.buy_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = lk; a.style.color = "#c25a12"; a.style.textDecoration = "underline";
-      b.append(C.buy_text.slice(0, at), a, C.buy_text.slice(at + lk.length));
+      b.append(buyText.slice(0, at), a, buyText.slice(at + lk.length));
     }
     else if (ENV === "beta") b.textContent = T("buy_soon");   // beta 读不到测试支付地址：购买「即将开放」
-    else if (C.buy_text) b.textContent = C.buy_text;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
-    q("t").textContent = [C.pro_text, C.term_text].filter(Boolean).join("　");   // Pro 那句、期限句：配置给了才出（现在都不带）   // 期限句：config 里有就用；空着时只在审查稿出草稿
+    else if (buyText) b.textContent = buyText;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
+    q("t").textContent = [C.pro_text && CT("pro_text"), C.term_text && CT("term_text"), C.term_pro_text && CT("term_pro_text")].filter(Boolean).join(isEn() ? " " : "　");   // Pro 那句、期限句、「订阅 Pro 不会延长或暂停书码的 3 年。」：配置给了才出（第 14 版加第三句）
     box.style.display = "flex"; setTimeout(() => (inf ? q("x") : q("i")).focus(), 30);
   }
   /* 第 12 版：页面上带 data-bookcode-btn 的入口按钮跟着状态换字——没解锁「🔑 输入书码」，解锁后「🔑 已解锁」（点开是同一个框；第 13 版起已解锁时只看状态、不能输码）。
@@ -650,6 +727,7 @@ svg text{font-family:var(--font)}
     pageOpen, levelOpen, isFreePage, isFreeLevel, cfg: C, env: ENV, key: envKey, label: btnLabel, paint: paintBtns };   // label() / paint()：入口按钮的字（第 12 版）   // env / key(k)：闯关存档等按同一条判定分开正式和测试（第 11 版）
 })();
 </script>
+<script>try { if (window.self !== window.top) document.documentElement.classList.add("framed"); } catch (e) { document.documentElement.classList.add("framed"); }</script>
 <script>/* 球路闯关游戏的引擎：纯函数 + 一个回合状态机，不碰页面。页面（game.html）和 node 模拟（tests/game_sim.js）共用。
    时间一律是真实秒数；页面按年龄档放慢显示。坐标：米，球网 y = 0，我方 y > 0，对手 y < 0，x 横向。 */
 function makeEngine(DATA, rng) {
@@ -843,7 +921,7 @@ function makeEngine(DATA, rng) {
   }
 
   /* ---------- 一场比赛 ---------- */
-  function newMatch(levelN, tierId, mode, planPage, adj, hand, sta) {   // hand = 握拍手 "R" / "L"；sta = {me, op} 体能档（玩家资料，op 空 = 按级别）
+  function newMatch(levelN, tierId, mode, planPage, adj, hand, sta, scoring) {   // hand = 握拍手 "R" / "L"；sta = {me, op} 体能档（玩家资料，op 空 = 按级别）；scoring = 比赛模式的计分（R-125，空 = 打到这一级的 points 分）
     const level = lvOf(levelN), tier = G.tiers.find((t) => t.id === tierId);
     const plan = mode === "active" ? DATA.active.find((a) => a.page === planPage) : null;
     const me = adjusted(G.players[tier.player], adj);
@@ -854,7 +932,7 @@ function makeEngine(DATA, rng) {
       hand: hand === "L" ? "L" : "R", bhOn, bhSign: hand === "L" ? 1 : -1,
       opHand: rng() < (level.op_left || 0) ? "L" : "R",   // 对手握拍手：第 6 级固定左手，7–9 级随机
       opBhOn: !!B && (level.backhand || 0) > 0,   // 4 级起打对手反手后场有用（5–7 岁也算：他们不用分左右，但打到那一角照样占便宜）   // 反手那一边的物理 x 符号：右手 = 自己左边 = -x
-      level, tier, mode, plan, me, score: { me: 0, op: 0 }, server: "me", points: [], ctrl, nOpts: optCount(levelN, tier, adj),
+      level, tier, mode, plan, me, score: { me: 0, op: 0 }, server: "me", points: [], rule: scoring || { points: level.points }, interval: false, ctrl, nOpts: optCount(levelN, tier, adj),
       weak: level.weak_fixed || pick(Object.keys(G.weak_pool || { back: 1 })), wk: { hits: 0, pts: 0, cur: 0, found: false, list: [] }, scout: {},   // 对手弱点 + 球探本
       sta: { me: 1, op: 1 }, cap: { me: 1, op: 1 },   // 体能；cap = 这一局还能补到多少
       staK: { me: staProf((sta && sta.me) || "mid"), op: staProf((sta && sta.op) || level.op_sta || "mid") },
@@ -1233,9 +1311,18 @@ function makeEngine(DATA, rng) {
     const lastBad = [...m.log.choices].reverse().find((c) => c.grade === "bad");
     const p = { winner, why, rally: m.rally, plan: m.planDone, exploit, found, shifted, hint: winner === "op" ? (rec && rec.grade === "bad" ? rec : lastBad || null) : null, idle: !!(m.flight && m.flight.idle), timing: m.pt };
     m.points.push(p);
-    const pts = m.level.points;
-    m.over = m.score.me >= pts || m.score.op >= pts;
-    return { type: "point", ...p };
+    m.over = gameOver(m.score, m.rule);
+    const lead = Math.max(m.score.me, m.score.op), brk = !m.over && !m.interval && m.rule.interval_at && lead >= m.rule.interval_at;
+    if (brk) m.interval = true;   // 领先方先到 interval_at 分：局中休息一次（3×15：8 分，R-125）
+    return { type: "point", ...p, interval: !!brk };
+  }
+
+  /* 这一局打完没有。rule = {points, lead?, cap?}：先到 points 分；有 lead 时还要领先这么多分；到 cap 分直接赢。
+     比赛模式 15 分制照 BWF 3×15（Alternative Laws / Appendix 3）：14 平以后领先 2 分，20 平以后拿到第 21 分赢（R-125 12-01） */
+  function gameOver(s, r) {
+    const a = Math.max(s.me, s.op), b = Math.min(s.me, s.op);
+    if (r.cap && a >= r.cap) return true;
+    return a >= r.points && (!r.lead || a - b >= r.lead);
   }
 
   /* 一场结束：星 */
@@ -1259,9 +1346,179 @@ function makeEngine(DATA, rng) {
     return { stars: s, won, good, bad, fast, pos, rec, spot, spotN: sp.length, n: c.length, wkFound, wkPts: m.wk ? m.wk.pts : 0 };
   }
 
-  return { lvOf, shotName, spotPos, bestSpot, SPOTS, SPOT_GRID, gradeAt, adjusted, planWant, newMatch, startPoint, opHit, myHit, myServe, finishErr, chase, split, resolveMine, moveTo, stars, posAt, zoneRect, rowOf, options, grade, W, D, BASE, ROWS };
+  return { gameOver, lvOf, shotName, spotPos, bestSpot, SPOTS, SPOT_GRID, gradeAt, adjusted, planWant, newMatch, startPoint, opHit, myHit, myServe, finishErr, chase, split, resolveMine, moveTo, stars, posAt, zoneRect, rowOf, options, grade, W, D, BASE, ROWS };
 }
 if (typeof module !== "undefined") module.exports = { makeEngine };
+</script>
+<script>/* 比赛复盘报告（R-125，产品负责人 12-01 裁：闯关里先出 15 分制一关，报告只出按规则算的那一版，不调 AI）。
+   结构照《想三拍比赛复盘业务》v1.51「AI 复盘报告写什么」，省掉第 5 部分「对手」：
+   1 比赛概况 · 2 各种球 · 3 球路 · 4 关键回合（转折拍四步、「▶ 看这一分」接回合重放）· 6 下一步练什么（2–3 条，每条带证据分）。
+   只讲球路选得对不对，不讲技术动作。输入 = 闯关的回合记录（qiulu-rally/1），纯函数：页面和 node 测试共用。
+   M = DATA.game.match（scoring、report、key_points：关键分口径沿用场边打点 config/courtside_picks.yaml） */
+function makeReport(DATA) {
+  const G = DATA.game, M = G.match, Z = DATA.zones;
+  const NAME = (k) => (G.shots[k] && G.shots[k].name) || k;
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const secOf = (p) => { const l = p.shots[p.shots.length - 1]; return l ? r1(l.t + (l.flight_s || 0)) : 0; };   // 回合时长：游戏里的真实秒（页面按年龄档放慢显示）
+  const lateBad = (s) => s.grade === "bad" && (s.cause === "late" || /^没到位/.test(s.why || ""));
+
+  function gameOver(a, b, r) { const hi = Math.max(a, b), lo = Math.min(a, b); return (r.cap && hi >= r.cap) || (hi >= r.points && (!r.lead || hi - lo >= r.lead)); }
+  /* 关键分（场边打点「乙」）：打这一分之前，任一方再得 1 分这局就赢（局点），或尾段平分 / 一分之差 */
+  function isKey(me, op, r) {
+    const K = M.key_points, from = (K.late_from || {})[String(r.points)];
+    if (K.game_point && (gameOver(me + 1, op, r) || gameOver(me, op + 1, r))) return true;
+    return from != null && me >= from && op >= from && Math.abs(me - op) <= K.max_diff;
+  }
+  /* 落点九区：前 / 中 / 后 × 左 / 中 / 右（从打球那一方看过去，对面的场区） */
+  function zoneOf(to) {
+    const d = Math.abs(to.y), row = d < Z.rows_m[0] ? "前场" : d < Z.rows_m[1] ? "中场" : "后场";
+    const half = Z.court.width_m / 2, side = to.y < 0 ? to.x : -to.x, col = side < -half + Z.cols_m[0] ? "左" : side > half - Z.cols_m[2] ? "右" : "中";
+    return row + (col === "中" ? "中路" : col);
+  }
+
+  function build(log) {
+    const P = log.points, r = M.scoring, R = M.report;
+    // 打这一分之前的比分
+    const before = P.map((p, i) => (i ? P[i - 1].score : { me: 0, op: 0 }));
+
+    /* 1 比赛概况 */
+    const won = P.filter((p) => p.winner === "me").length, secs = P.map(secOf), nShots = P.map((p) => p.shots.length);
+    const li = nShots.indexOf(Math.max(...nShots));
+    let ties = 0, leadChanges = 0, prevLead = 0;
+    const trend = P.map((p) => { const d = p.score.me - p.score.op, s = Math.sign(d);
+      if (d === 0) ties++;
+      if (s && prevLead && s !== prevLead) leadChanges++;
+      if (s) prevLead = s;
+      return d; });
+    const final = P.length ? P[P.length - 1].score : { me: 0, op: 0 };
+    function run(who) {   // 这一方最长连得几分：{n, from, to}（第几分到第几分）；一样长取后面那一段
+      let best = { n: 0, from: 0, to: 0 }, n = 0;
+      P.forEach((p, i) => { n = p.winner === who ? n + 1 : 0; if (n && n >= best.n) best = { n, from: i - n + 2, to: i + 1 }; });
+      return best;
+    }
+    const overview = { me: final.me, op: final.op, win: final.me > final.op, points: P.length, won, lost: P.length - won,
+      avg_shots: P.length ? r1(nShots.reduce((a, b) => a + b, 0) / P.length) : 0, avg_sec: P.length ? r1(secs.reduce((a, b) => a + b, 0) / P.length) : 0,
+      longest: P.length ? { no: li + 1, shots: nShots[li], sec: secs[li] } : null, trend, ties, lead_changes: leadChanges,
+      key_nos: P.map((p, i) => (isKey(before[i].me, before[i].op, r) ? i + 1 : 0)).filter(Boolean),
+      run: { me: run("me"), op: run("op") } };   // 最长连得：简要版「一句话结果」只写数得出来的事实（R-125 12-02「一份报告、分两层」，trishot 按默认补）
+
+    /* 2 各种球（我方）：次数；直接得分 / 逼得他回球不到位 / 自己失误；选得好不好 */
+    const by = {};
+    P.forEach((p) => p.shots.forEach((s, j) => {
+      if (s.by !== "me") return;
+      const o = by[s.shot] || (by[s.shot] = { shot: s.shot, name: NAME(s.shot), n: 0, win: 0, force: 0, err: 0, best: 0, ok: 0, bad: 0, zones: {} });
+      o.n++;
+      const nx = p.shots[j + 1];
+      if (s.err) o.err++;
+      else if (!nx && p.winner === "me") o.win++;
+      else if (nx && nx.by === "op" && nx.weak) o.force++;
+      if (s.grade) o[s.grade] = (o[s.grade] || 0) + 1;
+      if (s.to && !s.err) { const z = zoneOf(s.to); o.zones[z] = (o.zones[z] || 0) + 1; }
+    }));
+    const shots = Object.values(by).sort((a, b) => b.n - a.n);
+
+    /* 3 球路：我 → 对手 → 我（第 3 拍的书页）；开局（这一分的前 3 拍）；进攻机会拿下的比例 */
+    const tri = {}, open = {};
+    let chances = 0, converted = 0;
+    P.forEach((p) => {
+      const S = p.shots;
+      for (let j = 0; j + 2 < S.length; j++) if (S[j].by === "me" && S[j + 1].by === "op" && S[j + 2].by === "me") {
+        const k = [S[j].shot, S[j + 1].shot, S[j + 2].shot].join(">"), t = tri[k] || (tri[k] = { seq: [NAME(S[j].shot), NAME(S[j + 1].shot), NAME(S[j + 2].shot)], n: 0, won: 0, pages: {} });
+        t.n++; if (p.winner === "me") t.won++;
+        if (S[j + 2].page) t.pages[S[j + 2].page] = (t.pages[S[j + 2].page] || 0) + 1;
+      }
+      if (S.length) { const k = S.slice(0, 3).map((s) => (s.by === "me" ? "我" : "他") + NAME(s.shot)).join(" → "), o = open[k] || (open[k] = { seq: k, n: 0, won: 0 }); o.n++; if (p.winner === "me") o.won++; }
+      if (S.some((s) => s.by === "op" && s.weak)) { chances++; if (p.winner === "me") converted++; }   // 有了进攻机会 = 他回了一拍不到位的球
+    });
+    const page = (pg) => { const e = Object.entries(pg).sort((a, b) => b[1] - a[1])[0]; return e ? +e[0] : null; };
+    const triples = Object.values(tri).map((t) => ({ seq: t.seq, n: t.n, won: t.won, page: page(t.pages) })).sort((a, b) => b.n - a.n || b.won - a.won);
+    const patterns = { triples, openings: Object.values(open).sort((a, b) => b.n - a.n), chances, converted };
+
+    /* 判语拆两半：教练审过的判语写成「问题；更好的打法」（config/game_replies.yaml），报告里分开写 */
+    const split = (w) => { const k = (w || "").indexOf("；"); return k < 0 ? { problem: w || "", better: "" } : { problem: w.slice(0, k), better: w.slice(k + 1) }; };
+
+    /* 4 关键回合：转折拍 + 一句说明（每条都有）。转折拍：赢的分 = 我方逼出他不到位的那一拍，没有就是最后一拍；
+       丢的分 = 我方第一拍选错的，没有就是最后一拍 */
+    function turn(p) {
+      const S = p.shots;
+      if (p.winner === "me") {   // 最后一次逼出不到位：长回合里离得分最近、真正接上这一分的那一拍（trishot 12-01 b）；发球逼出的只在没有别的时才算
+        const f = S.map((s, k) => (s.by === "me" && S[k + 1] && S[k + 1].by === "op" && S[k + 1].weak && !S[k + 1].err ? k : -1)).filter((k) => k >= 0);
+        const nf = f.filter((k) => !S[k].shot.startsWith("serve"));
+        return (nf.length ? nf : f).pop() ?? S.length - 1;
+      }
+      const j = S.findIndex((s) => s.by === "me" && s.grade === "bad");
+      return j >= 0 ? j : S.length - 1;
+    }
+    function explain(p, t) {
+      const s = p.shots[t], n = `第 ${t + 1} 拍`, last = t === p.shots.length - 1;
+      if (!s) return "";
+      if (s.by === "op") {
+        if (s.err) return `${n}他${NAME(s.shot)}${s.err === "net" ? "下网" : "出界"}，你得分。`;
+        return `${n}他${NAME(s.shot)}，你${/没赶到|来不及/.test(p.why || "") ? "没赶到" : "没接住"}。`;
+      }
+      if (s.err) return `${n}你${NAME(s.shot)}${s.err === "net" ? "下网" : "出界"}了。`;
+      if (p.winner === "me") return last ? `${n}你${NAME(s.shot)}，他没接住。` : `${n}你${NAME(s.shot)}，逼得他回球不到位，后面拿下了这一分。`;
+      if (s.grade === "bad") { const w = split(s.why); return `${n}你${NAME(s.shot)}选得不好${w.problem ? "：" + w.problem : ""}。${w.better ? "更好的打法：" + w.better + "。" : ""}`; }
+      return `${n}你${NAME(s.shot)}，${p.why || "这一分丢了"}。`;
+    }
+    function rally(p, i, tag) {
+      const S = p.shots, t = turn(p), b = before[i], s = S[t];
+      return { no: i + 1, before: `${b.me}:${b.op}`, winner: p.winner, shots: S.length, sec: secs[i], key: isKey(b.me, b.op, r), tag,
+        opening: S.slice(0, 2).map((x) => (x.by === "me" ? "我" : "他") + NAME(x.shot)).join(" → "),
+        line: S.map((x, k) => ({ by: x.by, name: NAME(x.shot), turn: k === t, weak: !!x.weak, err: x.err || null, grade: x.grade || null })),
+        turn_no: t + 1, end: p.why, cause: explain(p, t), page: s && s.by === "me" && s.grade === "bad" && s.page || null };
+    }
+    /* 挑关键回合（trishot 12-01 建议：尾盘最多两条，其余按意义挑）：
+       ① 尾盘关键分最多 key_late_max 条（丢的、赢的各先挑一条，回合长的在前）② 最长的一分 ③ 丢得最多的开局里最长的一分（丢 ≥ 2 分才算）
+       ④ 逼出机会拿下的最长一分 ⑤ 选错丢掉的最长一分；还不够按回合从长到短补 */
+    /* 同一种开局（前 3 拍）、同一方得分、转折说明一样的算「同一类」，挑满之前不重复（trishot 12-01 a）；最后按长短补时实在不够才允许 */
+    const sig = (i) => P[i].shots.slice(0, 3).map((x) => x.by + x.shot).join(",") + "|" + P[i].winner + "|" + explain(P[i], turn(P[i])).replace(/^第 \d+ 拍/, "");
+    const picks = [], has = (i) => picks.some((x) => x.i === i), dup = (i) => picks.some((x) => sig(x.i) === sig(i));
+    const add = (i, tag, loose) => { if (i != null && i >= 0 && !has(i) && (loose || !dup(i)) && picks.length < R.key_max) picks.push({ i, tag }); };
+    const longFirst = (idx) => [...idx].sort((a, b) => nShots[b] - nShots[a] || a - b);   // 一样长取前面的（尾盘已经有两条）
+    const keyIdx = longFirst(overview.key_nos.map((n) => n - 1)), lateMax = Math.min(2, R.key_max);
+    const kl = keyIdx.find((i) => P[i].winner === "op"), kw = keyIdx.find((i) => P[i].winner === "me");
+    for (const i of [kl, kw, ...keyIdx]) if (i != null && picks.length < lateMax) add(i, "尾盘关键分");
+    { const L = longFirst(P.map((_, i) => i)), top = nShots[L[0]]; if (!L.some((i) => nShots[i] === top && has(i))) add(L[0], "最长的一分"); }   // 最长的那几分已经挑进来了就不重复
+    const openKey = (p) => p.shots.slice(0, 3).map((x) => (x.by === "me" ? "我" : "他") + NAME(x.shot)).join(" → ");
+    const lostBy = {}; P.forEach((p, i) => { if (p.winner === "op") (lostBy[openKey(p)] = lostBy[openKey(p)] || []).push(i); });
+    const worst = Object.entries(lostBy).filter(([, v]) => v.length >= 2).sort((a, b) => b[1].length - a[1].length)[0];
+    if (worst) add(longFirst(worst[1]).find((i) => !has(i) && !dup(i)), `这种开局丢了 ${worst[1].length} 分`);
+    add(longFirst(P.map((_, i) => i).filter((i) => P[i].winner === "me" && turn(P[i]) < P[i].shots.length - 1)).find((i) => !has(i) && !dup(i)), "逼出机会拿下");
+    add(longFirst(P.map((_, i) => i).filter((i) => P[i].winner === "op" && P[i].shots.some((x) => x.by === "me" && x.grade === "bad"))).find((i) => !has(i) && !dup(i)), "选错丢分");
+    for (const i of longFirst(P.map((_, i) => i))) add(i, "回合长");
+    for (const i of longFirst(P.map((_, i) => i))) add(i, "回合长", true);
+    const keys = picks.map((x) => rally(P[x.i], x.i, x.tag)).sort((a, b) => a.no - b.no);
+
+    /* 6 下一步练什么：我方选错的拍按「哪种球」归一类（来球没到位才打坏的另归一类），证据够 steps_min_evidence 分的才写，最多 steps_max 条。
+       同一种球判语不止一种时，取最常见的那一句；拍数和表里「选错」同一个数 */
+    const grp = {};
+    P.forEach((p, i) => p.shots.forEach((s, j) => {
+      if (s.by !== "me" || s.grade !== "bad") return;
+      const late = lateBad(s), k = late ? "late" : s.shot;
+      const g = grp[k] || (grp[k] = { late, shot: late ? null : s.shot, name: late ? null : NAME(s.shot), whys: {}, pages: {}, n: 0, nos: new Set(), lost: new Set(), at: {} });
+      g.n++; g.whys[s.why || ""] = (g.whys[s.why || ""] || 0) + 1; if (s.page) g.pages[s.page] = (g.pages[s.page] || 0) + 1;
+      g.nos.add(i + 1); if (p.winner === "op") g.lost.add(i + 1);
+      if (!(i + 1 in g.at)) g.at[i + 1] = j + 1;   // 这一分里第一次选错是第几拍：报告里点证据直接跳到这一拍（产品负责人 12-01「这两拍能加上链接直接到回看吗」）
+    }));
+    const steps = Object.values(grp).filter((g) => g.nos.size >= R.steps_min_evidence)
+      .sort((a, b) => b.lost.size - a.lost.size || b.n - a.n).slice(0, R.steps_max)
+      .map((g) => { const w = split(Object.entries(g.whys).sort((a, b) => b[1] - a[1])[0][0]);
+        return { late: g.late, shot: g.shot, name: g.name, n: g.n, problem: w.problem, better: w.better, page: g.late ? null : page(g.pages), nos: [...g.nos], lost: [...g.lost], at: [...g.nos].map((no) => ({ no, k: g.at[no] })) }; });
+
+    /* 各种球表的「选错」只数不是没到位造成的（没到位的单独一条，见 late_bad） */
+    for (const x of shots) x.bad = (grp[x.shot] && grp[x.shot].n) || 0;
+    const lateN = grp.late ? grp.late.n : 0;
+
+    /* 先写做得好的：直接得分 + 逼出不到位至少 2 拍、选错不超过两成，而且不在「下一步练什么」里（同一种球不会既好又要改） */
+    const fix = new Set(steps.map((t) => t.shot).filter(Boolean));
+    const good = shots.filter((x) => x.win + x.force >= 2 && x.bad <= 0.2 * x.n && !fix.has(x.shot)).sort((a, b) => b.win + b.force - (a.win + a.force)).slice(0, 2);
+
+    return { overview, shots, patterns, keys, good, steps, late_bad: lateN };
+  }
+  return { build, isKey, zoneOf, secOf, gameOver };
+}
+if (typeof module !== "undefined") module.exports = { makeReport };
 </script>
 <script>
 /* 本机存档按环境分开（书码模块第 11 版同一条判定，R-120 测试目录）：只有 posecap.com 上、不在 /book/beta/ 下才是正式；
@@ -1279,11 +1536,11 @@ if (REC) { Math.random = SEEDED(REC.seed ^ 0x9e3779b9); document.documentElement
 const MEM = new Map();
 const LS = REC ? { getItem: (k) => (MEM.has(k) ? MEM.get(k) : null), setItem: (k, v) => { MEM.set(k, String(v)); }, removeItem: (k) => { MEM.delete(k); } } : { getItem: (k) => localStorage.getItem(ENV_KEY(k)), setItem: (k, v) => localStorage.setItem(ENV_KEY(k), v), removeItem: (k) => localStorage.removeItem(ENV_KEY(k)) };
 
-const DATA = {"game":{"tiers":[{"id":"t8","name":"进阶","enabled":true,"options":3,"zones":9,"auto_recover":false,"slow":1.7,"min_window_s":1.6,"rushed_share":0.2,"win_counts":true,"view":"3d","voice":false,"plan_hint":false,"same_shot":false,"player":"kid_t8"},{"id":"t5","name":"入门","enabled":true,"options":2,"zones":3,"auto_recover":true,"slow":2.6,"min_window_s":3.0,"rushed_share":0.15,"win_counts":false,"view":"2d","voice":true,"plan_hint":true,"same_shot":false,"player":"kid_t5"},{"id":"t11","name":"提高","enabled":true,"options":3,"zones":9,"auto_recover":false,"slow":1.15,"min_window_s":1.0,"rushed_share":0.25,"win_counts":true,"view":"3d","voice":false,"plan_hint":false,"same_shot":true,"player":"kid_t11"},{"id":"adult","name":"其他 · 家长/成人","enabled":true,"options":3,"zones":9,"auto_recover":false,"slow":1.0,"min_window_s":0.9,"rushed_share":0.25,"win_counts":true,"view":"3d","voice":false,"plan_hint":false,"same_shot":true,"player":"adult"}],"shots":{"serve_long":{"name":"高远发球","flight_s":1.7,"apex":5.5,"hit_z":1.0,"style":"dash","lands":"Back","plain":"发得又高又远，落到后场","name_by_row":null,"cross":false},"serve_short":{"name":"网前发球","flight_s":0.9,"apex":1.7,"hit_z":1.0,"style":"arc","lands":"Front","plain":"轻轻发过网，落在网前","name_by_row":null,"cross":false},"clear":{"name":"高远","flight_s":1.6,"apex":6.0,"hit_z":2.5,"style":"dash","lands":"Back","plain":"从后场打到对方后场，又高又远","name_by_row":null,"cross":false},"drop":{"name":"吊","flight_s":1.2,"apex":2.9,"hit_z":2.5,"style":"arc","lands":"Front","plain":"从后场轻轻打下来，落到网前","name_by_row":null,"cross":false},"smash":{"name":"杀","flight_s":0.8,"apex":2.6,"hit_z":2.6,"style":"bold","lands":"Mid","plain":"在高处用力往下扣","name_by_row":null,"cross":false},"net":{"name":"放网","flight_s":0.9,"apex":1.7,"hit_z":1.0,"style":"arc","lands":"Front","plain":"在网前轻轻过网，贴着网落","name_by_row":null,"cross":false},"lift":{"name":"挑","flight_s":1.5,"apex":5.0,"hit_z":0.8,"style":"dash","lands":"Back","plain":"从网前往上挑，打到对方后场","name_by_row":null,"cross":false},"push":{"name":"推","flight_s":1.0,"apex":2.2,"hit_z":1.4,"style":"line","lands":"Back","plain":"在网前平着推到对方后场","name_by_row":null,"cross":false},"drive":{"name":"抽","flight_s":0.6,"apex":1.8,"hit_z":1.4,"style":"line","lands":"Mid","plain":"平着快抽，过网不高","name_by_row":null,"cross":false},"block":{"name":"挡直线","flight_s":0.8,"apex":1.6,"hit_z":0.8,"style":"arc","lands":"Front","plain":"接杀时挡一下，直着落到网前","name_by_row":null,"cross":false},"cross_net":{"name":"勾对角","flight_s":1.0,"apex":1.7,"hit_z":0.9,"style":"arc","lands":"Front","plain":"网前斜着把球勾到对面另一侧的网前，让他横着跑","name_by_row":{"Mid":"挡斜线"},"cross":true},"net_kill":{"name":"扑","flight_s":0.35,"apex":1.6,"hit_z":1.7,"style":"bold","lands":"Mid","plain":"网前球一冒高就往下扑","name_by_row":null,"cross":false}},"from_row":{"Back":{"shots":["clear","drop","smash"],"high":[]},"Mid":{"shots":["drive","push","lift","block","cross_net"],"high":["smash"]},"Front":{"shots":["net","cross_net","push","lift"],"high":["net_kill"]}},"players":{"kid_t8":{"reaction_s":0.35,"start_s":0.25,"speed_mps":3.0,"recover_mps":2.2,"tech":{"default":{"ok":0.9,"good":0.55},"serve_long":{"ok":0.97,"good":0.7},"serve_short":{"ok":0.95,"good":0.6},"smash":{"ok":0.88,"good":0.45},"net":{"ok":0.85,"good":0.5},"net_kill":{"ok":0.8,"good":0.6}}},"kid_t5":{"reaction_s":0.45,"start_s":0.3,"speed_mps":2.6,"recover_mps":1.9,"tech":{"default":{"ok":0.85,"good":0.45},"serve_long":{"ok":0.93,"good":0.55},"serve_short":{"ok":0.9,"good":0.5},"smash":{"ok":0.8,"good":0.35},"net":{"ok":0.8,"good":0.4},"net_kill":{"ok":0.7,"good":0.5}}},"kid_t11":{"reaction_s":0.3,"start_s":0.2,"speed_mps":3.4,"recover_mps":2.6,"tech":{"default":{"ok":0.93,"good":0.62},"serve_long":{"ok":0.98,"good":0.75},"serve_short":{"ok":0.96,"good":0.68},"smash":{"ok":0.9,"good":0.55},"net":{"ok":0.88,"good":0.58},"net_kill":{"ok":0.85,"good":0.65}}},"adult":{"reaction_s":0.28,"start_s":0.2,"speed_mps":3.6,"recover_mps":2.8,"tech":{"default":{"ok":0.93,"good":0.62},"serve_long":{"ok":0.98,"good":0.75},"serve_short":{"ok":0.96,"good":0.68},"smash":{"ok":0.9,"good":0.58},"net":{"ok":0.88,"good":0.58},"net_kill":{"ok":0.86,"good":0.66}}}},"parent":{"groups":[{"id":"back","name":"后场高远","shots":["clear","serve_long","lift"],"footwork":false,"backhand":false,"desc":{"weak":"高远球、挑球常打不过对方中场","mid":"多数能打到对方后场，偶尔打到底线","strong":"连着 10 拍都能打到对方底线附近（底线前一米内）"}},{"id":"attack","name":"杀球","shots":["smash"],"footwork":false,"backhand":false,"desc":{"weak":"杀球常下网、出界，或者压不下去","mid":"能往下杀，力量一般，十拍失误两三拍","strong":"杀得又快又低，十拍有七八拍压在对方中场里"}},{"id":"drop","name":"吊球","shots":["drop"],"footwork":false,"backhand":false,"desc":{"weak":"吊球常下网，或者吊得太远、过了前发球线","mid":"多数能过网，落在前发球线附近","strong":"贴网过、落在前发球线以内，十拍有七八拍"}},{"id":"net","name":"网前小球","shots":["net","net_kill","block","cross_net","serve_short","push","drive"],"footwork":false,"backhand":false,"desc":{"weak":"放网、挡网常下网或冒高被扑","mid":"能放过网，高度有时偏高","strong":"放网贴着网走，能和人连续对放好几拍"}},{"id":"backhand","name":"反手后场","shots":[],"footwork":false,"backhand":true,"desc":{"weak":"反手后场的球常打不过网或打不远，多半要绕到正手","mid":"反手能把球回过去，但打不到对方后场","strong":"反手高远、反手吊都能打到位"}},{"id":"feet","name":"步法","shots":[],"footwork":true,"backhand":false,"desc":{"weak":"打完常站着不动，够不到场地四个角","mid":"四个角都能跑到，回中慢一点","strong":"打完马上回中，到四个角都能站稳再打"}}],"levels":[{"id":"weak","name":"不会","ok":0.88,"good":0.6,"speed":0.85,"time":1.25},{"id":"mid","name":"一般","ok":1.0,"good":1.0,"speed":1.0,"time":1.0},{"id":"strong","name":"好","ok":1.05,"good":1.3,"speed":1.12,"time":0.85}],"default":"mid"},"levels":[{"n":1,"name":"训练营·第一课","foe":"小毛球","style":"失误多，常常回出机会球","weak":"球到网前他常常来不及，只能挑高","hint_page":1,"points":5,"error":0.1,"weak_reply":0.45,"follow_book":0.8,"punish":0.3,"op_sta":"mid","kill":1.0,"anticipate":0.0,"reaction_s":0.4,"start_s":0.25,"speed_mps":3.4,"recover_mps":2.2,"defend":0.0,"repeat_read":0.0,"backhand":0.0,"ctrl":"auto","assist":{"ok":0.98,"good":1.3,"good_min":0},"weak_fixed":"net","weak_mode":"fixed","op_left":0.0},{"n":2,"name":"训练营·第二课","foe":"拉拉","style":"能和你对拉，偶尔回弱球","weak":"一拍后场一拍网前，他就跟不上","hint_page":10,"points":5,"error":0.1,"weak_reply":0.33,"follow_book":0.65,"punish":0.45,"op_sta":"mid","kill":0.8,"anticipate":0.15,"reaction_s":0.3,"start_s":0.25,"speed_mps":3.5,"recover_mps":2.3,"defend":0.0,"repeat_read":0.0,"backhand":0.0,"ctrl":"auto","assist":{"ok":0.97,"good":1.2,"good_min":0},"weak_fixed":"move","weak_mode":"fixed","op_left":0.0},{"n":3,"name":"训练营·结业","foe":"网前小快手","style":"会挡网前、会放网","weak":"被拉到底线，回球常常短","hint_page":6,"points":5,"error":0.08,"weak_reply":0.27,"follow_book":0.5,"punish":0.55,"op_sta":"mid","kill":0.6,"anticipate":0.3,"reaction_s":0.05,"start_s":0.2,"speed_mps":3.6,"recover_mps":2.5,"defend":0.0,"repeat_read":0.0,"backhand":0.0,"ctrl":"auto","assist":{"ok":0.96,"good":1.12,"good_min":0},"weak_fixed":"back","weak_mode":"fixed","op_left":0.0},{"n":4,"name":"区级赛","foe":"防守墙","style":"防守稳，一拍杀不死","weak":"每场不一样，打几分自己找出来","hint_page":13,"points":7,"error":0.07,"weak_reply":0.24,"follow_book":0.45,"punish":0.6,"op_sta":"mid","kill":0,"anticipate":0.3,"reaction_s":0.1,"start_s":0.2,"speed_mps":3.7,"recover_mps":2.6,"defend":0.65,"repeat_read":0.0,"backhand":0.25,"ctrl":"recover","assist":{"ok":0.96,"good":1.0,"good_min":0.6},"weak_fixed":null,"weak_mode":"random","op_left":0.0},{"n":5,"name":"市级赛","foe":"小算盘","style":"专抓你老打同一种球","weak":"每场不一样，打几分自己找出来","hint_page":19,"points":7,"error":0.06,"weak_reply":0.22,"follow_book":0.4,"punish":0.65,"op_sta":"mid","kill":0,"anticipate":0.35,"reaction_s":0.2,"start_s":0.2,"speed_mps":3.8,"recover_mps":2.7,"defend":0.55,"repeat_read":0.7,"backhand":0.3,"ctrl":"recover","assist":{"ok":0.955,"good":1.0,"good_min":0.6},"weak_fixed":null,"weak_mode":"random","op_left":0.0},{"n":6,"name":"省级赛","foe":"飞毛腿","style":"移动快，会预判你往哪打","weak":"每场不一样，打几分自己找出来","hint_page":15,"points":7,"error":0.05,"weak_reply":0.2,"follow_book":0.35,"punish":0.7,"op_sta":"mid","kill":0,"anticipate":0.5,"reaction_s":0.3,"start_s":0.18,"speed_mps":3.85,"recover_mps":2.9,"defend":0.6,"repeat_read":0.7,"backhand":0.35,"ctrl":"recover","assist":{"ok":0.95,"good":1.0,"good_min":0.6},"weak_fixed":null,"weak_mode":"random","op_left":1.0},{"n":7,"name":"全国赛","foe":"快枪手","style":"出手快，平抽、挡网压着你打","weak":"每场不一样，被你用多了他还会补上、换一个","hint_page":21,"points":7,"error":0.05,"weak_reply":0.18,"follow_book":0.3,"punish":0.65,"op_sta":"mid","kill":0,"anticipate":0.35,"reaction_s":0.35,"start_s":0.2,"speed_mps":3.9,"recover_mps":2.7,"defend":0.55,"repeat_read":0.7,"backhand":0.45,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.34},{"n":8,"name":"亚青赛","foe":"铁壁","style":"什么球都能救起来","weak":"每场不一样，被你用多了他还会补上、换一个","hint_page":16,"points":7,"error":0.04,"weak_reply":0.16,"follow_book":0.28,"punish":0.7,"op_sta":"mid","kill":0,"anticipate":0.45,"reaction_s":0.35,"start_s":0.18,"speed_mps":4.1,"recover_mps":2.8,"defend":0.62,"repeat_read":0.75,"backhand":0.5,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.34},{"n":9,"name":"世青赛","foe":"小冠军","style":"样样都会，专抓你的空当","weak":"每场不一样，被你用多了他还会补上、换一个","hint_page":27,"points":7,"error":0.04,"weak_reply":0.15,"follow_book":0.25,"punish":0.75,"op_sta":"mid","kill":0,"anticipate":0.47,"reaction_s":0.4,"start_s":0.18,"speed_mps":4.2,"recover_mps":2.9,"defend":0.68,"repeat_read":0.8,"backhand":0.55,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.34}],"active_patterns":[{"page":1,"feed":null,"level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":6,"feed":"clear","level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":7,"feed":"net","level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":10,"feed":"clear","level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":11,"feed":"clear","level":2,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":12,"feed":"clear","level":3,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":13,"feed":"clear","level":4,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":14,"feed":"clear","level":4,"feed_weak":true,"name":null,"seq":null,"first_stroke":null},{"page":16,"feed":"clear","level":4,"feed_weak":true,"name":null,"seq":null,"first_stroke":null},{"page":19,"feed":"clear","level":5,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":20,"feed":"net","level":5,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":17,"feed":"clear","level":6,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":29,"feed":null,"level":6,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":3,"feed":"smash","level":1,"feed_weak":false,"name":"被杀了别慌，挑高球","seq":[["lift"],[],["lift","clear"]],"first_stroke":false},{"page":4,"feed":"smash","level":1,"feed_weak":false,"name":"挡一下，再挑高","seq":[["block"],["net","lift"],["lift"]],"first_stroke":false},{"page":5,"feed":"drop","level":1,"feed_weak":false,"name":"被动时，挑回平手","seq":[["lift"],[],["clear","lift"]],"first_stroke":false},{"page":2,"feed":null,"level":2,"feed_weak":false,"name":"短发球，等他挑","seq":[["serve_short"],["lift"],["drop","clear"]],"first_stroke":true},{"page":8,"feed":null,"level":2,"feed_weak":false,"name":"短发球，他推我抽","seq":[["serve_short"],["push"],["drive"]],"first_stroke":true},{"page":9,"feed":"drive","level":2,"feed_weak":false,"name":"平抽快打，比手快","seq":[["drive"],["drive"],["drive"]],"first_stroke":false},{"page":15,"feed":"smash","level":3,"feed_weak":false,"name":"挡网放网，逼他挑再杀","seq":[["block","net"],["lift"],["smash"]],"first_stroke":false},{"page":18,"feed":"net","level":3,"feed_weak":false,"name":"对放时，一冒高就扑","seq":[["net"],["net"],["net_kill"]],"first_stroke":false},{"page":23,"feed":"drive","level":3,"feed_weak":false,"name":"平抽时推后场，等弱球杀","seq":[["push"],["clear","drive","lift"],["smash"]],"first_stroke":false},{"page":28,"feed":"net","level":3,"feed_weak":false,"name":"他放网，我挑到底线","seq":[["lift"],["clear","drop"],["clear","drop","lift"]],"first_stroke":false},{"page":30,"feed":null,"level":4,"feed_weak":false,"name":"高发球被杀，先挡网","seq":[["serve_long"],["smash"],["block"]],"first_stroke":true},{"page":31,"feed":"serve_short","level":4,"feed_weak":false,"name":"接短发，抢网前","seq":[["net","push"],["lift","net"],[]],"first_stroke":false},{"page":33,"feed":null,"level":4,"feed_weak":false,"name":"高发被吊，上网放网","seq":[["serve_long"],["drop"],["net"]],"first_stroke":true},{"page":35,"feed":"push","level":4,"feed_weak":false,"name":"被推到后场，打被动高远","seq":[["clear"],[],["clear","drop"]],"first_stroke":false}],"stars":{"two_star_good_share":0.7,"two_star_bad_share":0.2,"three_star_fast_share":0.6,"rec_ok_s":0.4,"three_star_rec_share":0.75,"pos_ok_m":1.6,"no_win_best_share":0.75,"unlock_stars":2},"hidden":{"after_level":9,"stars":2,"level":{"n":10,"name":"隐藏关","foe":"小练","style":"顶级选手：照职业球员的打法回球","weak":"很少有弱点，被你用多了马上补上","hint_page":27,"points":11,"error":0.032,"weak_reply":0.15,"follow_book":0.0,"punish":0.75,"op_sta":"mid","kill":0.0,"anticipate":0.55,"reaction_s":0.35,"start_s":0.17,"speed_mps":4.4,"recover_mps":2.95,"defend":0.74,"repeat_read":0.82,"backhand":0.58,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.3,"pro_play":true},"badge":"小练徽章"},"route":{"know_n":1,"choose_n":3,"choose_share":0.7,"fast_share":0.6,"rec_n":2,"rec_share":0.75,"complete_n":1},"reach":{"reach_m":0.9,"miss_s":0.15,"decision_k":0.4},"boost":{"speed_x":2.0,"early_s":0.15,"late_s":0.25,"early_pen_s":0.1},"open_space_m":1.5,"open_far_m":3.5,"lean":{"from_level":7,"p":0.5,"at_share":0.5,"side_m":0.9,"wrong_s":0.08,"right_s":0.25},"early_hit":{"from_level":7,"share":0.35,"max_s":0.03},"reply_pos":{"k":0.5},"opp_pos":{"note":"","front_m":0.56,"back_m":0.64},"extra_option":{"level_min":7,"strong_groups":3},"replay_rate":0.4,"anim_url":"../badminton-v3/","backhand":{"note":"握拍手（试用者 2026-11-08 定做 1+2+3）：对手 4 级起压反手后场；孩子在反手后场击球按 tech 打折；入门档（3 格）不分左右","side_m":0.6,"ok":0.93,"good":0.7,"min_zones":9,"opp_weak_add":0.15,"opp_error_add":0.03},"stamina":{"note":"体能（试用者 2026-11-11：一个回合 40–50 拍不合理，一直打消耗体能、速度慢失误多，分与分之间休息补回来）。两边各一条 0–1，开局满；每拍扣 drain_shot × shot_x（这种球出手多累）+ drain_m × 跑的米数 × 跑得多急（0–1），每分开打前补 rest；低于 low 后按差多少加失误、加打不到位、跑慢","drain_shot":0.025,"drain_m":0.01,"rest":0.3,"low":0.7,"err_max":0.3,"weak_max":0.6,"speed_min":0.75,"tired_at":0.4,"carry":0.15,"cap_min":0.4,"shot_x":{"smash":1.6,"net_kill":1.2,"drive":1.2,"clear":1.1,"block":0.7,"net":0.7,"cross_net":0.75,"serve_short":0.5,"serve_long":0.8},"profiles":[{"id":"low","name":"弱","drain_x":1.4,"rest_x":0.8},{"id":"mid","name":"一般","drain_x":1.0,"rest_x":1.0},{"id":"high","name":"好","drain_x":0.7,"rest_x":1.25}]},"weak_pool":{"back":{"name":"后场弱","desc":"被拉到底线，回球常常短","err":0.1,"weak":0.35,"pages":[6,10,12],"zone":"他的后场"},"net":{"name":"网前慢","desc":"球到网前他常常来不及，只能挑高","err":0.1,"weak":0.35,"pages":[7,17,11],"zone":"他的网前"},"backhand":{"name":"反手后场弱","desc":"反手那一角的后场球回不好","err":0.12,"weak":0.4,"pages":[19,20,6],"zone":"他的反手后场"},"move":{"name":"前后调动慢","desc":"一拍后场一拍网前，他就跟不上","err":0.1,"weak":0.4,"pages":[10,11,19],"zone":"前后调动"},"press":{"name":"连压顶不住","desc":"连着下压两拍，他就只能回弱球","err":0.08,"weak":0.45,"pages":[14,16,13],"zone":"连续下压"},"corner":{"name":"四角跑动慢","desc":"打到四个角，他跑不过来","err":0.1,"weak":0.35,"pages":[19,20,10],"zone":"四个角"}},"center_m":3.78,"pro_play":{"reply":{"net@Front":{"n":5215.0,"lift":0.5,"net":0.31,"push":0.12,"cross_net":0.04,"net_kill":0.03},"lift@Back":{"n":5110.0,"smash":0.39,"drop":0.32,"clear":0.25,"drive":0.03},"smash@Mid":{"n":2928.0,"block":0.76,"drive":0.09,"cross_net":0.07,"lift":0.06,"net":0.02},"clear@Back":{"n":2605.0,"smash":0.41,"drop":0.3,"clear":0.27,"drive":0.01},"push@Back":{"n":2151.0,"drop":0.35,"clear":0.28,"smash":0.23,"drive":0.11,"block":0.02},"drop@Mid":{"n":2038.0,"net":0.49,"lift":0.14,"cross_net":0.13,"push":0.12,"block":0.07,"drive":0.02,"net_kill":0.01},"block@Front":{"n":1670.0,"net":0.37,"lift":0.26,"push":0.19,"cross_net":0.09,"net_kill":0.06,"drive":0.02},"block@Mid":{"n":1529.0,"net":0.35,"lift":0.21,"push":0.2,"cross_net":0.08,"net_kill":0.06,"drive":0.04,"block":0.04},"drive@Mid":{"n":1245.0,"block":0.41,"drive":0.31,"push":0.06,"lift":0.05,"smash":0.05,"net":0.04,"cross_net":0.02,"net_kill":0.02,"drop":0.02,"clear":0.02},"drop@Front":{"n":1159.0,"net":0.45,"lift":0.23,"push":0.13,"cross_net":0.12,"net_kill":0.04,"drive":0.01},"serve_short@Front":{"n":1121.0,"net":0.47,"push":0.23,"lift":0.21,"cross_net":0.06,"drive":0.01},"cross_net@Front":{"n":944.0,"lift":0.43,"net":0.33,"push":0.16,"cross_net":0.04,"net_kill":0.02},"serve_short@Mid":{"n":909.0,"net":0.38,"push":0.33,"lift":0.22,"cross_net":0.04,"drive":0.02,"block":0.02},"net@Mid":{"n":610.0,"net":0.38,"lift":0.36,"push":0.18,"cross_net":0.07},"push@Mid":{"n":524.0,"drive":0.24,"block":0.23,"smash":0.14,"clear":0.12,"push":0.11,"drop":0.07,"lift":0.05,"net":0.01},"smash@Back":{"n":385.0,"block":0.77,"cross_net":0.08,"drive":0.08,"lift":0.05},"serve_long@Back":{"n":352.0,"smash":0.54,"drop":0.23,"clear":0.23},"cross_net@Mid":{"n":256.0,"net":0.43,"lift":0.27,"push":0.2,"block":0.04,"cross_net":0.03,"drive":0.02,"net_kill":0.01},"drive@Back":{"n":199.0,"drop":0.22,"block":0.2,"drive":0.18,"clear":0.17,"smash":0.15,"lift":0.04,"push":0.03,"cross_net":0.02},"net_kill@Mid":{"n":177.0,"drive":0.44,"block":0.33,"lift":0.19,"push":0.03},"lift@Mid":{"n":143.0,"smash":0.66,"clear":0.13,"drop":0.12,"block":0.05,"drive":0.01,"net_kill":0.01,"push":0.01},"clear@Mid":{"n":129.0,"smash":0.36,"clear":0.29,"drop":0.26,"block":0.06,"cross_net":0.02}},"landing_rows":{"net":{"n":6287.0,"Front":0.9,"Mid":0.1,"Back":0.0},"lift":{"n":5629.0,"Back":0.97,"Mid":0.03,"Front":0.01},"smash":{"n":4234.0,"Mid":0.78,"Back":0.19,"Front":0.04},"block":{"n":3620.0,"Front":0.54,"Mid":0.45,"Back":0.01},"drop":{"n":3500.0,"Mid":0.61,"Front":0.39,"Back":0.0},"push":{"n":2924.0,"Back":0.81,"Mid":0.18,"Front":0.01},"clear":{"n":2922.0,"Back":0.96,"Mid":0.04},"serve_short":{"n":2044.0,"Front":0.55,"Mid":0.45,"Back":0.0},"drive":{"n":1645.0,"Mid":0.77,"Back":0.17,"Front":0.06},"cross_net":{"n":1371.0,"Front":0.8,"Mid":0.2},"net_kill":{"n":512.0,"Mid":0.51,"Back":0.37,"Front":0.12},"serve_long":{"n":372.0,"Back":0.98,"Mid":0.02}},"serve_short_share":0.85},"recover_spots":{"spot_m":0.9,"best":{"net":"front_ball","lift":"center","smash":"back_ball","block":"ball_side","drop":"back_ball","clear":"back","push":"center","serve_short":"front","drive":"back_ball","cross_net":"front","serve_long":"center","net_kill":"front_ball","push@Mid":"front_ball","push@Back":"center"},"share":{"net":{"front_ball":0.55,"front":0.23,"ball_side":0.11,"center":0.08,"back_ball":0.01,"front_other":0.01,"back":0.01,"other_side":0.0,"back_other":0.0},"lift":{"center":0.38,"ball_side":0.29,"front":0.11,"front_ball":0.08,"back_ball":0.06,"back":0.06,"other_side":0.02,"front_other":0.0,"back_other":0.0},"smash":{"back_ball":0.7,"back_other":0.17,"back":0.08,"ball_side":0.02,"center":0.01,"other_side":0.01,"front_ball":0.0,"front":0.0,"front_other":0.0},"block":{"ball_side":0.36,"center":0.27,"front_ball":0.13,"back_ball":0.11,"back":0.07,"front":0.06,"other_side":0.01,"back_other":0.01,"front_other":0.0},"drop":{"back_ball":0.49,"back_other":0.19,"back":0.18,"ball_side":0.07,"center":0.04,"other_side":0.01,"front_ball":0.0,"front":0.0,"front_other":0.0},"clear":{"back":0.35,"back_ball":0.32,"center":0.19,"ball_side":0.1,"back_other":0.03,"front":0.0,"other_side":0.0,"front_ball":0.0,"front_other":0.0},"push":{"center":0.3,"ball_side":0.23,"front_ball":0.2,"front":0.17,"back_ball":0.04,"back":0.03,"front_other":0.02,"other_side":0.01,"back_other":0.0},"serve_short":{"front":0.57,"center":0.39,"back":0.02,"ball_side":0.0,"front_ball":0.0,"other_side":0.0,"front_other":0.0,"back_ball":0.0,"back_other":0.0},"drive":{"back_ball":0.32,"ball_side":0.22,"center":0.18,"front_ball":0.1,"back":0.07,"front":0.06,"other_side":0.03,"back_other":0.02,"front_other":0.01},"cross_net":{"front":0.4,"center":0.3,"front_other":0.11,"other_side":0.06,"back":0.06,"front_ball":0.03,"ball_side":0.02,"back_other":0.02,"back_ball":0.01},"serve_long":{"center":0.58,"ball_side":0.19,"back":0.09,"front":0.08,"back_ball":0.04,"front_ball":0.01,"back_other":0.0,"other_side":0.0,"front_other":0.0},"net_kill":{"front_ball":0.61,"front":0.16,"front_other":0.11,"ball_side":0.06,"center":0.04,"other_side":0.01,"back_ball":0.01,"back":0.0,"back_other":0.0},"push@Mid":{"front_ball":0.44,"front":0.15,"ball_side":0.15,"center":0.14,"front_other":0.06,"back_ball":0.02,"other_side":0.02,"back":0.02,"back_other":0.0},"push@Back":{"center":0.34,"ball_side":0.25,"front":0.17,"front_ball":0.15,"back_ball":0.04,"back":0.04,"other_side":0.01,"front_other":0.01,"back_other":0.0}},"n":{"net":5834,"lift":5261,"smash":3328,"block":3205,"drop":3204,"clear":2735,"push":2681,"serve_short":2036,"drive":1487,"cross_net":1201,"serve_long":361,"net_kill":218,"push@Mid":524,"push@Back":2151}}},"replies":{"replies":{"serve_long":{"good":[{"shot":"clear","w":6.0},{"shot":"drop","w":3.0},{"shot":"smash","w":1.0}],"weak":[{"shot":"smash","w":6.0},{"shot":"drop","w":2.0},{"shot":"clear","w":2.0}],"weak_lands":"Mid"},"serve_short":{"good":[{"shot":"lift","w":7.0},{"shot":"net","w":3.0}],"weak":[{"shot":"push","w":5.0},{"shot":"net_kill","w":5.0}],"weak_lands":"Front"},"clear":{"good":[{"shot":"clear","w":55.0},{"shot":"drop","w":35.0},{"shot":"smash","w":10.0}],"weak":[{"shot":"smash","w":60.0},{"shot":"drop","w":25.0},{"shot":"clear","w":15.0}],"weak_lands":"Mid"},"drop":{"good":[{"shot":"lift","w":6.0},{"shot":"net","w":4.0}],"weak":[{"shot":"net_kill","w":4.0},{"shot":"push","w":35.0},{"shot":"net","w":25.0}],"weak_lands":"Front"},"smash":{"good":[{"shot":"lift","w":45.0},{"shot":"block","w":45.0},{"shot":"drive","w":10.0}],"weak":[{"shot":"drive","w":4.0},{"shot":"push","w":3.0},{"shot":"lift","w":3.0}],"weak_lands":"Mid"},"net":{"good":[{"shot":"lift","w":65.0},{"shot":"net","w":35.0}],"weak":[{"shot":"net_kill","w":55.0},{"shot":"push","w":45.0}],"weak_lands":"Front"},"lift":{"good":[{"shot":"clear","w":4.0},{"shot":"drop","w":3.0},{"shot":"smash","w":3.0}],"weak":[{"shot":"smash","w":8.0},{"shot":"drop","w":2.0}],"weak_lands":"Mid"},"push":{"good":[{"shot":"lift","w":4.0},{"shot":"clear","w":3.0},{"shot":"drive","w":3.0}],"weak":[{"shot":"smash","w":5.0},{"shot":"drive","w":5.0}],"weak_lands":"Mid"},"drive":{"good":[{"shot":"drive","w":5.0},{"shot":"block","w":3.0},{"shot":"lift","w":2.0}],"weak":[{"shot":"smash","w":5.0},{"shot":"drive","w":5.0}],"weak_lands":"Mid"},"block":{"good":[{"shot":"lift","w":6.0},{"shot":"net","w":4.0}],"weak":[{"shot":"net_kill","w":6.0},{"shot":"push","w":4.0}],"weak_lands":"Front"},"cross_net":{"good":[{"shot":"lift","w":7.0},{"shot":"net","w":3.0}],"weak":[{"shot":"net_kill","w":6.0},{"shot":"push","w":4.0}],"weak_lands":"Front"},"net_kill":{"good":[{"shot":"block","w":1.0}],"weak":[{"shot":"lift","w":6.0},{"shot":"block","w":4.0}],"weak_lands":"Mid"}},"grades":[{"shot":"serve_long","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"高远发球发到底线，先站稳","page":1},{"shot":"serve_short","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":4,"level_max":null},"grade":"best","why":"短发贴网过去，他只能挑起来","page":2},{"shot":"serve_short","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"短发也行，但他会抢网，要准备好","page":2},{"shot":"smash","when":{"row":null,"incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"best","why":"球又高又慢，就是杀的机会","page":13},{"shot":"net_kill","when":{"row":null,"incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"best","why":"球在网上面，抢上去扑","page":16},{"shot":"net","when":{"row":"Front","incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"ok","why":"机会球只放网，把机会让掉了；冒高就扑","page":16},{"shot":"cross_net","when":{"row":"Front","incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"ok","why":"机会球勾对角也行，让他横着跑；能扑就先扑","page":16},{"shot":"smash","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位还杀，杀不下去还送机会","page":35},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"best","why":"没到位就打又高又深的球，给自己时间回中","page":35},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位吊容易吊高、吊短，他会扑；来不及就打高远","page":35},{"shot":"lift","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"best","why":"来不及就挑高，先活下来","page":5},{"shot":"net","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位放网容易放高，他会扑；来不及就挑高，先活下来","page":5},{"shot":"cross_net","when":{"row":"Front","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位还勾对角，斜线走得远、容易勾高被扑；来不及就挑高，先活下来","page":5},{"shot":"cross_net","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位还挡斜线，斜线走得远、容易挡高被扑；来不及就挑高，先活下来","page":5},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他还压在前面，别吊，他会扑；拉到底线让他退","page":6},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还压在前面，拉到底线让他退","page":6},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还在后面，吊到网前让他前后跑","page":10},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他在后面，再拉一拍高远也行，但吊过去他更难受","page":10},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"middle","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他在中间，先拉高远压到底线，等他回短","page":6},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"middle","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他在中间，吊也行，但他上网不远，容易被他放回来","page":10},{"shot":"smash","when":{"row":"Back","incoming":"normal","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"球不高也不慢，杀不死，还容易被挡网；他还在后面，吊到网前让他跑","page":10},{"shot":"smash","when":{"row":"Back","incoming":"normal","opp_row":null,"opp_pos":"front","late":false,"level_min":null,"level_max":null},"grade":"ok","why":"他压在前面，会跳杀可以杀；不会就别硬杀，先拉高远到底线","page":6},{"shot":"smash","when":{"row":"Back","incoming":"normal","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"bad","why":"球不高也不慢，杀不死，还容易被挡网；先拉高远到底线，等机会球再杀","page":6},{"shot":"block","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他在后面杀，挡一下到网前，让他来不及","page":4},{"shot":"cross_net","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他在后面杀，挡斜线到对角网前，他要跑得更远","page":22},{"shot":"lift","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挑高也行，但他就在后面，接着杀","page":4},{"shot":"block","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在网前，挡过去会被扑；挑高到底线","page":3},{"shot":"cross_net","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在网前，挡斜线也会被他扑；挑高到底线","page":3},{"shot":"lift","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"被杀了别慌，挑高到底线","page":3},{"shot":"block","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"挡一下到网前，让他来不及","page":4},{"shot":"cross_net","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"挡斜线到对角网前，挡完准备扑","page":22},{"shot":"drive","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"抽回去也行，但容易被再压","page":4},{"shot":"push","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他压在网前，推到后场让他退","page":8},{"shot":"net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他就在网前，对放谁先挑谁吃亏，但推过去他更难受","page":8},{"shot":"cross_net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他压在网前，勾对角他一步就到；推到后场让他退","page":8},{"shot":"net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"网前对放，谁先挑谁吃亏","page":7},{"shot":"cross_net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"他不在网前，勾对角让他横着跑远","page":7},{"shot":"lift","when":{"row":"Front","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挑高到底线也安全，但把进攻让给了他","page":5},{"shot":"push","when":{"row":"Front","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"推后场要快要平，不然被他杀","page":8},{"shot":"block","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还在后面，挡到网前让他上","page":4},{"shot":"push","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他压在前面，推到后场让他退","page":23},{"shot":"block","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在前面，挡到网前会被扑；推到后场让他退","page":23},{"shot":"drive","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"平抽快打，比手快","page":9},{"shot":"push","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"推到后场，让他退","page":23},{"shot":"lift","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挑高也行，就是给了他杀的机会","page":5},{"shot":"block","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挡到网前，让他上网","page":4},{"shot":"cross_net","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还在后面，挡斜线到对角网前让他跑远","page":22},{"shot":"cross_net","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在前面，挡斜线到网前会被扑；推到后场让他退","page":23},{"shot":"cross_net","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挡斜线到网前也行，挡高了会被扑","page":22}]},"zones":{"court":{"width_m":5.18,"depth_m":6.7,"short_service_m":1.98,"doubles_width_m":6.1,"doubles_long_service_m":5.94,"runoff_m":1.0},"rows_m":[1.98,4.5],"cols_m":[1.2,2.78,1.2]},"active":[{"page":1,"name":"高发球，先站稳","seq":[["serve_long"],["clear"],["clear","drop"]],"target":1,"feed":null,"first_stroke":true,"level":1,"feed_weak":false},{"page":3,"name":"被杀了别慌，挑高球","seq":[["lift"],[],["lift","clear"]],"target":3,"feed":"smash","first_stroke":false,"level":1,"feed_weak":false},{"page":4,"name":"挡一下，再挑高","seq":[["block"],["net","lift"],["lift"]],"target":3,"feed":"smash","first_stroke":false,"level":1,"feed_weak":false},{"page":5,"name":"被动时，挑回平手","seq":[["lift"],[],["clear","lift"]],"target":3,"feed":"drop","first_stroke":false,"level":1,"feed_weak":false},{"page":6,"name":"后场对拉，比耐心","seq":[["clear"],["clear"],["clear"]],"target":1,"feed":"clear","first_stroke":false,"level":1,"feed_weak":false},{"page":7,"name":"网前对放，逼他挑","seq":[["net"],["net"],["net"]],"target":1,"feed":"net","first_stroke":false,"level":1,"feed_weak":false},{"page":10,"name":"拉一拍，吊一拍","seq":[["clear"],["clear"],["drop"]],"target":2,"feed":"clear","first_stroke":false,"level":1,"feed_weak":false},{"page":2,"name":"短发球，等他挑","seq":[["serve_short"],["lift"],["drop","clear"]],"target":3,"feed":null,"first_stroke":true,"level":2,"feed_weak":false},{"page":8,"name":"短发球，他推我抽","seq":[["serve_short"],["push"],["drive"]],"target":3,"feed":null,"first_stroke":true,"level":2,"feed_weak":false},{"page":9,"name":"平抽快打，比手快","seq":[["drive"],["drive"],["drive"]],"target":3,"feed":"drive","first_stroke":false,"level":2,"feed_weak":false},{"page":11,"name":"吊一拍，挑到底线","seq":[["drop"],["net"],["lift"]],"target":2,"feed":"clear","first_stroke":false,"level":2,"feed_weak":false},{"page":12,"name":"连拉三拍，再吊","seq":[["clear"],["clear"],["clear"],["clear"],["drop"]],"target":3,"feed":"clear","first_stroke":false,"level":3,"feed_weak":false},{"page":15,"name":"挡网放网，逼他挑再杀","seq":[["block","net"],["lift"],["smash"]],"target":3,"feed":"smash","first_stroke":false,"level":3,"feed_weak":false},{"page":18,"name":"对放时，一冒高就扑","seq":[["net"],["net"],["net_kill"]],"target":3,"feed":"net","first_stroke":false,"level":3,"feed_weak":false},{"page":23,"name":"平抽时推后场，等弱球杀","seq":[["push"],["clear","drive","lift"],["smash"]],"target":3,"feed":"drive","first_stroke":false,"level":3,"feed_weak":false},{"page":28,"name":"他放网，我挑到底线","seq":[["lift"],["clear","drop"],["clear","drop","lift"]],"target":3,"feed":"net","first_stroke":false,"level":3,"feed_weak":false},{"page":13,"name":"小吊球，大杀球","seq":[["drop"],["lift"],["smash"]],"target":3,"feed":"clear","first_stroke":false,"level":4,"feed_weak":false},{"page":14,"name":"杀一拍不够，再杀一拍","seq":[["smash"],["lift"],["smash"]],"target":3,"feed":"clear","first_stroke":false,"level":4,"feed_weak":true},{"page":16,"name":"杀完上网，扑！","seq":[["smash"],["block"],["net_kill"]],"target":4,"feed":"clear","first_stroke":false,"level":4,"feed_weak":true},{"page":30,"name":"高发球被杀，先挡网","seq":[["serve_long"],["smash"],["block"]],"target":3,"feed":null,"first_stroke":true,"level":4,"feed_weak":false},{"page":31,"name":"接短发，抢网前","seq":[["net","push"],["lift","net"],[]],"target":3,"feed":"serve_short","first_stroke":false,"level":4,"feed_weak":false},{"page":33,"name":"高发被吊，上网放网","seq":[["serve_long"],["drop"],["net"]],"target":3,"feed":null,"first_stroke":true,"level":4,"feed_weak":false},{"page":35,"name":"被推到后场，打被动高远","seq":[["clear"],[],["clear","drop"]],"target":3,"feed":"push","first_stroke":false,"level":4,"feed_weak":false},{"page":19,"name":"四方球，赶着他跑","seq":[["clear"],[],["clear"],[],["drop","net"]],"target":3,"feed":"clear","first_stroke":false,"level":5,"feed_weak":false},{"page":20,"name":"同一个角，再来一次","seq":[["drop","net"],["net","drop"],["drop","net"]],"target":3,"feed":"net","first_stroke":false,"level":5,"feed_weak":false},{"page":17,"name":"吊完上网，扑！","seq":[["drop"],["net"],["net_kill"]],"target":4,"feed":"clear","first_stroke":false,"level":6,"feed_weak":false},{"page":29,"name":"发球抢攻：他挑后场，我先下压","seq":[["serve_short"],["lift"],["smash","drop"]],"target":2,"feed":null,"first_stroke":true,"level":6,"feed_weak":false}]};
+const DATA = {"game":{"tiers":[{"id":"t8","name":"进阶","enabled":true,"options":3,"zones":9,"auto_recover":false,"slow":1.7,"min_window_s":1.6,"rushed_share":0.2,"win_counts":true,"view":"3d","voice":false,"plan_hint":false,"same_shot":false,"player":"kid_t8"},{"id":"t5","name":"入门","enabled":true,"options":2,"zones":3,"auto_recover":true,"slow":2.6,"min_window_s":3.0,"rushed_share":0.15,"win_counts":false,"view":"2d","voice":true,"plan_hint":true,"same_shot":false,"player":"kid_t5"},{"id":"t11","name":"提高","enabled":true,"options":3,"zones":9,"auto_recover":false,"slow":1.15,"min_window_s":1.0,"rushed_share":0.25,"win_counts":true,"view":"3d","voice":false,"plan_hint":false,"same_shot":true,"player":"kid_t11"},{"id":"adult","name":"其他 · 家长/成人","enabled":true,"options":3,"zones":9,"auto_recover":false,"slow":1.0,"min_window_s":0.9,"rushed_share":0.25,"win_counts":true,"view":"3d","voice":false,"plan_hint":false,"same_shot":true,"player":"adult"}],"shots":{"serve_long":{"name":"高远发球","flight_s":1.7,"apex":5.5,"hit_z":1.0,"style":"dash","lands":"Back","plain":"发得又高又远，落到后场","name_by_row":null,"cross":false},"serve_short":{"name":"网前发球","flight_s":0.9,"apex":1.7,"hit_z":1.0,"style":"arc","lands":"Front","plain":"轻轻发过网，落在网前","name_by_row":null,"cross":false},"clear":{"name":"高远","flight_s":1.6,"apex":6.0,"hit_z":2.5,"style":"dash","lands":"Back","plain":"从后场打到对方后场，又高又远","name_by_row":null,"cross":false},"drop":{"name":"吊","flight_s":1.2,"apex":2.9,"hit_z":2.5,"style":"arc","lands":"Front","plain":"从后场轻轻打下来，落到网前","name_by_row":null,"cross":false},"smash":{"name":"杀","flight_s":0.8,"apex":2.6,"hit_z":2.6,"style":"bold","lands":"Mid","plain":"在高处用力往下扣","name_by_row":null,"cross":false},"net":{"name":"放网","flight_s":0.9,"apex":1.7,"hit_z":1.0,"style":"arc","lands":"Front","plain":"在网前轻轻过网，贴着网落","name_by_row":null,"cross":false},"lift":{"name":"挑","flight_s":1.5,"apex":5.0,"hit_z":0.8,"style":"dash","lands":"Back","plain":"从网前往上挑，打到对方后场","name_by_row":null,"cross":false},"push":{"name":"推","flight_s":1.0,"apex":2.2,"hit_z":1.4,"style":"line","lands":"Back","plain":"在网前平着推到对方后场","name_by_row":null,"cross":false},"drive":{"name":"抽","flight_s":0.6,"apex":1.8,"hit_z":1.4,"style":"line","lands":"Mid","plain":"平着快抽，过网不高","name_by_row":null,"cross":false},"block":{"name":"挡直线","flight_s":0.8,"apex":1.6,"hit_z":0.8,"style":"arc","lands":"Front","plain":"接杀时挡一下，直着落到网前","name_by_row":null,"cross":false},"cross_net":{"name":"勾对角","flight_s":1.0,"apex":1.7,"hit_z":0.9,"style":"arc","lands":"Front","plain":"网前斜着把球勾到对面另一侧的网前，让他横着跑","name_by_row":{"Mid":"挡斜线"},"cross":true},"net_kill":{"name":"扑","flight_s":0.35,"apex":1.6,"hit_z":1.7,"style":"bold","lands":"Mid","plain":"网前球一冒高就往下扑","name_by_row":null,"cross":false}},"from_row":{"Back":{"shots":["clear","drop","smash"],"high":[]},"Mid":{"shots":["drive","push","lift","block","cross_net"],"high":["smash"]},"Front":{"shots":["net","cross_net","push","lift"],"high":["net_kill"]}},"players":{"kid_t8":{"reaction_s":0.35,"start_s":0.25,"speed_mps":3.0,"recover_mps":2.2,"tech":{"default":{"ok":0.9,"good":0.55},"serve_long":{"ok":0.97,"good":0.7},"serve_short":{"ok":0.95,"good":0.6},"smash":{"ok":0.88,"good":0.45},"net":{"ok":0.85,"good":0.5},"net_kill":{"ok":0.8,"good":0.6}}},"kid_t5":{"reaction_s":0.45,"start_s":0.3,"speed_mps":2.6,"recover_mps":1.9,"tech":{"default":{"ok":0.85,"good":0.45},"serve_long":{"ok":0.93,"good":0.55},"serve_short":{"ok":0.9,"good":0.5},"smash":{"ok":0.8,"good":0.35},"net":{"ok":0.8,"good":0.4},"net_kill":{"ok":0.7,"good":0.5}}},"kid_t11":{"reaction_s":0.3,"start_s":0.2,"speed_mps":3.4,"recover_mps":2.6,"tech":{"default":{"ok":0.93,"good":0.62},"serve_long":{"ok":0.98,"good":0.75},"serve_short":{"ok":0.96,"good":0.68},"smash":{"ok":0.9,"good":0.55},"net":{"ok":0.88,"good":0.58},"net_kill":{"ok":0.85,"good":0.65}}},"adult":{"reaction_s":0.28,"start_s":0.2,"speed_mps":3.6,"recover_mps":2.8,"tech":{"default":{"ok":0.93,"good":0.62},"serve_long":{"ok":0.98,"good":0.75},"serve_short":{"ok":0.96,"good":0.68},"smash":{"ok":0.9,"good":0.58},"net":{"ok":0.88,"good":0.58},"net_kill":{"ok":0.86,"good":0.66}}}},"parent":{"groups":[{"id":"back","name":"后场高远","shots":["clear","serve_long","lift"],"footwork":false,"backhand":false,"desc":{"weak":"高远球、挑球常打不过对方中场","mid":"多数能打到对方后场，偶尔打到底线","strong":"连着 10 拍都能打到对方底线附近（底线前一米内）"}},{"id":"attack","name":"杀球","shots":["smash"],"footwork":false,"backhand":false,"desc":{"weak":"杀球常下网、出界，或者压不下去","mid":"能往下杀，力量一般，十拍失误两三拍","strong":"杀得又快又低，十拍有七八拍压在对方中场里"}},{"id":"drop","name":"吊球","shots":["drop"],"footwork":false,"backhand":false,"desc":{"weak":"吊球常下网，或者吊得太远、过了前发球线","mid":"多数能过网，落在前发球线附近","strong":"贴网过、落在前发球线以内，十拍有七八拍"}},{"id":"net","name":"网前小球","shots":["net","net_kill","block","cross_net","serve_short","push","drive"],"footwork":false,"backhand":false,"desc":{"weak":"放网、挡网常下网或冒高被扑","mid":"能放过网，高度有时偏高","strong":"放网贴着网走，能和人连续对放好几拍"}},{"id":"backhand","name":"反手后场","shots":[],"footwork":false,"backhand":true,"desc":{"weak":"反手后场的球常打不过网或打不远，多半要绕到正手","mid":"反手能把球回过去，但打不到对方后场","strong":"反手高远、反手吊都能打到位"}},{"id":"feet","name":"步法","shots":[],"footwork":true,"backhand":false,"desc":{"weak":"打完常站着不动，够不到场地四个角","mid":"四个角都能跑到，回中慢一点","strong":"打完马上回中，到四个角都能站稳再打"}}],"levels":[{"id":"weak","name":"不会","ok":0.88,"good":0.6,"speed":0.85,"time":1.25},{"id":"mid","name":"一般","ok":1.0,"good":1.0,"speed":1.0,"time":1.0},{"id":"strong","name":"好","ok":1.05,"good":1.3,"speed":1.12,"time":0.85}],"default":"mid"},"levels":[{"n":1,"name":"训练营·第一课","foe":"小毛球","style":"失误多，常常回出机会球","weak":"球到网前他常常来不及，只能挑高","hint_page":1,"points":5,"error":0.1,"weak_reply":0.45,"follow_book":0.8,"punish":0.3,"op_sta":"mid","kill":1.0,"anticipate":0.0,"reaction_s":0.4,"start_s":0.25,"speed_mps":3.4,"recover_mps":2.2,"defend":0.0,"repeat_read":0.0,"backhand":0.0,"ctrl":"auto","assist":{"ok":0.98,"good":1.3,"good_min":0},"weak_fixed":"net","weak_mode":"fixed","op_left":0.0},{"n":2,"name":"训练营·第二课","foe":"拉拉","style":"能和你对拉，偶尔回弱球","weak":"一拍后场一拍网前，他就跟不上","hint_page":10,"points":5,"error":0.1,"weak_reply":0.33,"follow_book":0.65,"punish":0.45,"op_sta":"mid","kill":0.8,"anticipate":0.15,"reaction_s":0.3,"start_s":0.25,"speed_mps":3.5,"recover_mps":2.3,"defend":0.0,"repeat_read":0.0,"backhand":0.0,"ctrl":"auto","assist":{"ok":0.97,"good":1.2,"good_min":0},"weak_fixed":"move","weak_mode":"fixed","op_left":0.0},{"n":3,"name":"训练营·结业","foe":"网前小快手","style":"会挡网前、会放网","weak":"被拉到底线，回球常常短","hint_page":6,"points":5,"error":0.08,"weak_reply":0.27,"follow_book":0.5,"punish":0.55,"op_sta":"mid","kill":0.6,"anticipate":0.3,"reaction_s":0.05,"start_s":0.2,"speed_mps":3.6,"recover_mps":2.5,"defend":0.0,"repeat_read":0.0,"backhand":0.0,"ctrl":"auto","assist":{"ok":0.96,"good":1.12,"good_min":0},"weak_fixed":"back","weak_mode":"fixed","op_left":0.0},{"n":4,"name":"区级赛","foe":"防守墙","style":"防守稳，一拍杀不死","weak":"每场不一样，打几分自己找出来","hint_page":13,"points":7,"error":0.07,"weak_reply":0.24,"follow_book":0.45,"punish":0.6,"op_sta":"mid","kill":0,"anticipate":0.3,"reaction_s":0.1,"start_s":0.2,"speed_mps":3.7,"recover_mps":2.6,"defend":0.65,"repeat_read":0.0,"backhand":0.25,"ctrl":"recover","assist":{"ok":0.96,"good":1.0,"good_min":0.6},"weak_fixed":null,"weak_mode":"random","op_left":0.0},{"n":5,"name":"市级赛","foe":"小算盘","style":"专抓你老打同一种球","weak":"每场不一样，打几分自己找出来","hint_page":19,"points":7,"error":0.06,"weak_reply":0.22,"follow_book":0.4,"punish":0.65,"op_sta":"mid","kill":0,"anticipate":0.35,"reaction_s":0.2,"start_s":0.2,"speed_mps":3.8,"recover_mps":2.7,"defend":0.55,"repeat_read":0.7,"backhand":0.3,"ctrl":"recover","assist":{"ok":0.955,"good":1.0,"good_min":0.6},"weak_fixed":null,"weak_mode":"random","op_left":0.0},{"n":6,"name":"省级赛","foe":"飞毛腿","style":"移动快，会预判你往哪打","weak":"每场不一样，打几分自己找出来","hint_page":15,"points":7,"error":0.05,"weak_reply":0.2,"follow_book":0.35,"punish":0.7,"op_sta":"mid","kill":0,"anticipate":0.5,"reaction_s":0.3,"start_s":0.18,"speed_mps":3.85,"recover_mps":2.9,"defend":0.6,"repeat_read":0.7,"backhand":0.35,"ctrl":"recover","assist":{"ok":0.95,"good":1.0,"good_min":0.6},"weak_fixed":null,"weak_mode":"random","op_left":1.0},{"n":7,"name":"全国赛","foe":"快枪手","style":"出手快，平抽、挡网压着你打","weak":"每场不一样，被你用多了他还会补上、换一个","hint_page":21,"points":7,"error":0.05,"weak_reply":0.18,"follow_book":0.3,"punish":0.65,"op_sta":"mid","kill":0,"anticipate":0.35,"reaction_s":0.35,"start_s":0.2,"speed_mps":3.9,"recover_mps":2.7,"defend":0.55,"repeat_read":0.7,"backhand":0.45,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.34},{"n":8,"name":"亚青赛","foe":"铁壁","style":"什么球都能救起来","weak":"每场不一样，被你用多了他还会补上、换一个","hint_page":16,"points":7,"error":0.04,"weak_reply":0.16,"follow_book":0.28,"punish":0.7,"op_sta":"mid","kill":0,"anticipate":0.45,"reaction_s":0.35,"start_s":0.18,"speed_mps":4.1,"recover_mps":2.8,"defend":0.62,"repeat_read":0.75,"backhand":0.5,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.34},{"n":9,"name":"世青赛","foe":"小冠军","style":"样样都会，专抓你的空当","weak":"每场不一样，被你用多了他还会补上、换一个","hint_page":27,"points":7,"error":0.04,"weak_reply":0.15,"follow_book":0.25,"punish":0.75,"op_sta":"mid","kill":0,"anticipate":0.47,"reaction_s":0.4,"start_s":0.18,"speed_mps":4.2,"recover_mps":2.9,"defend":0.68,"repeat_read":0.8,"backhand":0.55,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.34}],"active_patterns":[{"page":1,"feed":null,"level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":6,"feed":"clear","level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":7,"feed":"net","level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":10,"feed":"clear","level":1,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":11,"feed":"clear","level":2,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":12,"feed":"clear","level":3,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":13,"feed":"clear","level":4,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":14,"feed":"clear","level":4,"feed_weak":true,"name":null,"seq":null,"first_stroke":null},{"page":16,"feed":"clear","level":4,"feed_weak":true,"name":null,"seq":null,"first_stroke":null},{"page":19,"feed":"clear","level":5,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":20,"feed":"net","level":5,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":17,"feed":"clear","level":6,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":29,"feed":null,"level":6,"feed_weak":false,"name":null,"seq":null,"first_stroke":null},{"page":3,"feed":"smash","level":1,"feed_weak":false,"name":"被杀了别慌，挑高球","seq":[["lift"],[],["lift","clear"]],"first_stroke":false},{"page":4,"feed":"smash","level":1,"feed_weak":false,"name":"挡一下，再挑高","seq":[["block"],["net","lift"],["lift"]],"first_stroke":false},{"page":5,"feed":"drop","level":1,"feed_weak":false,"name":"被动时，挑回平手","seq":[["lift"],[],["clear","lift"]],"first_stroke":false},{"page":2,"feed":null,"level":2,"feed_weak":false,"name":"短发球，等他挑","seq":[["serve_short"],["lift"],["drop","clear"]],"first_stroke":true},{"page":8,"feed":null,"level":2,"feed_weak":false,"name":"短发球，他推我抽","seq":[["serve_short"],["push"],["drive"]],"first_stroke":true},{"page":9,"feed":"drive","level":2,"feed_weak":false,"name":"平抽快打，比手快","seq":[["drive"],["drive"],["drive"]],"first_stroke":false},{"page":15,"feed":"smash","level":3,"feed_weak":false,"name":"挡网放网，逼他挑再杀","seq":[["block","net"],["lift"],["smash"]],"first_stroke":false},{"page":18,"feed":"net","level":3,"feed_weak":false,"name":"对放时，一冒高就扑","seq":[["net"],["net"],["net_kill"]],"first_stroke":false},{"page":23,"feed":"drive","level":3,"feed_weak":false,"name":"平抽时推后场，等弱球杀","seq":[["push"],["clear","drive","lift"],["smash"]],"first_stroke":false},{"page":28,"feed":"net","level":3,"feed_weak":false,"name":"他放网，我挑到底线","seq":[["lift"],["clear","drop"],["clear","drop","lift"]],"first_stroke":false},{"page":30,"feed":null,"level":4,"feed_weak":false,"name":"高发球被杀，先挡网","seq":[["serve_long"],["smash"],["block"]],"first_stroke":true},{"page":31,"feed":"serve_short","level":4,"feed_weak":false,"name":"接短发，抢网前","seq":[["net","push"],["lift","net"],[]],"first_stroke":false},{"page":33,"feed":null,"level":4,"feed_weak":false,"name":"高发被吊，上网放网","seq":[["serve_long"],["drop"],["net"]],"first_stroke":true},{"page":35,"feed":"push","level":4,"feed_weak":false,"name":"被推到后场，打被动高远","seq":[["clear"],[],["clear","drop"]],"first_stroke":false}],"stars":{"two_star_good_share":0.7,"two_star_bad_share":0.2,"three_star_fast_share":0.6,"rec_ok_s":0.4,"three_star_rec_share":0.75,"pos_ok_m":1.6,"no_win_best_share":0.75,"unlock_stars":2},"hidden":{"after_level":9,"stars":2,"level":{"n":10,"name":"隐藏关","foe":"小练","style":"顶级选手：照职业球员的打法回球","weak":"很少有弱点，被你用多了马上补上","hint_page":27,"points":11,"error":0.032,"weak_reply":0.15,"follow_book":0.0,"punish":0.75,"op_sta":"mid","kill":0.0,"anticipate":0.55,"reaction_s":0.35,"start_s":0.17,"speed_mps":4.4,"recover_mps":2.95,"defend":0.74,"repeat_read":0.82,"backhand":0.58,"ctrl":"full","assist":null,"weak_fixed":null,"weak_mode":"shift","op_left":0.3,"pro_play":true},"badge":"小练徽章"},"route":{"know_n":1,"choose_n":3,"choose_share":0.7,"fast_share":0.6,"rec_n":2,"rec_share":0.75,"complete_n":1},"reach":{"reach_m":0.9,"miss_s":0.15,"decision_k":0.4},"boost":{"speed_x":2.0,"early_s":0.15,"late_s":0.25,"early_pen_s":0.1},"open_space_m":1.5,"open_far_m":3.5,"lean":{"from_level":7,"p":0.5,"at_share":0.5,"side_m":0.9,"wrong_s":0.08,"right_s":0.25},"early_hit":{"from_level":7,"share":0.35,"max_s":0.03},"reply_pos":{"k":0.5},"opp_pos":{"note":"","front_m":0.56,"back_m":0.64},"extra_option":{"level_min":7,"strong_groups":3},"replay_rate":0.4,"anim_url":"../badminton-v3/","backhand":{"note":"握拍手（试用者 2026-11-08 定做 1+2+3）：对手 4 级起压反手后场；孩子在反手后场击球按 tech 打折；入门档（3 格）不分左右","side_m":0.6,"ok":0.93,"good":0.7,"min_zones":9,"opp_weak_add":0.15,"opp_error_add":0.03},"stamina":{"note":"体能（试用者 2026-11-11：一个回合 40–50 拍不合理，一直打消耗体能、速度慢失误多，分与分之间休息补回来）。两边各一条 0–1，开局满；每拍扣 drain_shot × shot_x（这种球出手多累）+ drain_m × 跑的米数 × 跑得多急（0–1），每分开打前补 rest；低于 low 后按差多少加失误、加打不到位、跑慢","drain_shot":0.025,"drain_m":0.01,"rest":0.3,"low":0.7,"err_max":0.3,"weak_max":0.6,"speed_min":0.75,"tired_at":0.4,"carry":0.15,"cap_min":0.4,"shot_x":{"smash":1.6,"net_kill":1.2,"drive":1.2,"clear":1.1,"block":0.7,"net":0.7,"cross_net":0.75,"serve_short":0.5,"serve_long":0.8},"profiles":[{"id":"low","name":"弱","drain_x":1.4,"rest_x":0.8},{"id":"mid","name":"一般","drain_x":1.0,"rest_x":1.0},{"id":"high","name":"好","drain_x":0.7,"rest_x":1.25}]},"weak_pool":{"back":{"name":"后场弱","desc":"被拉到底线，回球常常短","err":0.1,"weak":0.35,"pages":[6,10,12],"zone":"他的后场"},"net":{"name":"网前慢","desc":"球到网前他常常来不及，只能挑高","err":0.1,"weak":0.35,"pages":[7,17,11],"zone":"他的网前"},"backhand":{"name":"反手后场弱","desc":"反手那一角的后场球回不好","err":0.12,"weak":0.4,"pages":[19,20,6],"zone":"他的反手后场"},"move":{"name":"前后调动慢","desc":"一拍后场一拍网前，他就跟不上","err":0.1,"weak":0.4,"pages":[10,11,19],"zone":"前后调动"},"press":{"name":"连压顶不住","desc":"连着下压两拍，他就只能回弱球","err":0.08,"weak":0.45,"pages":[14,16,13],"zone":"连续下压"},"corner":{"name":"四角跑动慢","desc":"打到四个角，他跑不过来","err":0.1,"weak":0.35,"pages":[19,20,10],"zone":"四个角"}},"match":null,"center_m":3.78,"pro_play":{"reply":{"net@Front":{"n":5215.0,"lift":0.5,"net":0.31,"push":0.12,"cross_net":0.04,"net_kill":0.03},"lift@Back":{"n":5110.0,"smash":0.39,"drop":0.32,"clear":0.25,"drive":0.03},"smash@Mid":{"n":2928.0,"block":0.76,"drive":0.09,"cross_net":0.07,"lift":0.06,"net":0.02},"clear@Back":{"n":2605.0,"smash":0.41,"drop":0.3,"clear":0.27,"drive":0.01},"push@Back":{"n":2151.0,"drop":0.35,"clear":0.28,"smash":0.23,"drive":0.11,"block":0.02},"drop@Mid":{"n":2038.0,"net":0.49,"lift":0.14,"cross_net":0.13,"push":0.12,"block":0.07,"drive":0.02,"net_kill":0.01},"block@Front":{"n":1670.0,"net":0.37,"lift":0.26,"push":0.19,"cross_net":0.09,"net_kill":0.06,"drive":0.02},"block@Mid":{"n":1529.0,"net":0.35,"lift":0.21,"push":0.2,"cross_net":0.08,"net_kill":0.06,"drive":0.04,"block":0.04},"drive@Mid":{"n":1245.0,"block":0.41,"drive":0.31,"push":0.06,"lift":0.05,"smash":0.05,"net":0.04,"cross_net":0.02,"net_kill":0.02,"drop":0.02,"clear":0.02},"drop@Front":{"n":1159.0,"net":0.45,"lift":0.23,"push":0.13,"cross_net":0.12,"net_kill":0.04,"drive":0.01},"serve_short@Front":{"n":1121.0,"net":0.47,"push":0.23,"lift":0.21,"cross_net":0.06,"drive":0.01},"cross_net@Front":{"n":944.0,"lift":0.43,"net":0.33,"push":0.16,"cross_net":0.04,"net_kill":0.02},"serve_short@Mid":{"n":909.0,"net":0.38,"push":0.33,"lift":0.22,"cross_net":0.04,"drive":0.02,"block":0.02},"net@Mid":{"n":610.0,"net":0.38,"lift":0.36,"push":0.18,"cross_net":0.07},"push@Mid":{"n":524.0,"drive":0.24,"block":0.23,"smash":0.14,"clear":0.12,"push":0.11,"drop":0.07,"lift":0.05,"net":0.01},"smash@Back":{"n":385.0,"block":0.77,"cross_net":0.08,"drive":0.08,"lift":0.05},"serve_long@Back":{"n":352.0,"smash":0.54,"drop":0.23,"clear":0.23},"cross_net@Mid":{"n":256.0,"net":0.43,"lift":0.27,"push":0.2,"block":0.04,"cross_net":0.03,"drive":0.02,"net_kill":0.01},"drive@Back":{"n":199.0,"drop":0.22,"block":0.2,"drive":0.18,"clear":0.17,"smash":0.15,"lift":0.04,"push":0.03,"cross_net":0.02},"net_kill@Mid":{"n":177.0,"drive":0.44,"block":0.33,"lift":0.19,"push":0.03},"lift@Mid":{"n":143.0,"smash":0.66,"clear":0.13,"drop":0.12,"block":0.05,"drive":0.01,"net_kill":0.01,"push":0.01},"clear@Mid":{"n":129.0,"smash":0.36,"clear":0.29,"drop":0.26,"block":0.06,"cross_net":0.02}},"landing_rows":{"net":{"n":6287.0,"Front":0.9,"Mid":0.1,"Back":0.0},"lift":{"n":5629.0,"Back":0.97,"Mid":0.03,"Front":0.01},"smash":{"n":4234.0,"Mid":0.78,"Back":0.19,"Front":0.04},"block":{"n":3620.0,"Front":0.54,"Mid":0.45,"Back":0.01},"drop":{"n":3500.0,"Mid":0.61,"Front":0.39,"Back":0.0},"push":{"n":2924.0,"Back":0.81,"Mid":0.18,"Front":0.01},"clear":{"n":2922.0,"Back":0.96,"Mid":0.04},"serve_short":{"n":2044.0,"Front":0.55,"Mid":0.45,"Back":0.0},"drive":{"n":1645.0,"Mid":0.77,"Back":0.17,"Front":0.06},"cross_net":{"n":1371.0,"Front":0.8,"Mid":0.2},"net_kill":{"n":512.0,"Mid":0.51,"Back":0.37,"Front":0.12},"serve_long":{"n":372.0,"Back":0.98,"Mid":0.02}},"serve_short_share":0.85},"recover_spots":{"spot_m":0.9,"best":{"net":"front_ball","lift":"center","smash":"back_ball","block":"ball_side","drop":"back_ball","clear":"back","push":"center","serve_short":"front","drive":"back_ball","cross_net":"front","serve_long":"center","net_kill":"front_ball","push@Mid":"front_ball","push@Back":"center"},"share":{"net":{"front_ball":0.55,"front":0.23,"ball_side":0.11,"center":0.08,"back_ball":0.01,"front_other":0.01,"back":0.01,"other_side":0.0,"back_other":0.0},"lift":{"center":0.38,"ball_side":0.29,"front":0.11,"front_ball":0.08,"back_ball":0.06,"back":0.06,"other_side":0.02,"front_other":0.0,"back_other":0.0},"smash":{"back_ball":0.7,"back_other":0.17,"back":0.08,"ball_side":0.02,"center":0.01,"other_side":0.01,"front_ball":0.0,"front":0.0,"front_other":0.0},"block":{"ball_side":0.36,"center":0.27,"front_ball":0.13,"back_ball":0.11,"back":0.07,"front":0.06,"other_side":0.01,"back_other":0.01,"front_other":0.0},"drop":{"back_ball":0.49,"back_other":0.19,"back":0.18,"ball_side":0.07,"center":0.04,"other_side":0.01,"front_ball":0.0,"front":0.0,"front_other":0.0},"clear":{"back":0.35,"back_ball":0.32,"center":0.19,"ball_side":0.1,"back_other":0.03,"front":0.0,"other_side":0.0,"front_ball":0.0,"front_other":0.0},"push":{"center":0.3,"ball_side":0.23,"front_ball":0.2,"front":0.17,"back_ball":0.04,"back":0.03,"front_other":0.02,"other_side":0.01,"back_other":0.0},"serve_short":{"front":0.57,"center":0.39,"back":0.02,"ball_side":0.0,"front_ball":0.0,"other_side":0.0,"front_other":0.0,"back_ball":0.0,"back_other":0.0},"drive":{"back_ball":0.32,"ball_side":0.22,"center":0.18,"front_ball":0.1,"back":0.07,"front":0.06,"other_side":0.03,"back_other":0.02,"front_other":0.01},"cross_net":{"front":0.4,"center":0.3,"front_other":0.11,"other_side":0.06,"back":0.06,"front_ball":0.03,"ball_side":0.02,"back_other":0.02,"back_ball":0.01},"serve_long":{"center":0.58,"ball_side":0.19,"back":0.09,"front":0.08,"back_ball":0.04,"front_ball":0.01,"back_other":0.0,"other_side":0.0,"front_other":0.0},"net_kill":{"front_ball":0.61,"front":0.16,"front_other":0.11,"ball_side":0.06,"center":0.04,"other_side":0.01,"back_ball":0.01,"back":0.0,"back_other":0.0},"push@Mid":{"front_ball":0.44,"front":0.15,"ball_side":0.15,"center":0.14,"front_other":0.06,"back_ball":0.02,"other_side":0.02,"back":0.02,"back_other":0.0},"push@Back":{"center":0.34,"ball_side":0.25,"front":0.17,"front_ball":0.15,"back_ball":0.04,"back":0.04,"other_side":0.01,"front_other":0.01,"back_other":0.0}},"n":{"net":5834,"lift":5261,"smash":3328,"block":3205,"drop":3204,"clear":2735,"push":2681,"serve_short":2036,"drive":1487,"cross_net":1201,"serve_long":361,"net_kill":218,"push@Mid":524,"push@Back":2151}}},"replies":{"replies":{"serve_long":{"good":[{"shot":"clear","w":6.0},{"shot":"drop","w":3.0},{"shot":"smash","w":1.0}],"weak":[{"shot":"smash","w":6.0},{"shot":"drop","w":2.0},{"shot":"clear","w":2.0}],"weak_lands":"Mid"},"serve_short":{"good":[{"shot":"lift","w":7.0},{"shot":"net","w":3.0}],"weak":[{"shot":"push","w":5.0},{"shot":"net_kill","w":5.0}],"weak_lands":"Front"},"clear":{"good":[{"shot":"clear","w":55.0},{"shot":"drop","w":35.0},{"shot":"smash","w":10.0}],"weak":[{"shot":"smash","w":60.0},{"shot":"drop","w":25.0},{"shot":"clear","w":15.0}],"weak_lands":"Mid"},"drop":{"good":[{"shot":"lift","w":6.0},{"shot":"net","w":4.0}],"weak":[{"shot":"net_kill","w":4.0},{"shot":"push","w":35.0},{"shot":"net","w":25.0}],"weak_lands":"Front"},"smash":{"good":[{"shot":"lift","w":45.0},{"shot":"block","w":45.0},{"shot":"drive","w":10.0}],"weak":[{"shot":"drive","w":4.0},{"shot":"push","w":3.0},{"shot":"lift","w":3.0}],"weak_lands":"Mid"},"net":{"good":[{"shot":"lift","w":65.0},{"shot":"net","w":35.0}],"weak":[{"shot":"net_kill","w":55.0},{"shot":"push","w":45.0}],"weak_lands":"Front"},"lift":{"good":[{"shot":"clear","w":4.0},{"shot":"drop","w":3.0},{"shot":"smash","w":3.0}],"weak":[{"shot":"smash","w":8.0},{"shot":"drop","w":2.0}],"weak_lands":"Mid"},"push":{"good":[{"shot":"lift","w":4.0},{"shot":"clear","w":3.0},{"shot":"drive","w":3.0}],"weak":[{"shot":"smash","w":5.0},{"shot":"drive","w":5.0}],"weak_lands":"Mid"},"drive":{"good":[{"shot":"drive","w":5.0},{"shot":"block","w":3.0},{"shot":"lift","w":2.0}],"weak":[{"shot":"smash","w":5.0},{"shot":"drive","w":5.0}],"weak_lands":"Mid"},"block":{"good":[{"shot":"lift","w":6.0},{"shot":"net","w":4.0}],"weak":[{"shot":"net_kill","w":6.0},{"shot":"push","w":4.0}],"weak_lands":"Front"},"cross_net":{"good":[{"shot":"lift","w":7.0},{"shot":"net","w":3.0}],"weak":[{"shot":"net_kill","w":6.0},{"shot":"push","w":4.0}],"weak_lands":"Front"},"net_kill":{"good":[{"shot":"block","w":1.0}],"weak":[{"shot":"lift","w":6.0},{"shot":"block","w":4.0}],"weak_lands":"Mid"}},"grades":[{"shot":"serve_long","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"高远发球发到底线，先站稳","page":1},{"shot":"serve_short","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":4,"level_max":null},"grade":"best","why":"短发贴网过去，他只能挑起来","page":2},{"shot":"serve_short","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"短发也行，但他会抢网，要准备好","page":2},{"shot":"smash","when":{"row":null,"incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"best","why":"球又高又慢，就是杀的机会","page":13},{"shot":"net_kill","when":{"row":null,"incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"best","why":"球在网上面，抢上去扑","page":16},{"shot":"net","when":{"row":"Front","incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"ok","why":"机会球只放网，把机会让掉了；冒高就扑","page":16},{"shot":"cross_net","when":{"row":"Front","incoming":"weak","opp_row":null,"opp_pos":null,"late":false,"level_min":null,"level_max":null},"grade":"ok","why":"机会球勾对角也行，让他横着跑；能扑就先扑","page":16},{"shot":"smash","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位还杀，杀不下去还送机会","page":35},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"best","why":"没到位就打又高又深的球，给自己时间回中","page":35},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位吊容易吊高、吊短，他会扑；来不及就打高远","page":35},{"shot":"lift","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"best","why":"来不及就挑高，先活下来","page":5},{"shot":"net","when":{"row":null,"incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位放网容易放高，他会扑；来不及就挑高，先活下来","page":5},{"shot":"cross_net","when":{"row":"Front","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位还勾对角，斜线走得远、容易勾高被扑；来不及就挑高，先活下来","page":5},{"shot":"cross_net","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":true,"level_min":null,"level_max":null},"grade":"bad","why":"没到位还挡斜线，斜线走得远、容易挡高被扑；来不及就挑高，先活下来","page":5},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他还压在前面，别吊，他会扑；拉到底线让他退","page":6},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还压在前面，拉到底线让他退","page":6},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还在后面，吊到网前让他前后跑","page":10},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他在后面，再拉一拍高远也行，但吊过去他更难受","page":10},{"shot":"clear","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"middle","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他在中间，先拉高远压到底线，等他回短","page":6},{"shot":"drop","when":{"row":"Back","incoming":null,"opp_row":null,"opp_pos":"middle","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他在中间，吊也行，但他上网不远，容易被他放回来","page":10},{"shot":"smash","when":{"row":"Back","incoming":"normal","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"球不高也不慢，杀不死，还容易被挡网；他还在后面，吊到网前让他跑","page":10},{"shot":"smash","when":{"row":"Back","incoming":"normal","opp_row":null,"opp_pos":"front","late":false,"level_min":null,"level_max":null},"grade":"ok","why":"他压在前面，会跳杀可以杀；不会就别硬杀，先拉高远到底线","page":6},{"shot":"smash","when":{"row":"Back","incoming":"normal","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"bad","why":"球不高也不慢，杀不死，还容易被挡网；先拉高远到底线，等机会球再杀","page":6},{"shot":"block","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他在后面杀，挡一下到网前，让他来不及","page":4},{"shot":"cross_net","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他在后面杀，挡斜线到对角网前，他要跑得更远","page":22},{"shot":"lift","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挑高也行，但他就在后面，接着杀","page":4},{"shot":"block","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在网前，挡过去会被扑；挑高到底线","page":3},{"shot":"cross_net","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在网前，挡斜线也会被他扑；挑高到底线","page":3},{"shot":"lift","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"被杀了别慌，挑高到底线","page":3},{"shot":"block","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"挡一下到网前，让他来不及","page":4},{"shot":"cross_net","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"挡斜线到对角网前，挡完准备扑","page":22},{"shot":"drive","when":{"row":null,"incoming":"attack","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"抽回去也行，但容易被再压","page":4},{"shot":"push","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他压在网前，推到后场让他退","page":8},{"shot":"net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他就在网前，对放谁先挑谁吃亏，但推过去他更难受","page":8},{"shot":"cross_net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"ok","why":"他压在网前，勾对角他一步就到；推到后场让他退","page":8},{"shot":"net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"网前对放，谁先挑谁吃亏","page":7},{"shot":"cross_net","when":{"row":"Front","incoming":"normal","opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"best","why":"他不在网前，勾对角让他横着跑远","page":7},{"shot":"lift","when":{"row":"Front","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挑高到底线也安全，但把进攻让给了他","page":5},{"shot":"push","when":{"row":"Front","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"推后场要快要平，不然被他杀","page":8},{"shot":"block","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还在后面，挡到网前让他上","page":4},{"shot":"push","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他压在前面，推到后场让他退","page":23},{"shot":"block","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在前面，挡到网前会被扑；推到后场让他退","page":23},{"shot":"drive","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"平抽快打，比手快","page":9},{"shot":"push","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"推到后场，让他退","page":23},{"shot":"lift","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挑高也行，就是给了他杀的机会","page":5},{"shot":"block","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挡到网前，让他上网","page":4},{"shot":"cross_net","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"back","late":null,"level_min":null,"level_max":null},"grade":"best","why":"他还在后面，挡斜线到对角网前让他跑远","page":22},{"shot":"cross_net","when":{"row":"Mid","incoming":"normal","opp_row":null,"opp_pos":"front","late":null,"level_min":null,"level_max":null},"grade":"bad","why":"他就在前面，挡斜线到网前会被扑；推到后场让他退","page":23},{"shot":"cross_net","when":{"row":"Mid","incoming":null,"opp_row":null,"opp_pos":null,"late":null,"level_min":null,"level_max":null},"grade":"ok","why":"挡斜线到网前也行，挡高了会被扑","page":22}]},"zones":{"court":{"width_m":5.18,"depth_m":6.7,"short_service_m":1.98,"doubles_width_m":6.1,"doubles_long_service_m":5.94,"runoff_m":1.0},"rows_m":[1.98,4.5],"cols_m":[1.2,2.78,1.2]},"active":[{"page":1,"name":"高发球，先站稳","seq":[["serve_long"],["clear"],["clear","drop"]],"target":1,"feed":null,"first_stroke":true,"level":1,"feed_weak":false},{"page":3,"name":"被杀了别慌，挑高球","seq":[["lift"],[],["lift","clear"]],"target":3,"feed":"smash","first_stroke":false,"level":1,"feed_weak":false},{"page":4,"name":"挡一下，再挑高","seq":[["block"],["net","lift"],["lift"]],"target":3,"feed":"smash","first_stroke":false,"level":1,"feed_weak":false},{"page":5,"name":"被动时，挑回平手","seq":[["lift"],[],["clear","lift"]],"target":3,"feed":"drop","first_stroke":false,"level":1,"feed_weak":false},{"page":6,"name":"后场对拉，比耐心","seq":[["clear"],["clear"],["clear"]],"target":1,"feed":"clear","first_stroke":false,"level":1,"feed_weak":false},{"page":7,"name":"网前对放，逼他挑","seq":[["net"],["net"],["net"]],"target":1,"feed":"net","first_stroke":false,"level":1,"feed_weak":false},{"page":10,"name":"拉一拍，吊一拍","seq":[["clear"],["clear"],["drop"]],"target":2,"feed":"clear","first_stroke":false,"level":1,"feed_weak":false},{"page":2,"name":"短发球，等他挑","seq":[["serve_short"],["lift"],["drop","clear"]],"target":3,"feed":null,"first_stroke":true,"level":2,"feed_weak":false},{"page":8,"name":"短发球，他推我抽","seq":[["serve_short"],["push"],["drive"]],"target":3,"feed":null,"first_stroke":true,"level":2,"feed_weak":false},{"page":9,"name":"平抽快打，比手快","seq":[["drive"],["drive"],["drive"]],"target":3,"feed":"drive","first_stroke":false,"level":2,"feed_weak":false},{"page":11,"name":"吊一拍，挑到底线","seq":[["drop"],["net"],["lift"]],"target":2,"feed":"clear","first_stroke":false,"level":2,"feed_weak":false},{"page":12,"name":"连拉三拍，再吊","seq":[["clear"],["clear"],["clear"],["clear"],["drop"]],"target":3,"feed":"clear","first_stroke":false,"level":3,"feed_weak":false},{"page":15,"name":"挡网放网，逼他挑再杀","seq":[["block","net"],["lift"],["smash"]],"target":3,"feed":"smash","first_stroke":false,"level":3,"feed_weak":false},{"page":18,"name":"对放时，一冒高就扑","seq":[["net"],["net"],["net_kill"]],"target":3,"feed":"net","first_stroke":false,"level":3,"feed_weak":false},{"page":23,"name":"平抽时推后场，等弱球杀","seq":[["push"],["clear","drive","lift"],["smash"]],"target":3,"feed":"drive","first_stroke":false,"level":3,"feed_weak":false},{"page":28,"name":"他放网，我挑到底线","seq":[["lift"],["clear","drop"],["clear","drop","lift"]],"target":3,"feed":"net","first_stroke":false,"level":3,"feed_weak":false},{"page":13,"name":"小吊球，大杀球","seq":[["drop"],["lift"],["smash"]],"target":3,"feed":"clear","first_stroke":false,"level":4,"feed_weak":false},{"page":14,"name":"杀一拍不够，再杀一拍","seq":[["smash"],["lift"],["smash"]],"target":3,"feed":"clear","first_stroke":false,"level":4,"feed_weak":true},{"page":16,"name":"杀完上网，扑！","seq":[["smash"],["block"],["net_kill"]],"target":4,"feed":"clear","first_stroke":false,"level":4,"feed_weak":true},{"page":30,"name":"高发球被杀，先挡网","seq":[["serve_long"],["smash"],["block"]],"target":3,"feed":null,"first_stroke":true,"level":4,"feed_weak":false},{"page":31,"name":"接短发，抢网前","seq":[["net","push"],["lift","net"],[]],"target":3,"feed":"serve_short","first_stroke":false,"level":4,"feed_weak":false},{"page":33,"name":"高发被吊，上网放网","seq":[["serve_long"],["drop"],["net"]],"target":3,"feed":null,"first_stroke":true,"level":4,"feed_weak":false},{"page":35,"name":"被推到后场，打被动高远","seq":[["clear"],[],["clear","drop"]],"target":3,"feed":"push","first_stroke":false,"level":4,"feed_weak":false},{"page":19,"name":"四方球，赶着他跑","seq":[["clear"],[],["clear"],[],["drop","net"]],"target":3,"feed":"clear","first_stroke":false,"level":5,"feed_weak":false},{"page":20,"name":"同一个角，再来一次","seq":[["drop","net"],["net","drop"],["drop","net"]],"target":3,"feed":"net","first_stroke":false,"level":5,"feed_weak":false},{"page":17,"name":"吊完上网，扑！","seq":[["drop"],["net"],["net_kill"]],"target":4,"feed":"clear","first_stroke":false,"level":6,"feed_weak":false},{"page":29,"name":"发球抢攻：他挑后场，我先下压","seq":[["serve_short"],["lift"],["smash","drop"]],"target":2,"feed":null,"first_stroke":true,"level":6,"feed_weak":false}]};
 /* ---------- v18 补丁（2026-11-06 试用者意见）：9 级分三段、成人档、家长能力说明 ----------
    1–3 级：只管选球路（自动回中、自动启动），自己这边很少失误；4–6 级：自己回中（方向键一下挪一格），自动启动；
    7–9 级：自己回中、自己启动，开放玩家视角。 */
-const VERSION = "v99";
+const VERSION = "v100";
 { const a = document.getElementById("btnEntry"); let on = false; try { on = location.hostname.replace(/^www\./, "") === "posecap.com"; } catch (e) {}
   if (!on) { a.classList.add("off"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = "上线后回想三拍入口页（审查稿里没有入口页可回）"; } }
 /* 7–9 级、对手弱点、补的 14 条主动模式球路、家长 / 成人档、家长分组说明：v59 以前写在这里（patchData），2026-11-09 收回 config/game.yaml */
@@ -1678,15 +1935,19 @@ function drawShuttle(f, u, b, r) {
 // 高球（发高远、高远、挑）：出手更快往前走、最高点放在一半处（试用者 2026-11-08：对方发球开头看着像从我这边飞出去——
 // 以前前一段只往上不怎么往前，从我身后看，球先往画面上方「远离我」走）。现在一出手就朝我这边来
 const DRAG_K = { dash: 3.2, arc: 1.5, bold: 3.2, line: 1.3 }, APEX_U = { dash: 0.5, arc: 0.45, line: 0.4 };
+/* 回放里每一拍的线接到下一拍的击球点（产品负责人 12-01 v100 第 4 稿试玩「抽球轨迹和杀球轨迹不能在击球点相交」，R-125）：
+   以前每条线都画到落地（高度 0），下一拍却从击球高度（杀 2.6 米）起拍，地面上是同一点、高低差一两米，3D 里一转镜头就看成两条线错开。
+   回放前给每一拍记下一拍的击球高度 z1，线的终点 = 下一拍的起点；最后一拍（落地 / 出界 / 下网）照旧落地 */
+function linkHits(fl) { fl.forEach((f, i) => { const nx = fl[i + 1]; f.z1 = nx && !f.err ? G.shots[nx.shot].hit_z : 0; }); }
 function pathPoint(f, u) {
-  const sh = G.shots[f.shot], z0 = sh.hit_z;
+  const sh = G.shots[f.shot], z0 = sh.hit_z, z1 = f.z1 || 0;
   if (f.err === "net") { const h = 0.45; return { x: f.from.x + (f.to.x - f.from.x) * u, y: f.from.y + (f.to.y - f.from.y) * u, z: Math.max(0, z0 * (1 - u) + 4 * h * u * (1 - u)) }; }   // 下网的球压低，撞网落下
   const k = DRAG_K[sh.style] || 1.5, p = (1 - Math.exp(-k * u)) / (1 - Math.exp(-k));
   let z;
-  if (sh.style === "bold") z = z0 * (1 - p) + 0.25 * Math.sin(Math.PI * p) * (1 - p);   // 杀：跟着水平走，一路往下压
+  if (sh.style === "bold") z = z0 * (1 - p) + z1 * p + 0.25 * Math.sin(Math.PI * p) * (1 - p);   // 杀：跟着水平走，一路往下压（被接住的压到接球的高度）
   else {
-    const a = APEX_U[sh.style] || 0.45, H = Math.max(z0 + 0.15, sh.apex);
-    z = u < a ? z0 + (H - z0) * (1 - (1 - u / a) ** 2) : H * (1 - ((u - a) / (1 - a)) ** 2);
+    const a = APEX_U[sh.style] || 0.45, H = Math.max(z0 + 0.15, sh.apex, z1 + 0.2);   // 被他在高处接住（打高了被杀）：最高点至少比击球点高一点
+    z = u < a ? z0 + (H - z0) * (1 - (1 - u / a) ** 2) : z1 + (H - z1) * (1 - ((u - a) / (1 - a)) ** 2);
   }
   return { x: f.from.x + (f.to.x - f.from.x) * p, y: f.from.y + (f.to.y - f.from.y) * p, z: Math.max(0, z) };
 }
@@ -1895,14 +2156,16 @@ function startMatch() {   // 比赛里的缩放记住（save.zoom），复盘里
   resetBoard();
   const seed = REC ? REC.seed : (Date.now() ^ (Math.random() * 1e9)) >>> 0;   // 录制参数：每场同一个种子（「再来一场」也一样）
   E = makeEngine(DATA, SEEDED(seed));
-  M = E.newMatch(pick.level, TIER.id, pick.mode, pick.plan, save.adj, curPlayer().hand, { me: curPlayer().sta || "mid", op: curPlayer().opSta || null });
+  const isMatch = pick.mode === "match" && matchOn();   // 比赛模式（R-125）：对手照选的级别，用应对模式打，计分换成 15 分制
+  M = E.newMatch(pick.level, TIER.id, isMatch ? "respond" : pick.mode, pick.plan, save.adj, curPlayer().hand, { me: curPlayer().sta || "mid", op: curPlayer().opSta || null }, isMatch ? G.match.scoring : undefined);
+  M.matchMode = isMatch;
   { const a = assistNow(); M.autoRec = a.rec; M.autoSplit = a.split; M.assistExtra = (a.rec && !a.d.rec) || (a.split && !a.d.split); M.assistLess = (!a.rec && a.d.rec) || (!a.split && a.d.split);
     M.ctrl = !a.rec ? (a.split ? "recover" : "full") : "auto"; }   // 回中 / 启动时间牌子跟着实际的辅助走
   if (pick.placement) { M.placement = true; pick.placement = false; M.level = { ...M.level, points: 5, name: "定级赛" }; }
   const lv = LVL(pick.level);
   // 主动模式（试用者 2026-11-08：选了主动模式，这里还只写第 2 级）：牌子写「主动 · 第 X 页」，对手的级别放后面；应对模式照旧
   // 试用者 2026-11-08：主动模式只写「主动 · 页码 + 球路名」，对手的级别、握拍手、启动快慢都放到右上角的对手牌子里
-  if (M.placement) { $("lvBadge").textContent = "🎯 定级赛"; } else $("lvBadge").innerHTML = M.plan ? `主动 · ${M.plan.page} ${M.plan.name}` : `${lvLabel(lv.n)}<span class="lvn"> · ${HLV && lv.n === HLV.n ? lv.foe : lv.name}</span>`;
+  if (M.placement) { $("lvBadge").textContent = "🎯 定级赛"; } else if (M.matchMode) $("lvBadge").innerHTML = `🏆 ${G.match.name}<span class="lvn"> · ${lvLabel(lv.n)}</span>`; else $("lvBadge").innerHTML = M.plan ? `主动 · ${M.plan.page} ${M.plan.name}` : `${lvLabel(lv.n)}<span class="lvn"> · ${HLV && lv.n === HLV.n ? lv.foe : lv.name}</span>`;
   $("lvBadge").classList.toggle("active", !!M.plan); $("lvBadge").title = M.plan ? `主动模式：打「${M.plan.name}」，对手是第 ${lv.n} 级 ${lv.foe}` : `第 ${lv.n} 级 ${lv.name}`;   // 窄屏（≤440px）只写第几级：7–9 级名字长，比分会压到级别牌上
   $("foeName").textContent = lv.foe; handChip(M.hand, M.opHand, lv);
   const av = allowedViews(lv.n); if (!av.includes(view)) view = save.view === "2d" ? "2d" : "3d";
@@ -1910,6 +2173,7 @@ function startMatch() {   // 比赛里的缩放记住（save.zoom），复盘里
   const tw = save.tapeWeak;   // 看过这一级的录像：这一场就是录像里的那个弱点；猜对了开局就告诉你
   if (tw && tw.level === M.level.n && G.weak_pool && M.level.weak_mode !== "fixed") { M.weak = tw.id; M.tapeKnown = !!tw.right; delete save.tapeWeak; persist(); }
   matchLog = newLog();
+  if (M.matchMode) matchLog.match = { name: G.match.name, scoring: G.match.scoring };   // 回合文件里记一笔：这一场是比赛模式（复盘报告认它）
   const handTip = (M.opHand === "L" ? `\n注意：${lv.foe}是左手！他的反手在你看过去的左后场。` : "") + (M.bhOn ? `\n你是${M.hand === "L" ? "左手" : "右手"}握拍：他会压你的${M.hand === "L" ? "右" : "左"}后场（反手）。` : "");   // 握拍手（试用者 2026-11-08：比赛页要看得到）
   if (M.plan) setSay(`这一场打「${M.plan.name}」（第 ${M.plan.page} 页）`, planText(M.plan) + handTip);
   else setSay(`对手：${lv.foe}。${lv.style}`, CTRL_TIP[M.ctrl] + handTip + weakIntro(lv));
@@ -1936,6 +2200,7 @@ function nextPoint() {
 }
 function clearLayer(n) { if (layers[n]) layers[n].innerHTML = ""; }
 let hudT = null;
+function orbitHint() { if (!review || review.hinted) return; review.hinted = true; hud("拖 = 转视角\n双指 / ＋－ = 缩放", 3000); }
 function hud(text, ms) {   // 球场左上角的小牌子：回中 / 启动时间
   const h = $("hud"); clearTimeout(hudT); h.textContent = text || ""; h.hidden = !text;
   if (text && ms) hudT = setTimeout(() => { h.hidden = true; }, ms);
@@ -2014,6 +2279,7 @@ function handle(e) {
       hud(`这一分\n回中 ${r == null ? "—" : r.toFixed(2) + " 秒（目标 ≤ " + REC_GOOD + "）"}\n启动 ${sp == null ? "没按" : (sp >= 0 ? "+" : "") + sp.toFixed(2) + " 秒"}`, 0);
     }
     drawScout(); scoutHint();
+    if (e.interval) setTimeout(() => padToast(`局中休息：${M.score.me} : ${M.score.op}。喝口水，想想他哪种球回得吃力`), e.found ? 2400 : 400);   // 领先方先到 8 分（3×15，R-125）
     if (e.found) { const w = WK(e.exploit); setTimeout(() => padToast(`找到他的弱点了：${w.name}！${weakSuggest(e.exploit)}`), 400); }
     if (e.shifted) { M.weakHist = M.weakHist || []; M.weakHist.push(e.shifted.from); if (matchLog) matchLog.weak.ids.push(e.shifted.to); }
     if (e.shifted) setTimeout(() => padToast(`${M.level.foe}把「${WK(e.shifted.from).name}」补上了，找找他新的弱点`), e.found ? 2400 : 400);
@@ -2234,9 +2500,11 @@ const RF = () => (replay && replay.flags) || { autoRec: M ? M.autoRec : false, a
 function startReplay(opt) {
   opt = opt && opt.review ? opt : {};
   const fl = trace.flights, sm = trace.samples; if (!fl.length || !sm.length) return;
+  linkHits(fl);
   const k = opt.review ? 0 : Math.max(0, fl.length - 3), t0 = opt.review ? sm[0].t : Math.max(sm[0].t, fl[k].t0 - 0.2), t1 = sm[sm.length - 1].t;
   const back = replay ? replay.view : view, keepV = replay && !replay.review && !opt.review && view === "3d" ? "3d" : "2d";   // 「再看一遍」：刚才切到 3D 就接着用 3D
   replay = { t: t0, t0, t1, last: null, view: back, rate: G.replay_rate * (opt.speed || 1), marks: null, cap: "", review: opt.review || null, flags: opt.flags || null };
+  if (opt.at != null && opt.at > t0) { replay.t = Math.min(t1, opt.at); replay.sndT = replay.t - 0.001; }   // 从中间某一拍放起：前面的拍不响不念
   view = opt.review ? (opt.view || "2d") : keepV; drawCourt(); clearLayer("paths"); clearLayer("opts"); clearLayer("fx");
   for (const z of layers.zones.children) z.classList.remove("live", "pick", "nudge"); backZonesOff(); spotsOff();
   narrStop(); if (!narrStarted) narrTried = 0; if (!(opt.review && !$("aiBox").hidden)) narrate(opt.review && review ? `第 ${review.i + 1} 分` : "慢动作回放"); narrBtn();
@@ -2442,7 +2710,12 @@ document.addEventListener("keydown", (k) => {
   if (pad.sim && k.code in SIM_KEYS) { pad.simDown.add(SIM_KEYS[k.code]); pad.simTap.add(SIM_KEYS[k.code]); if (k.code === "Enter" || k.code === "Backspace") k.preventDefault(); } }, true);
 document.addEventListener("keyup", (k) => { if (k.code in SIM_KEYS) pad.simDown.delete(SIM_KEYS[k.code]); if (k.code in ARROW_KEYS) pad.simDown.delete(ARROW_KEYS[k.code]); }, true);
 const shown = (id) => !$(id).hidden;
-function padToast(t) { const d = document.createElement("div"); d.className = "padtoast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+function padToast(t) {
+  const d = document.createElement("div"); d.className = "padtoast"; d.textContent = t;
+  const bar = [...document.querySelectorAll(".top")].find((e) => e.offsetParent);   // 顶栏看得见就放在它下面
+  if (bar) d.style.top = `${Math.round(bar.getBoundingClientRect().bottom + 6)}px`;
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1800);
+}
 function focusables() { const scr = ["home", "end", "route", "padHelp", "progress", "players"].find(shown); if (!scr) return [];
   return [...$(scr).querySelectorAll("button:not([disabled]),input")].filter((e) => e.offsetParent !== null); }
 function moveFocus(d) { const f = focusables(); if (!f.length) return; const i = f.indexOf(document.activeElement); const n = f[(i < 0 ? 0 : i + d + f.length) % f.length]; n.focus(); n.scrollIntoView({ block: "nearest" }); }
@@ -2603,6 +2876,8 @@ function finish() {
     if (to > (save.unlockTo || 1)) save.unlockTo = to;
     bonus = to ? `🎯 定级赛${great ? "打得特别好" : "赢了"}！直接解锁到第 ${to} 级。` : `🎯 定级赛没赢，先从训练营打起。差在：${rec == null || rec > 0.5 ? "回中慢或没回中；" : ""}${spl < 0.6 ? "启动没踩准（他一击球就按）；" : ""}${M.log.choices.filter((c) => c.grade === "bad").length > 2 ? "选错的球多；" : ""}练一练再来挑战。`;
     s.stars = 0;
+  } else if (M.matchMode) {   // 比赛模式：15 分一局，和闯关的星、解锁分开算（R-125）
+    s.stars = 0; bonus = M.score.me > M.score.op ? "🏆 这一局赢了！" : "这一局输了。";
   } else {
     const prev = save.stars[lv.n] || 0; if (s.stars > prev) save.stars[lv.n] = s.stars;
     if (HLV && lv.n === HLV.n && M.score.me > M.score.op) { const first = !(save.badges || {})[lv.n]; save.badges = { ...(save.badges || {}), [lv.n]: true };   // 赢了小练：徽章（这一场照样存进「复盘」，整场录像随时能看）
@@ -2621,9 +2896,9 @@ function finish() {
   if (M.plan) pg(M.plan.page).complete += M.log.plans.filter((x) => x === "complete").length;
   persist();
   $("endTitle").textContent = !TIER.win_counts ? "打完了！" : s.won ? `赢了 ${lv.foe}！` : `输给了 ${lv.foe}`;
-  $("endStars").innerHTML = [1, 2, 3].map((i) => `<span class="${i <= s.stars ? "" : "off"}">★</span>`).join("");
+  $("endStars").innerHTML = M.matchMode ? "" : [1, 2, 3].map((i) => `<span class="${i <= s.stars ? "" : "off"}">★</span>`).join("");   // 比赛模式不记星（R-125）
   const pct = (x) => Math.round(x * 100) + "%";
-  const rows = [["比分", `${M.score.me} : ${M.score.op}`], ["选得好或也行", pct(s.good)], ["打坏了", pct(s.bad)], ["反应快（一半时间内选好）", pct(s.fast)], [`打完 ${G.stars.rec_ok_s} 秒内回位（三星要 ${Math.round(G.stars.three_star_rec_share * 100)}%）`, M.autoRec ? "自动回中" : M.log.recs.length ? pct(s.rec) : "没回位"], ["抢位点对（参考，不算星）", M.autoRec ? "自动回中" : M.log.pos.length ? pct(s.pos) : "没抢位"], ["打完站着看球", M.autoRec ? "自动回中" : `${M.log.idle} 次`], ["启动踩准", M.autoSplit ? "自动启动" : `${M.log.split} / ${M.log.opShots} 次`]];
+  const rows = [["比分", `${M.score.me} : ${M.score.op}`], ["选得好或也行", pct(s.good)], ["打坏了", pct(s.bad)], ["反应快（一半时间内选好）", pct(s.fast)], [M.matchMode ? `打完 ${G.stars.rec_ok_s} 秒内回位` : `打完 ${G.stars.rec_ok_s} 秒内回位（三星要 ${Math.round(G.stars.three_star_rec_share * 100)}%）`, M.autoRec ? "自动回中" : M.log.recs.length ? pct(s.rec) : "没回位"], [M.matchMode ? "抢位点对（参考）" : "抢位点对（参考，不算星）", M.autoRec ? "自动回中" : M.log.pos.length ? pct(s.pos) : "没抢位"], ["打完站着看球", M.autoRec ? "自动回中" : `${M.log.idle} 次`], ["启动踩准", M.autoSplit ? "自动启动" : `${M.log.split} / ${M.log.opShots} 次`]];
   const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null, ar = avg(M.log.rec), as = avg(M.log.spl);
   if (!M.autoRec) rows.push(["平均回中时间（目标 ≤ " + REC_GOOD + " 秒）", ar == null ? "没回中" : ar.toFixed(2) + " 秒"]);
   if (!M.autoSplit) rows.push(["平均启动时间（对他击球）", as == null ? "没按" : (as >= 0 ? "+" : "") + as.toFixed(2) + " 秒"]);
@@ -2631,14 +2906,14 @@ function finish() {
   if (M.bhOn && (M.log.bh.press || M.log.bh.n)) { const b = M.log.bh; rows.push([`反手后场（${M.hand === "L" ? "左手" : "右手"}）`, `被压 ${b.press} 次，打了 ${b.n} 拍：失误 ${b.err}、回弱 ${b.weak}`]); }
   if (M.plan) { const c = {}; for (const p of M.log.plans) c[p] = (c[p] || 0) + 1; const n = M.log.plans.length - (c.skip || 0); rows.push([`「${M.plan.name}」打完整`, `${c.complete || 0} / ${n} 分${c.skip ? `（他发球的 ${c.skip} 分不算）` : ""}`]); }
   rows.push(["靠他弱点得分", `${s.wkPts} 分${s.wkFound ? "（找到了！）" : "（3 分算找到）"}`]);
-  if (lv.weak_mode !== "fixed") rows.push(["侦察星 🔎", M.scoutStar ? "这场猜对了，得到 1 颗" : (save.scoutStar || {})[lv.n] ? "这一级以前得过" : "比赛中猜对弱点就有"]);
-  $("endRes").innerHTML = rows.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join("");
+  if (lv.weak_mode !== "fixed" && !M.matchMode) rows.push(["侦察星 🔎", M.scoutStar ? "这场猜对了，得到 1 颗" : (save.scoutStar || {})[lv.n] ? "这一级以前得过" : "比赛中猜对弱点就有"]);
+  $("endRes").innerHTML = rows.map(([k, v]) => `<div class="r"><span>${k}</span><span>${v}</span></div>`).join("");
   drawWeakQuiz();
   const next = LVL(lv.n + 1);
   const bad = {}; for (const c of M.log.choices) if (c.grade === "bad" && c.page) bad[c.page] = (bad[c.page] || 0) + 1;
   const worst = Object.entries(bad).sort((a, b) => b[1] - a[1])[0];
   const page = worst ? worst[0] : lv.hint_page;
-  let msg = M.placement ? "" : s.stars >= G.stars.unlock_stars ? (next ? `解锁了第 ${next.n} 级：${next.name}。` : `开放的 ${G.levels.length} 级都打完了！`) : `拿到 ${G.stars.unlock_stars} 颗星才能解锁下一级：要赢，而且大多数球选得对。`;
+  let msg = M.placement || M.matchMode ? "" : s.stars >= G.stars.unlock_stars ? (next ? `解锁了第 ${next.n} 级：${next.name}。` : `开放的 ${G.levels.length} 级都打完了！`) : `拿到 ${G.stars.unlock_stars} 颗星才能解锁下一级：要赢，而且大多数球选得对。`;
   $("endHint").innerHTML = "";
   const mine = M.log.choices.length;
   if (M.log.idle >= Math.max(2, mine * 0.3)) msg += ` 你打完常常站着看球（${M.log.idle} 次）：打完马上点一格，一般先回到中间。`;
@@ -2648,7 +2923,11 @@ function finish() {
   $("endHint").append(msg);
   const a = pageLink(page, ` 试试第 ${page} 页`); a.style.color = "var(--gold)"; a.style.marginLeft = "4px";
   $("endHint").appendChild(a);
-  finishLog(s);
+  finishLog(s, rows);
+  for (const id of ["endRes", "endHint", "endWeak", "endCoach"]) $(id).hidden = !!M.matchMode;   // 比赛：结算页只放简要一屏，成绩表和其余内容在「看完整报告」里（R-125 12-02 分两层）
+  $("endBrief").hidden = !M.matchMode; if (M.matchMode && matchLog) drawBrief($("endBrief"), matchLog, "end");
+  $("btnReport").hidden = !M.matchMode; $("btnReview").textContent = M.matchMode ? "▶ 逐分回放" : "▶ 复盘这一场";   // R-125 试玩：比赛的报告按钮放在最上面；「复盘这一场」被当成报告，比赛里改名
+  if (!M.matchMode && matchOn() && !M.placement) { const t = document.createElement("span"); t.className = "mtip"; t.textContent = ` 想打一整局 ${G.match.scoring.points} 分、打完看复盘报告：回到选关，玩法选「🏆 整局比赛」。`; $("endHint").appendChild(t); }
   $("end").hidden = false;
 }
 
@@ -2704,6 +2983,7 @@ const GROUP_NOTE = { backhand: "4 级起对手才压你反手，1–3 级这一�
 const TIER_TIP = { t5: "约 125 cm 以下，或刚开始学 · 两条线、语音提示，不计输赢", t8: "约 125–140 cm，或能对拉高远 · 三条线是三种不同的球，九宫格抢位", t11: "约 140 cm 以上，或打过比赛 · 三条线可能是同一种球打不同方向（比如吊直线、吊斜线），要看落点；反应时间更短", adult: "家长、大人玩：成人的跑动和反应，不放慢" };
 const GROUPS = [[1, 3, "g1", "训练营", "只管选球路 · 自动回中、自动启动"], [4, 6, "g2", "区 / 市 / 省赛", "自己回中（方向键一下一格）· 自动启动"], [7, 9, "g3", "全国 / 亚青 / 世青", "自己回中 + 自己启动 · 开放玩家视角"]];
 function drawHome() {
+  { const l = G.match && lastMatch(); $("btnLastRep").hidden = !l; if (l) $("btnLastRep").textContent = `📋 上一场比赛的复盘报告（${l.foe} · ${l.result ? l.result.me + " : " + l.result.op : ""}）`; }
   const tb = $("tiers"); tb.innerHTML = "";
   for (const t of [...TIERS].sort((a, b) => a.slow < b.slow ? 1 : -1)) {   // 小的在前
     const b = document.createElement("button"); b.setAttribute("aria-pressed", t.id === TIER.id);
@@ -2758,7 +3038,11 @@ function drawHome() {
       b.addEventListener("click", () => { if (needCode) return bookAsk(`${lv.name}「${lv.foe}」：${lv.style}。输入书码就能挑战。`); pick.level = lv.n; pick.rec = pick.split = null; drawHome(); }); }
     box.appendChild(b);
   }
-  $("mRespond").setAttribute("aria-pressed", pick.mode === "respond"); $("mActive").setAttribute("aria-pressed", pick.mode === "active");
+  if (pick.mode === "match" && !matchOn()) pick.mode = "respond";
+  $("mMatch").hidden = !G.match; $("mMatch").classList.toggle("dim", !matchOn());   // 入门档也显示，灰掉写明换档（R-125 试玩：入门档上看不到这颗按钮）
+  if (G.match) $("mMatchSub").textContent = !matchOn() ? "入门档不计输赢，换到「进阶」档以上就能打" : `${G.match.scoring.points} 分一局，打完看复盘报告${G.match.access === "bookcode" && !BC().unlocked() ? " · 🔑" : ""}`;
+  $("btnGo").textContent = pick.mode === "match" ? `▶ 开始整局比赛（${G.match.scoring.points} 分）` : "▶ 开始比赛";
+  $("mRespond").setAttribute("aria-pressed", pick.mode === "respond"); $("mActive").setAttribute("aria-pressed", pick.mode === "active"); $("mMatch").setAttribute("aria-pressed", pick.mode === "match");
   $("planBox").hidden = pick.mode !== "active";
   const pl = $("plans"); pl.innerHTML = "";
   for (const a of DATA.active) {
@@ -2772,6 +3056,7 @@ function drawHome() {
 }
 $("mRespond").addEventListener("click", () => { pick.mode = "respond"; drawHome(); });
 $("mActive").addEventListener("click", () => { pick.mode = "active"; drawHome(); });
+$("mMatch").addEventListener("click", () => { if (!matchOn()) return padToast("整局比赛要计输赢：先在上面换到「进阶」档"); if (G.match.access === "bookcode" && !BC().unlocked()) return bookAsk(`${G.match.name}：输入书码就能打。`); pick.mode = "match"; drawHome(); });
 $("btnCode").addEventListener("click", () => bookAsk(""));
 function codeChip() { $("btnCode").textContent = BC().label ? BC().label() : BC().unlocked() ? "🔑 已解锁" : "🔑 输入书码"; }   // v94：解锁后只写「已解锁」，不显示到期日（期限句先不上）
 if (window.BookCode) BookCode.onChange(() => { codeChip(); drawHome(); });
@@ -2779,6 +3064,7 @@ codeChip();
 $("btnGo").addEventListener("click", () => {
   if (!bookOpen(pick.level)) return bookAsk(`第 ${pick.level} 级：输入书码，第 ${LOCKED_LV()} 级都能挑战。`);   // 存档里选着的级别被书码锁住了
   if (pick.mode === "active" && pick.plan && !pageOpen(pick.plan)) return bookAsk(`第 ${pick.plan} 页的球路：输入书码，书上的球路都能选来练。`);
+  if (pick.mode === "match" && G.match.access === "bookcode" && !BC().unlocked()) return bookAsk(`${G.match.name}：输入书码就能打。`);
   if (pick.level >= 7) startGyro();
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
   if (save.tapBase == null) return warmUp();
@@ -2799,7 +3085,7 @@ $("scoutTypes").addEventListener("click", () => {
 $("btnNarr").addEventListener("click", () => { narrOn = !narrIsOn(); try { LS.setItem("tactics_narr_" + TIER.id, narrOn ? "1" : "0"); } catch (e) {} if (!narrOn) narrStop(); else { if (!narrStarted) narrTried = 0; narrate("解说开"); } narrBtn(); });
 $("btnScout").addEventListener("click", () => { scoutOn = !scoutOn; try { LS.setItem("tactics_scout", scoutOn ? "1" : "0"); } catch (e) {} drawScout(); });
 function nextView() { const av = allowedViews(M ? M.level.n : 1); return av[(av.indexOf(view) + 1) % av.length]; }
-$("btnView").addEventListener("click", () => { if (nextView() === "player") startGyro(); if (replay) { const vs = ["2d", "3d"];   /* 丢分后的慢动作回放也能切 2D / 3D（试用者 2026-11-11：按钮写着 3D 但点了没反应），和复盘一样 */ view = vs[(vs.indexOf(view) + 1) % 2]; drawCourt(); replay.marks = null; $("btnView").textContent = view === "2d" ? "3D" : "2D"; return; } if (replay) return; view = nextView(); save.view = view; save.viewHand = true; persist(); cam = { ...CAM0 }; if (E) refreshView(); });
+$("btnView").addEventListener("click", () => { if (nextView() === "player") startGyro(); if (replay) { const vs = ["2d", "3d"];   /* 丢分后的慢动作回放也能切 2D / 3D（试用者 2026-11-11：按钮写着 3D 但点了没反应），和复盘一样 */ view = vs[(vs.indexOf(view) + 1) % 2]; drawCourt(); replay.marks = null; if (review && view !== "2d") orbitHint(); $("btnView").textContent = view === "2d" ? "3D" : "2D"; return; } if (replay) return; view = nextView(); save.view = view; save.viewHand = true; persist(); cam = { ...CAM0 }; if (E) refreshView(); });
 
 /* 3D 视角 360° 转（试用者 2026-11-07：手机上点屏幕会误拖动）：默认锁住，点「🔒 转视角」解锁后才能拖
    （左右 = 绕场转一圈，上下 = 抬高 / 压低）；转好了再点一下锁上。解锁时球场有金色虚线框；每场开始自动锁上。
@@ -2959,7 +3245,8 @@ function midQuiz() {
     bt.addEventListener("click", () => {
       const right = id === M.weak; box.innerHTML = "";
       const r = document.createElement("b");
-      if (right) { M.quizDone = true; M.scoutStar = true; save.scoutStar = save.scoutStar || {}; save.scoutStar[M.level.n] = true; persist(); r.textContent = `✓ 对了！他就是「${WK(id).name}」，得一颗侦察星 🔎。${weakSuggest(id)}`; }
+      if (right && M.matchMode) { M.quizDone = true; r.textContent = `✓ 对了！他就是「${WK(id).name}」。${weakSuggest(id)}`; }   // 比赛模式不记星（侦察星也不给，R-125）
+      else if (right) { M.quizDone = true; M.scoutStar = true; save.scoutStar = save.scoutStar || {}; save.scoutStar[M.level.n] = true; persist(); r.textContent = `✓ 对了！他就是「${WK(id).name}」，得一颗侦察星 🔎。${weakSuggest(id)}`; }
       else { r.textContent = M.quizTries >= 2 ? `✗ 不是「${WK(id).name}」。打完这场揭晓答案。` : `✗ 不是「${WK(id).name}」。再试探几分，打满 8 分还能再猜一次。`; if (M.quizTries >= 2) M.quizDone = true; }
       if (matchLog) (matchLog.quizzes = matchLog.quizzes || []).push({ at: n, pick: id, right });
       box.appendChild(r);
@@ -3145,12 +3432,13 @@ function plainTalk(log) {
   }
   return out.slice(0, 5);
 }
-function finishLog(st) {
+function finishLog(st, rows) {
   if (!matchLog) return;
-  matchLog.result = { me: M.score.me, op: M.score.op, stars: st.stars, backhand: M.bhOn ? { ...M.log.bh } : null, op_backhand: M.opBhOn ? { ...M.log.obh } : null };
+  matchLog.result = { me: M.score.me, op: M.score.op, stars: st.stars, table: rows || null, backhand: M.bhOn ? { ...M.log.bh } : null, op_backhand: M.opBhOn ? { ...M.log.obh } : null };
   const talk = plainTalk(matchLog); matchLog.feedback = talk;
   const c = $("endCoach"); c.innerHTML = "<b>教练大白话</b>"; for (const t of talk) { const x = document.createElement("span"); x.textContent = "· " + t; c.appendChild(x); }
   try { LS.setItem(PK("tactics_last_log"), JSON.stringify(matchLog)); } catch (e) {}
+  if (matchLog.match) try { LS.setItem(PK(LAST_MATCH_KEY), JSON.stringify(matchLog)); } catch (e) {}   // 最近一场比赛另存一份：回到选关、刷新后报告照样找得到（R-125 产品负责人 12-01「需要解决」）
   storeLog(matchLog);
   const sm = matchSummary(matchLog), hist = loadHist(), prev = hist.filter((h) => h.ctrl === sm.ctrl).slice(-5);
   hist.push(sm); saveHist(hist);
@@ -3159,6 +3447,8 @@ function finishLog(st) {
 }
 /* ---------- 跨局对比（试用者 2026-11-07）：每场存一行小结（最多 50 场），比最近几局有没有进步 ---------- */
 const HIST_KEY = "tactics_history_v1";
+const LAST_MATCH_KEY = "tactics_last_match";
+const lastMatch = () => { if (matchLog && matchLog.match && matchLog.result) return matchLog; for (const k of [LAST_MATCH_KEY, "tactics_last_log"]) try { const l = JSON.parse(LS.getItem(PK(k)) || "null"); if (l && l.match && l.points && l.points.length) return l; } catch (e) {} return null; };   // 兜底读「最近一局」：第 3 稿打的比赛只存在那里
 function loadHist() { try { return JSON.parse(LS.getItem(PK(HIST_KEY)) || "[]") || []; } catch (e) { return []; } }
 function saveHist(h) { try { LS.setItem(PK(HIST_KEY), JSON.stringify(h.slice(-50))); } catch (e) {} }
 function matchSummary(log) {
@@ -3266,24 +3556,25 @@ function rebuildTrace(p) {   // 从文件里的回合重建回放要的 trace（
   return { flights, samples: p.samples, events: p.events };
 }
 let review = null;
-function openReview(log, i) {
+function openReview(log, i, opt) {   // opt：从报告里点进来（不弹大白话；at = 从第几拍看起）
   try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {}
   if (!log || !log.points || !log.points.length) { padToast("没有可以复盘的回合"); return; }
-  for (const id of ["home", "end"]) $(id).hidden = true;
+  for (const id of ["home", "end", "report"]) $(id).hidden = true;
   if (!E) E = makeEngine(DATA, Math.random);
   if (!layers.zones) drawCourt();
-  hud(""); review = { log, i: i || 0 }; if (!log.tape) showTalk(log); playReview();   // 先开大白话框再开始回放：框开着时回放不走、开头那句「第 N 分」也不念，点「关闭」才开始（产品负责人 2026-11-13 评论，R-120）
+  hud(""); review = { log, i: i || 0, at: opt && opt.at || null }; if (!log.tape && !log.match) showTalk(log); playReview();   // 比赛不先弹大白话（R-125 第 4 稿试玩：盖住球场；报告就是这一局的总结，大白话在底栏随时点）   // 先开大白话框再开始回放：框开着时回放不走、开头那句「第 N 分」也不念，点「关闭」才开始（产品负责人 2026-11-13 评论，R-120）
 }
 function playReview() {
   const { log, i } = review, p = log.points[i];
   clock.running = false; anim = null; waiting = null; pending = null;
   trace = rebuildTrace(p); lastPoint = { why: p.why, winner: p.winner };
-  $("lvBadge").textContent = log.mode === "active" && log.plan ? `复盘 · 主动 · 第 ${log.plan.page} 页` : `复盘 · ${lvLabel(log.level)}`; $("lvBadge").classList.toggle("active", log.mode === "active"); $("foeName").textContent = log.foe; handChip(log.hand, log.op_hand, LVL(log.level)); $("scMe").textContent = p.score.me; $("scOp").textContent = p.score.op;
+  $("lvBadge").textContent = log.mode === "active" && log.plan ? `复盘 · 主动 · 第 ${log.plan.page} 页` : `复盘 · ${log.match ? "🏆 比赛 · " : ""}${lvLabel(log.level)}`; $("lvBadge").classList.toggle("active", log.mode === "active"); $("foeName").textContent = log.foe; handChip(log.hand, log.op_hand, LVL(log.level)); $("scMe").textContent = p.score.me; $("scOp").textContent = p.score.op;
   const v = replay && replay.review ? view : "2d";
   if (replay) { replay = null; }
-  startReplay({ review: true, flags: log.flags, view: v, speed: 2 });
+  const k = review.at; review.at = null;   // 跳到第 k 拍：从他打过来的那一拍（第 k-1 拍）出手前一点放起，「再看」从头放
+  startReplay({ review: true, flags: log.flags, view: v, speed: 2, at: k && trace.flights[k - 1] ? trace.flights[Math.max(0, k - 2)].t0 - 0.2 : null });
   $("btnView").textContent = view === "2d" ? "3D" : "2D";
-  if (i === 0 && !review.hinted) { review.hinted = true; hud("切到 3D 后按住拖 = 360° 转，双指捏合 / 滚轮 / ＋－ = 缩放", 3500); }
+  if (view !== "2d") orbitHint();   // 3D 操作提示只在 3D 里出（R-125 试玩：2D 里这句压住了解说、缩放和对手牌子）
   if (log.tape) {   // 看录像：盯着他（蓝色）怎么回球
     $("lvBadge").textContent = `📺 录像 · ${lvLabel(log.level)}`; document.querySelector(".score small").textContent = "小练"; $("handChip").hidden = true;
     setSay(`录像第 ${i + 1} / ${log.points.length} 分：${p.winner === "me" ? "小练得分" : log.foe + "得分"}`, "盯住蓝色的他：哪种球他回得吃力？");
@@ -3291,7 +3582,7 @@ function playReview() {
   }
   setSay(`复盘第 ${i + 1} / ${log.points.length} 分：${p.winner === "me" ? "得分" : "丢分"}`, p.why);
   review.paused = false;
-  setActs([["⏸ 暂停", rvPause, false], ["📋 大白话", () => showTalk(log), false, "tool"], ["🤖 AI 讲这一局", () => aiAnalyze(log), false, "tool"], ["退出", exitReview, false]]);
+  setActs([["⏸ 暂停", rvPause, false], ...(log.match ? [["📋 报告", () => { fromReport = true; exitReview(); showReport(log); }, false, "tool"]] : []), ["📋 大白话", () => showTalk(log), false, "tool"], ["🤖 AI 讲这一局", () => aiAnalyze(log), false, "tool"], ["退出", exitReview, false]]);   // 比赛的回放里一键看报告（R-125 试玩）
   [...$("acts").querySelectorAll("button")].find((b) => b.textContent.startsWith("⏸")).id = "btnRvPause";
 }
 /* 复盘暂停 / 继续（产品负责人 2026-11-13 v78 验收「复盘回看时，回合播放中，不能暂停/继续」）：只做在复盘里，丢分后的慢动作回放不加。
@@ -3328,6 +3619,7 @@ function reviewDone() {
   if (i > 0) acts.push(["◀ 上一分", () => { review.i--; playReview(); }, false]);
   acts.push(["⟲ 再看", () => playReview(), false]);
   if (i < log.points.length - 1) acts.push(["下一分 ▶", () => { review.i++; playReview(); }, true]);
+  if (log.match) acts.push(["📋 报告", () => { fromReport = true; exitReview(); showReport(log); }, false, "tool"]);   // 一分放完的这一屏也要有（R-125 第 4 稿试玩：底栏没看到）
   acts.push(["📋 大白话", () => showTalk(log), false, "tool"]);
   acts.push([p.ai ? "🤖 这一分（看过）" : "🤖 讲这一分", () => aiPoint(log, i), false, "tool"]);
   acts.push(["🤖 AI 讲这一局", () => aiAnalyze(log), !(i < log.points.length - 1), "tool"]);
@@ -3339,9 +3631,13 @@ function exitReview() {
   if (replay) { view = replay.view; narrStop(); replay = null; narrBtn(); }
   if (aiCtl) aiCtl.abort(); $("aiBox").hidden = true;
   review = null; zoom = save.zoom || 1; orbit = { ...ORB0 }; trace = { flights: [], samples: [], events: [] }; drawCourt(); for (const n of ["paths", "fx", "actors", "opts"]) clearLayer(n);
-  setActs([]); $("home").hidden = false; drawHome();
+  setActs([]);
+  if (fromReport) { fromReport = false; fromEnd = false; $("report").hidden = false; return; }
+  if (fromEnd) { fromEnd = false; $("end").hidden = false; return; }
+  $("home").hidden = false; drawHome();
 }
-$("btnReview").addEventListener("click", () => openReview(matchLog, 0));
+$("btnReview").addEventListener("click", () => { fromEnd = true; openReview(matchLog, 0); });   // 从结算页进的回放，退出回结算页（R-125 试玩：退出直接回选关，报告按钮就再也点不到了）
+$("btnLastRep").addEventListener("click", () => { const l = lastMatch(); if (!l) return; rpFrom = "home"; $("rpBack").textContent = "回到选关"; $("home").hidden = true; showReport(l); });
 $("btnTape").addEventListener("click", () => { const log = makeTape(pick.level); openReview(log, 0); });
 $("btnProgress").addEventListener("click", () => { $("home").hidden = true; $("progress").hidden = false; $("pgAi").hidden = true; drawProgress(); drawLogList(); });
 $("btnPgBack").addEventListener("click", () => { if (aiCtl) aiCtl.abort(); $("progress").hidden = true; $("home").hidden = false; drawHome(); });
@@ -3570,6 +3866,117 @@ $("btnPlNew").addEventListener("click", () => { const n = $("plNewName").value.t
 $("btnBackup").addEventListener("click", doBackup);
 $("fileRestore").addEventListener("change", async (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; let b = null; try { b = JSON.parse(await f.text()); } catch (x) {} restoreAll(b); });
 $("btnPaste").addEventListener("click", () => { const box = $("pasteBox"); if (box.hidden) { box.hidden = false; $("pasteText").focus(); return; } const t = $("pasteText").value.trim(); if (!t) return; let b = null; try { b = JSON.parse(t); } catch (x) {} restoreAll(b); $("pasteText").value = ""; box.hidden = true; });
+
+/* ---------- 比赛模式的复盘报告（R-125）：game/report.js 按规则算，这里只排版；「▶ 看这一分」接回合重放 ---------- */
+const matchOn = () => !!(G.match && TIER.win_counts);   // 最低档不计输赢，不开比赛
+let fromReport = false, fromEnd = false, rpFrom = "end";
+function rel(tag, text, cls) { const x = document.createElement(tag); if (text != null) x.textContent = text; if (cls) x.className = cls; return x; }
+function rpBox(title) { const b = rel("div", null, "rp"); b.appendChild(rel("h2", title)); $("rpBody").appendChild(b); return b; }
+let rpOpen = false;   // 详细内容默认收起；从结算页点「看完整报告」进来时全部展开
+function rpSec(title) { const d = rel("details", null, "rp"); d.open = rpOpen; const sm = rel("summary"); sm.appendChild(rel("h2", title)); d.appendChild(sm); const b = rel("div"); d.appendChild(b); $("rpBody").appendChild(d); return b; }
+function jumpTo(log, no, at, from) {   // 「▶ 看这一分」：from = end（退出回结算页）/ report（退出回报告）
+  if (from === "end") fromEnd = true; else { fromReport = true; $("report").hidden = true; }
+  openReview(log, no - 1, at ? { at } : {});
+}
+function oneLine(o) {   // 一句话结果：只写数得出来的事实（trishot 按默认补：「21:15 赢，后半局连得 6 分」这种）
+  const R = o.run || { me: { n: 0 }, op: { n: 0 } }, k = G.match.report.brief_run_min;
+  const t = `${o.me} : ${o.op} ${o.win ? "赢" : "输"}`;   // 返回 [比分 + 输赢, 数得出来的那一句（可能为空）]
+  if (R.me.n >= k) return [t, `第 ${R.me.from}–${R.me.to} 分连得 ${R.me.n} 分`];
+  if (!o.win && R.op.n >= k) return [t, `第 ${R.op.from}–${R.op.to} 分连丢 ${R.op.n} 分`];
+  return [t, ""];
+}
+function drawBrief(box, log, from) {   // 简要版：比分一句话；做得好的 1–2 条；下一步练什么 2–3 条，每条「▶ 看这一分」+ 书页（R-125 12-02「一份报告、分两层」）
+  const rep = makeReport(DATA).build(log), o = rep.overview, foe = log.foe || "对手";
+  box.innerHTML = ""; const b = rel("div", null, "rp brief"); box.appendChild(b);
+  const [t1, t2] = oneLine(o), h = rel("div", t1, "head"); if (t2) h.appendChild(rel("small", t2)); b.appendChild(h);
+  if (rep.good.length) { b.appendChild(rel("h3", "做得好的"));
+    for (const g of rep.good.slice(0, 2)) b.appendChild(rel("div", `✓ ${g.name}：` + [g.win ? `直接得分 ${g.win} 拍` : "", g.force ? `逼得${foe}回球不到位 ${g.force} 拍` : ""].filter(Boolean).join("，"), "good")); }
+  b.appendChild(rel("h3", "下一步练什么"));
+  if (!rep.steps.length) b.appendChild(rel("div", "这一局没有哪种球老选错。接着打，换个高一级的对手试试。"));
+  rep.steps.slice(0, 3).forEach((t, i) => {
+    const r = rel("div", null, "step");
+    r.appendChild(rel("b", `${"①②③"[i]} ${t.late ? "来球时没到位，球就打坏了" : `${t.name}选错了 ${t.n} 拍` + (t.problem ? `：${t.problem}` : "")}`));
+    const a = rel("div", null, "bacts"), at = t.at && t.at[0];
+    if (at) { const bt = rel("button", "▶ 看这一分", "sm"); bt.addEventListener("click", () => jumpTo(log, at.no, at.k, from)); a.appendChild(bt); }
+    if (!t.late && t.page) a.appendChild(pageLink(t.page, `第 ${t.page} 页`));
+    r.appendChild(a); b.appendChild(r);
+  });
+  return rep;
+}
+function rpTable(box, head, rows) {
+  const t = rel("table"), h = rel("tr"); head.forEach((x, i) => h.appendChild(rel("th", x, i ? "num" : ""))); t.appendChild(h);
+  for (const r of rows) { const tr = rel("tr"); r.forEach((x, i) => tr.appendChild(rel("td", String(x), i ? "num" : ""))); t.appendChild(tr); }
+  box.appendChild(t);
+}
+function rpTrend(box, trend) {   // 比分走势：每分之后领先几分（上 = 我领先）
+  const n = trend.length, m = Math.max(2, ...trend.map(Math.abs)), W = 300, H = 70, x = (i) => (i + 1) / n * (W - 8) + 4, y = (d) => H / 2 - d / m * (H / 2 - 6);
+  const pts = ["4," + H / 2, ...trend.map((d, i) => `${x(i).toFixed(1)},${y(d).toFixed(1)}`)].join(" ");
+  box.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="比分走势"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="currentColor" stroke-opacity=".25"/><polyline points="${pts}" fill="none" stroke="var(--gold)" stroke-width="2"/></svg>`);
+  box.appendChild(rel("small", "线在中间以上 = 你领先，以下 = 他领先"));
+}
+function showReport(log, opt) {
+  const foe = log.foe || "对手"; rpOpen = !!(opt && opt.open);
+  $("rpTitle").textContent = `复盘报告 · ${log.match ? log.match.name : "比赛"}`;
+  $("rpNote").textContent = `这是球路闯关里打的一局（对手：第 ${log.level} 级 ${foe}）。报告只讲球路选得对不对，不讲技术动作；数字都按这一局的回合记录算出来。`;
+  $("rpBody").innerHTML = "";
+  // 第一层：简要版（打开报告的第一屏）；第二层：详细内容，点开才展开（R-125 12-02「一份报告、分两层」）
+  const rep = drawBrief($("rpBody"), log, "report"), o = rep.overview;
+  const dh = rel("div", null, "rpdet"); dh.appendChild(rel("h2", "详细内容")); const tg = rel("button", rpOpen ? "全部收起" : "全部展开", "sm"); dh.appendChild(tg); $("rpBody").appendChild(dh);
+  tg.addEventListener("click", () => { const ds = [...$("rpBody").querySelectorAll("details")], on = !ds.every((d) => d.open); ds.forEach((d) => { d.open = on; }); tg.textContent = on ? "全部收起" : "全部展开"; });
+  // 1 比赛概况（比分以外的：回合数、每回合几拍、走势；这一局的成绩表）
+  let b = rpSec("① 比赛概况");
+  b.appendChild(rel("div", `${o.win ? "赢了" : "输了"} ${o.me} : ${o.op}，一共 ${o.points} 分。`));
+  b.appendChild(rel("div", `平均每分 ${o.avg_shots} 拍、${o.avg_sec} 秒；最长的是第 ${o.longest.no} 分，${o.longest.shots} 拍、${o.longest.sec} 秒。`));
+  b.appendChild(rel("div", `打平 ${o.ties} 次，领先换手 ${o.lead_changes} 次；关键分 ${o.key_nos.length} 个${o.key_nos.length ? "（第 " + o.key_nos.join("、") + " 分）" : ""}。`));
+  rpTrend(b, o.trend);
+  b.appendChild(rel("small", "秒数是球在场上飞的时间（游戏里为了看清放慢了）。"));
+  const tb = log.result && log.result.table;   // 结算页原来的成绩表（这一版起存进回合记录；旧存档没有就不出）
+  if (tb && tb.length) { b.appendChild(rel("small", "这一局的成绩：")); rpTable(b, ["", ""], tb.map(([k, v]) => [k, v])); }
+  // 2 各种球
+  b = rpSec("② 各种球打得怎样");
+  rpTable(b, ["你的球", "次数", "得分", "逼出不到位", "失误", "选错"], rep.shots.map((x) => [x.name, x.n, x.win, x.force, x.err, x.bad]));
+  b.appendChild(rel("small", "「选错」= 这一拍三条线里你选了不好的那条。" + (rep.late_bad ? `另有 ${rep.late_bad} 拍是来球时没到位才打坏的，没算在里面。` : "")));
+  // 3 球路
+  b = rpSec("③ 球路");
+  const P = rep.patterns;
+  b.appendChild(rel("div", P.chances ? `${foe}回球不到位、你有进攻机会的分有 ${P.chances} 个，最后拿下 ${P.converted} 个。` : "这一局还没逼出过进攻机会。"));
+  const tri = P.triples.slice(0, 5);
+  if (tri.length) rpTable(b, ["你 → 他 → 你", "次数", "这分赢"], tri.map((t) => [t.seq.join(" → ") + (t.page ? `（第 ${t.page} 页）` : ""), t.n, t.won]));
+  const op = P.openings.slice(0, 3);
+  if (op.length) { b.appendChild(rel("small", "常用的开局（每分的前 3 拍）：")); rpTable(b, ["开局", "次数", "这分赢"], op.map((t) => [t.seq, t.n, t.won])); }
+  // 4 关键回合
+  b = rpSec("④ 关键回合");
+  for (const k of rep.keys) {
+    const r = rel("div", null, "krow");
+    r.appendChild(rel("b", `第 ${k.no} 分 · 打之前 ${k.before} · ${k.winner === "me" ? "你得分" : foe + "得分"} · ${k.shots} 拍 · ${k.sec} 秒`));
+    r.appendChild(rel("small", `为什么挑这一分：${k.tag}`));
+    const ln = rel("div", null, "line");
+    k.line.forEach((s, i) => { if (i) ln.appendChild(document.createTextNode(" → ")); const t = rel("span", (s.by === "me" ? "你" : "他") + s.name + (s.weak && s.by === "op" ? "（不到位）" : "") + (s.err ? (s.err === "net" ? "（下网）" : "（出界）") : ""), s.turn ? "turn" : ""); ln.appendChild(t); });
+    r.appendChild(ln);
+    r.appendChild(rel("div", `转折拍：${k.cause}`));
+    const act = rel("div"); const btn = rel("button", "▶ 看这一分", "sm"); btn.addEventListener("click", () => jumpTo(log, k.no, null, "report")); act.appendChild(btn);
+    if (k.page) { act.appendChild(document.createTextNode(" ")); act.appendChild(pageLink(k.page, `第 ${k.page} 页动画`)); }
+    r.appendChild(act); b.appendChild(r);
+  }
+  // 6 下一步练什么
+  b = rpSec("下一步练什么（细说）");
+  if (!rep.steps.length) b.appendChild(rel("div", `这一局没有哪种错选了 ${G.match.report.steps_min_evidence} 次以上，接着打，换个高一级的对手试试。`));
+  rep.steps.forEach((t, i) => {
+    const r = rel("div", null, "krow");
+    r.appendChild(rel("b", `${"①②③④⑤"[i] || i + 1} ${t.late ? "来球时没到位，球就打坏了" : `${t.name}选错了 ${t.n} 拍`}`));
+    if (!t.late && t.problem) r.appendChild(rel("div", `问题：${t.problem}。` + (t.better ? `更好的打法：${t.better}。` : "")));
+    r.appendChild(rel("small", `证据：第 ${t.nos.join("、")} 分${t.lost.length ? `（其中丢了 ${t.lost.length} 分）` : ""}`));
+    { const ev = rel("div", null, "evid"); for (const a of t.at) { const bt = rel("button", `▶ 第 ${a.no} 分 · 第 ${a.k} 拍`, "sm"); bt.addEventListener("click", () => jumpTo(log, a.no, a.k, "report")); ev.appendChild(bt); } r.appendChild(ev); }   // 证据分点了直接跳到选错的那一拍（R-125 第 4 稿试玩）
+    const how = rel("div", t.late ? "怎么练：打完马上点一格回位，他一击球就启动；来不及就先挑高。" : t.page ? "怎么练：" : `怎么练：用「▶ 看这一分」把这几分重看一遍，打${t.name}前先看他站在哪。`);
+    if (!t.late && t.page) { how.appendChild(pageLink(t.page, `看第 ${t.page} 页动画`)); how.appendChild(document.createTextNode("，再用主动模式练这条球路。")); }
+    r.appendChild(how);
+    r.appendChild(rel("small", `下一局看：${t.late ? "没到位打坏的拍" : `${t.name}选错的拍`}是不是比这一局的 ${t.n} 拍少。`));
+    b.appendChild(r);
+  });
+  $("end").hidden = true; $("report").hidden = false; $("report").scrollTop = 0;
+}
+$("btnReport").addEventListener("click", () => { if (matchLog && matchLog.match) { rpFrom = "end"; $("rpBack").textContent = "回到结算页"; showReport(matchLog, { open: true }); } });   // 结算页已经看过简要版：点「看完整报告」进来，详细内容全部展开
+$("rpBack").addEventListener("click", () => { $("report").hidden = true; if (rpFrom === "home") { rpFrom = "end"; $("home").hidden = false; drawHome(); } else $("end").hidden = false; });
 
 E = makeEngine(DATA, Math.random); M = null; fit(); drawHome(); drawAdv(1);
 if (REC) {   // 录制参数：直进第 N 级开局（见文件开头 REC）
