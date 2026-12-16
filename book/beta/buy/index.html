@@ -90,6 +90,7 @@ h1 { font: 700 clamp(1.6rem, 4vw, 2.2rem)/1.3 var(--display); margin: 0 0 8px; t
 .card ul { margin: 0; padding-left: 1.1em; color: var(--muted); display: grid; gap: 4px; }
 /* 内容语言说明（R-130 ⑧ 第 3 项，英文页才有）：付款按钮上方，比要点更醒目 */
 .content-lang { margin: 0; font-size: .9rem; color: var(--ink); border-left: 3px solid var(--cork); padding-left: 10px; }
+.term-note { margin: 0; font-size: .85rem; color: var(--ink); }
 .price { font: 700 1.6rem/1 var(--body); font-variant-numeric: tabular-nums; margin-top: auto; }
 .price.pending { font-size: 1rem; font-weight: 500; color: var(--muted); }
 .buy { appearance: none; border: 0; border-radius: 10px; padding: 12px 16px; font: 700 1rem var(--body); background: var(--court); color: var(--court-ink); cursor: pointer; }
@@ -111,7 +112,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
 <!-- @page-body -->
 </head>
 <body>
-<div class="wrap" id="app" data-api-live="" data-preview="">
+<div class="wrap" id="app" data-api-live="https://tactics-book-live-production.up.railway.app" data-preview="">
   <!-- 回入口页（R-120 12-04）：付款取消、不想买时都靠这行回去；地址按环境由脚本填 -->
   <p class="back"><a id="back" href="/book/v3/" data-t="back"></a>
     <span class="lang" id="lang" role="group" aria-label="Language">
@@ -180,6 +181,11 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       web: "网页版书码", webTag: "只发书码，不寄书",
       webLi: ["书码发到你的邮箱", "解锁网页版全部内容（动画、翻页版、闯关）"],
       pending: "即将开售", buy: "去付款", preorderBtn: "预订", going: "正在打开付款页…",
+      // R-120 B14：书码期限（pose-docs R-125 §4.2 长版；Pro 句 12-16 裁「拿掉，等 v3.1 再加」；§15.2 购买页必须付款前看得到，商品说明里一次、付款按钮上方再一次；
+      // 产品负责人 11-24「两样都可以」：首次输码日起 3 年，订 Pro 不暂停不延长）。「纸质书永远是你的」只放纸质书卡，网页版卡不买书、不写。
+      // 「闯关 4–9 级」：闯关 v100 free_levels 1–3，4–9 级与第 10 级隐藏关要书码（12-16 核线上 /book/game/）。
+      term: "含 3 年网页版（全书翻页版、全部动画、闯关 4–9 级），从第一次输入书码那天算起。",
+      termPrint: "纸质书永远是你的。",
       devices: "一个书码最多用在 5 台设备上（每个浏览器算一台）；用满了写信给我们，可以帮你重置。",
       shipBy: function (d) { return "预订：" + d + "前寄出"; },
       shipDays: function (n) { return "付款后 " + n + " 天内寄出"; },
@@ -215,6 +221,8 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       web: "Web edition code", webTag: "Code only, no book",
       webLi: ["Your code is emailed to you", "Unlocks the full web edition (animations, flipbook, challenges)"],
       pending: "Coming soon", buy: "Go to payment", preorderBtn: "Pre-order", going: "Opening payment…",
+      term: "Includes 3 years of web access (the full flip-book, all animations, and game levels 4–9), starting from the day you first enter your code.",
+      termPrint: "The printed book is yours to keep.",
       devices: "Each book code works on up to 5 devices (each browser counts as one). If you run out, email us and we can reset them.",
       shipBy: function (d) { return "Pre-order: ships by " + d; },
       shipDays: function (n) { return "Ships within " + n + " days of payment"; },
@@ -235,8 +243,8 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       ship: "Printed books ship free within Canada; we mail them ourselves. The web edition code comes without a book.",
       shipWeb: "Your web edition code is emailed to you. No printed book is mailed.",
       help: "Questions? Reply to the email with your code.",
-      // R-130 ⑧ 第 3 项：pose-marketing 166a676 定稿（产品负责人 12-05：英文版也会出，先链中文版；不写日期）
-      contentNote: "For now, the pages, animations and game explanations are in Chinese, with menus and buttons in English. An English edition is in the works.",
+      // R-130 ⑧ 第 3 项：pose-marketing 166a676 定稿；12-15 改句（英文翻页版已上线，推翻 12-05 23:59「购买页留着」）；12-16 再改（trishot 核出动画与闯关无英文界面，产品负责人经 briefing「改并部署」）
+      contentNote: "The flipbook is in English. For now, the animations and game are in Chinese.",
       privacy: "Privacy",
       ok: "Payment received. Your book code is on its way to the email you used at checkout. If it isn't there in a few minutes, check your spam folder.",
       cancel: "Payment cancelled. You were not charged.",
@@ -343,6 +351,9 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
         var ymd = String(p.ship_by).split("-").map(Number);
         lis.push(pre ? t.shipBy(t.date(ymd[0], ymd[1], ymd[2])) : t.shipDays(p.ship_days || 7));
       }
+      // 书码 3 年期限（B14，R-125 §15.2）：商品说明（要点）里一次，付款按钮上方再一次；纸质书卡加「纸质书永远是你的」
+      var termLong = t.term + (p.ships ? (lang === "zh" ? "" : " ") + t.termPrint : "");  // 中文句间不空格
+      lis.push(termLong);
       lis.push(t.devices);  // 5 台设备（B8，pose-docs §6.3）：两张卡都写
       lis.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
       var price = document.createElement("div");
@@ -357,7 +368,8 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
       var parts = [tag, h, ul];
       // 英文页：付款前讲清书的内容是中文（每张卡都放，按钮上方）
       if (t.contentNote) { var cn = document.createElement("p"); cn.className = "content-lang"; cn.textContent = t.contentNote; parts.push(cn); }
-      parts.concat([price, btn, err]).forEach(function (n) { card.appendChild(n); });
+      var tn = document.createElement("p"); tn.className = "term-note"; tn.textContent = termLong;  // 付款按钮正上方再写一次
+      parts.concat([price, tn, btn, err]).forEach(function (n) { card.appendChild(n); });
       box.appendChild(card);
     });
   }
