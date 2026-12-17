@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开源许可 · 场边打点</title>
+<meta name="theme-color" content="#185943">
+<link rel="icon" href="icon-192.png">
+<style>@font-face{font-family:"Nunito";src:url("/book/fonts/Nunito-latin-400-700.woff2") format("woff2-variations"),url("/book/fonts/Nunito-latin-400-700.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+body{margin:0;background:#f6f4ee;color:#1d2a24;font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+html[lang=en] body{font-family:"Nunito",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:max(20px,env(safe-area-inset-top,0px)) 18px 40px}
+a{color:#185943} h1{font-size:22px;margin:8px 0 12px} h2{font-size:17px;margin:24px 0 6px}
+pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #d9d4c7;border-radius:10px;padding:14px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}
+[data-l]{display:none} html[lang=zh-CN] [data-l=zh],html[lang=en] [data-l=en]{display:block}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./" data-l="zh">← 回场边打点</a><a href="./" data-l="en">← Back to Courtside</a></p>
+<div data-l="zh"><h1>开源许可</h1><p>场边打点导出视频时，用开源库 mp4-muxer 把画面和声音写成 mp4 文件。它按 MIT 许可发布，下面是它的版权声明和许可全文（许可原文是英文，照原样附上）。</p></div>
+<div data-l="en"><h1>Open-source licenses</h1><p>When Courtside exports a video, it uses the open-source library mp4-muxer to write the picture and sound into an mp4 file. It is released under the MIT License; its copyright notice and the full license text follow.</p></div>
+<h2>mp4-muxer 5.2.2</h2>
+<p><a href="https://github.com/Vanilagy/mp4-muxer" rel="noopener">github.com/Vanilagy/mp4-muxer</a></p>
+<pre>MIT License
+
+Copyright (c) 2023 Vanilagy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+</main>
+<script>(function(){var l=null;try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh"){l=q;localStorage.setItem("xsp-lang",q);}else l=localStorage.getItem("xsp-lang");}catch(e){}
+if(l!=="en"&&l!=="zh")try{var a=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||""];l=/^zh/i.test(a[0]||"")?"zh":"en";}catch(e){l="zh";}
+if(l==="en"){document.documentElement.lang="en";document.title="Open-source licenses · Courtside";}})();</script>
+</body>
+</html>
