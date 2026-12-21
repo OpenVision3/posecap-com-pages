@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>球路闯关 v100</title>
+<title>球路闯关 v101</title>
 </head><body>
 <style>
 /* 一屏游戏：上 = 比分条，中 = 球场（2D 俯视 / 3D 转播，SVG 自己投影），下 = 优势条 + 字幕 + 按钮。球馆深色一种外观，不跟系统深浅色。 */
@@ -82,6 +82,8 @@ html.framed .app{padding-top:8px;padding-bottom:8px} html.framed .screen{padding
    只放首页（选关页）顶上，对局中、结算页不放（对局里「选关」先回首页）。相对地址 ../v3/，正式 /book/game/ → /book/v3/、测试 /book/beta/game/ → /book/beta/v3/ 都对；
    不在 posecap.com 上（审查稿、本机）没有入口页可回：显示成不能点的灰色 */
 .entryrow{display:flex}
+.todaybtn{display:flex;flex-direction:column;align-items:center;gap:2px;margin:10px 0 4px;padding:12px;border-radius:14px;border:2px solid var(--me);background:#2a2018;color:var(--fg);font-weight:900;font-size:17px;text-decoration:none;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.todaybtn small{font-weight:600;font-size:13px;color:var(--muted)}
 .entrybtn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#185943;color:#F5C533;font:800 15px/1 'Noto Sans SC','PingFang SC',sans-serif;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.25);border:1px solid #2f5e47}
 .entrybtn.off{opacity:.45;pointer-events:none;cursor:default}
 .hero{position:relative;text-align:center;padding:18px 8px 14px;border-radius:20px;background:linear-gradient(160deg,#1f4a36,#132119 70%);border:2px solid #2f5e47;box-shadow:inset 0 0 0 4px rgba(255,255,255,.03),0 8px 24px rgba(0,0,0,.35);overflow:hidden}
@@ -367,12 +369,13 @@ svg text{font-family:var(--font)}
     <div class="entryrow"><a id="btnEntry" class="entrybtn" href="../v3/">← 返回主页</a></div>
     <div class="hero">
       <svg class="shuttle" viewBox="-16 -14 32 32" aria-hidden="true"><g style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))"><polygon points="0,10 -9,-8 9,-8" fill="#fff" stroke="#555" stroke-width="1.5"/><line x1="-3" y1="-8" x2="-1" y2="9" stroke="#bbb" stroke-width="1"/><line x1="3" y1="-8" x2="1" y2="9" stroke="#bbb" stroke-width="1"/><circle cx="0" cy="11" r="4.5" fill="#F7F7F7" stroke="#555" stroke-width="1.5"/></g></svg>
-      <h1>球路闯关<span class="ver">v100</span></h1>
+      <h1>球路闯关<span class="ver">v101</span></h1>
       <p class="tag">羽毛球战术闯关 · 9 级对手 · 35 页球路</p>
       <button class="plbtn" id="btnPlayer">👤 <span id="plName"></span> ▾</button> <button class="plbtn" id="btnCode" data-bookcode-btn>🔑 输入书码</button>
       <div class="hstats" id="hStats"></div>
       <div class="lprog" id="hProg"></div>
     </div>
+    <a class="todaybtn" id="btnToday" href="today/">🏸 今天打球<small>打前选 2–3 条球路，打完复盘卡在哪一步</small></a>   <!-- R-131 边打边学：和闯关同一份球路清单、同一个玩家 -->
     <button class="pri" id="btnLastRep" hidden>📋 上一场比赛的复盘报告</button>   <!-- R-125：放首屏，回到选关、刷新后都找得到 -->
     <p class="first">第一次玩：选好档位，点最下面的「▶ 开始比赛」就行。1–3 级只管选球路，回中、启动都自动帮你做。</p>
     <details class="howto"><summary>怎么玩</summary><p>他击球 → 落点出来 → 球落地前选 1、2、3 打回去。4 级起打完要自己回中（方向键每按一下挪一格），7 级起他一击球还要自己启动（启动步）：按「⚡ 启动」或空格。</p></details>
@@ -1540,7 +1543,7 @@ const DATA = {"game":{"tiers":[{"id":"t8","name":"进阶","enabled":true,"option
 /* ---------- v18 补丁（2026-11-06 试用者意见）：9 级分三段、成人档、家长能力说明 ----------
    1–3 级：只管选球路（自动回中、自动启动），自己这边很少失误；4–6 级：自己回中（方向键一下挪一格），自动启动；
    7–9 级：自己回中、自己启动，开放玩家视角。 */
-const VERSION = "v100";
+const VERSION = "v101";   // v101（R-131）：首页加「今天打球」入口、#lv=N 直达选关、备份带今天打球的记录
 { const a = document.getElementById("btnEntry"); let on = false; try { on = location.hostname.replace(/^www\./, "") === "posecap.com"; } catch (e) {}
   if (!on) { a.classList.add("off"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = "上线后回想三拍入口页（审查稿里没有入口页可回）"; } }
 /* 7–9 级、对手弱点、补的 14 条主动模式球路、家长 / 成人档、家长分组说明：v59 以前写在这里（patchData），2026-11-09 收回 config/game.yaml */
@@ -3794,7 +3797,7 @@ $("btnAiClose").addEventListener("click", () => { if (aiCtl) aiCtl.abort(); $("a
 });
 
 /* ---------- 玩家：切换、新建、改名、删除；备份 / 恢复全部进度 ---------- */
-const PDATA = ["tactics_game_v1", "tactics_history_v1", "tactics_logs_v1", "tactics_last_log"];
+const PDATA = ["tactics_game_v1", "tactics_history_v1", "tactics_logs_v1", "tactics_last_log", "tactics_play_v1"];   // tactics_play_v1：今天打球的本场记录（R-131，game/play_store.js）
 function readKey(k, id) { try { return JSON.parse(LS.getItem(PK(k, id)) || "null"); } catch (e) { return null; } }
 function writeKey(k, id, v) { try { if (v == null) LS.removeItem(PK(k, id)); else LS.setItem(PK(k, id), JSON.stringify(v)); return true; } catch (e) { return false; } }
 function switchPlayer(id) {
@@ -3854,7 +3857,7 @@ function restoreAll(b) {
     if (!p || !p.id || !p.data) continue;
     const ex = PL.list.find((x) => x.id === p.id); const hd = p.hand === "L" ? "L" : "R"; const sta = STA_IDS.includes(p.sta) ? p.sta : "mid", opSta = STA_IDS.includes(p.opSta) ? p.opSta : null;
     if (ex) { ex.name = p.name || ex.name; ex.hand = hd; ex.sta = sta; ex.opSta = opSta; } else PL.list.push({ id: p.id, name: p.name || p.id, hand: hd, sta, opSta });
-    for (const k of PDATA) if (!writeKey(k, p.id, p.data[k] ?? null)) full = true;
+    for (const k of PDATA) if (k in p.data && !writeKey(k, p.id, p.data[k])) full = true;   // 备份里没有的键不动（R-131：老备份没有今天打球的记录，恢复后照样留着）
     n++;
   }
   savePlayers(); switchPlayer(PL.list.some((x) => x.id === b.cur) ? b.cur : PL.cur);
@@ -3987,6 +3990,15 @@ if (REC) {   // 录制参数：直进第 N 级开局（见文件开头 REC）
   if (!bookOpen(REC.level)) bookAsk(`第 ${REC.level} 级：输入书码，第 ${LOCKED_LV()} 级都能挑战。`);
   else { $("home").hidden = true; startMatch(); }
 }
+/* 今天打球复盘的「去闯关第 N 级」（R-131）：网址 #lv=4 / #lv=7 → 在首页选好那一级（应对模式），停在首页让孩子自己点开始；
+   要书码、还没解锁照平常提示，不是开锁的后门 */
+{ const m = /^#lv=(\d)$/.exec(location.hash || ""); if (m && !REC) {
+  const n = Number(m[1]); try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) {}
+  if (n >= 1 && n <= G.levels.length) {
+    if (!bookOpen(n)) bookAsk(`第 ${n} 级：输入书码，第 ${LOCKED_LV()} 级都能挑战。`);
+    else if (!progressOpen(n)) padToast(`第 ${n} 级还没解锁：先在第 ${n - 1} 级拿到 ${G.stars.unlock_stars} 颗星`);
+    else { pick.level = n; pick.mode = "respond"; pick.rec = pick.split = null; drawHome(); const b = $("levels"); if (b && b.scrollIntoView) b.scrollIntoView({ block: "center" }); }
+  } } }
 </script>
 
 </body></html>

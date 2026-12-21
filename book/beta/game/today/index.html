@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今天打球 · 想三拍</title>
+<meta name="claude:search" content="羽毛球单打「今天打球」小工具：打球前从 35 条球路里选 2–3 条，每条一张大字卡片，写着页名和一句口诀，可以点一下朗读；家长可以在场边按「做到 / 没做到」计数。打完回答三个问题（机会几次、做到几次、卡在哪一步），页面给出下一步：看动画、看书、跟教练练或去闯关。中英两种界面，浅色大字。">
+<script>/* 语言选择（R-130，产品负责人 12-05「1 选 A」只翻界面；约定 tactics-anim 和 tactics-court、tactics-book 12-05 直接定，键名按 Coordinator 改成 xsp-lang，和 beta 购买页第 6 版同一个键）：
+   1. 网址带 ?lang=zh|en：用它，存进 localStorage「xsp-lang」，再从地址栏去掉（转发链接不带着走）；
+   2. 存过的 xsp-lang；
+   3. 都没有：navigator.languages 第一个以 zh 开头 → zh，否则 en（默认跟浏览器还是默认中文，产品负责人未裁；改默认只改这一行）。
+   默认值不写进存储；正式 / beta 共用一个键（语言是偏好，不是测试凭据）。读写都包 try/catch。
+   结果：window.XSP_LANG、<html lang>；英文页先藏起来（xsp-en-wait），页面自己换完字再去掉，免得先闪一下中文。
+   放在页面最前面（<head> 里、第一个 <script>）。切换：链到 ?lang=zh / ?lang=en，整页重新载入。 */
+(function () {
+  var K = "xsp-lang", l = "", d = document.documentElement;
+  try {
+    var m = /[?&]lang=(zh|en)(?:&|$)/.exec(location.search);
+    if (m) {
+      l = m[1];
+      try { localStorage.setItem(K, l); } catch (e) {}
+      try { var u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    }
+  } catch (e) {}
+  if (!l) { try { var s = localStorage.getItem(K); if (s === "zh" || s === "en") l = s; } catch (e) {} }
+  if (!l) { var a = []; try { a = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]; } catch (e) {} l = /^zh/i.test(a[0] || "") ? "zh" : "en"; }
+  window.XSP_LANG = l;
+  d.lang = l === "en" ? "en" : "zh-CN";
+  if (l === "en") { d.classList.add("xsp-en-wait"); setTimeout(function () { d.classList.remove("xsp-en-wait"); }, 3000); }   // 换字的脚本出错也不会一直藏着
+})();
+</script>
+<style>
+/* 今天打球（R-131 想三拍「边打边学」，产品负责人 2026-12-21 派）：打前选 2–3 条球路 → 打中看做到没有（家长可在场边计数）→ 打后复盘卡在哪一步。
+   场边、户外拿手机用：浅底大字（按默认，未裁），颜色沿用闯关的橙（我）、金、绿。和闯关同一套玩家和存档（game/play_store.js）。 */
+:root{--bg:#f6f3ea;--card:#fff;--ink:#1d2b24;--muted:#5d6b63;--line:#e0dccf;--me:#f07a2a;--gold:#f2b01e;--green:#185943;--good:#2f9a63;--bad:#d64045;
+  --font:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html.xsp-en-wait body{visibility:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-tap-highlight-color:transparent}
+html[lang=en] body{--font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.top .sp{flex:1}
+a{color:var(--green)}
+.lnk{font-size:14px;font-weight:700;text-decoration:none;color:var(--green);padding:8px 0}
+.lang a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:6px}
+h1{font-size:28px;margin:6px 0 2px;letter-spacing:.02em}
+h2{font-size:18px;margin:18px 0 8px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:15px}
+button,.btn{font:inherit;font-weight:800;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;touch-action:manipulation}
+button:active,.btn:active{transform:translateY(1px)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri,.btn.pri{background:var(--me);border-color:var(--me);color:#fff}
+button.wide,.btn.wide{width:100%}
+button:disabled{opacity:.45;cursor:default}
+.player{font-size:14px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.player select{font:inherit;font-weight:800;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.loop{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 4px}
+.loop div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.loop b{display:block;color:var(--ink);font-size:15px}
+.hist .row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.hist .row:first-child{border-top:0}
+.hist .row span:last-child{color:var(--muted);text-align:right}
+.note{font-size:13px;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{flex-direction:column;gap:2px;text-align:center}
+.seg button small{font-weight:600;font-size:12.5px;color:var(--muted)}
+.seg button[aria-pressed=true]{border-color:var(--me);background:#fff4ec}
+.kid{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:10px 0 0}
+.kid input{width:22px;height:22px;accent-color:var(--me)}
+.pages{display:flex;flex-direction:column;gap:6px}
+.pg{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;padding:10px 12px;min-height:52px}
+.pg .no{flex:none;width:34px;height:34px;border-radius:50%;background:#eef1ec;display:grid;place-items:center;font-size:14px;font-weight:900}
+.pg .t{flex:1;min-width:0}
+.pg .t small{display:block;font-weight:600;font-size:12.5px;color:var(--muted)}
+.pg .tag{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fff1d6;color:#8a5a00}
+.pg[aria-pressed=true]{border-color:var(--me);background:#fff4ec}
+.pg[aria-pressed=true] .no{background:var(--me);color:#fff}
+.pg.lock{color:var(--muted)}
+.pg.lock .no::after{content:"🔒";font-size:11px;margin-left:1px}
+.sec{font-size:13px;font-weight:800;color:var(--muted);margin:12px 2px 2px}
+.bar{position:sticky;bottom:0;padding:10px 0 max(6px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.bar .cnt{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:6px}
+/* 球路卡：一条一张，大字 */
+.dots{display:flex;justify-content:center;gap:6px;margin:4px 0 8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--me)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 16px;text-align:center;touch-action:pan-y}
+.card .pno{font-size:14px;font-weight:800;color:var(--me)}
+.card h2{font-size:26px;margin:4px 0 12px;line-height:1.25}
+.card .kj{font-size:30px;font-weight:900;line-height:1.45;margin:4px 0 14px;color:var(--green)}
+html[lang=en] .card .kj{font-size:25px}
+.card .kj span{display:block}
+.card .say{min-width:180px}
+.card .more{display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:14px;font-weight:700}
+.count{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.count .nums{font-size:16px;font-weight:800;margin-bottom:8px}
+.count .nums b{font-size:24px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn button{min-height:84px;font-size:22px;border-width:3px}
+.yn .y{border-color:var(--good);color:var(--good)} .yn .n{border-color:var(--bad);color:var(--bad)}
+.undo{margin-top:8px;font-size:14px;min-height:40px;padding:6px 12px}
+.nav{display:flex;gap:8px;margin-top:10px}
+.nav button{flex:1}
+/* 复盘 */
+.q{margin:12px 0 6px;font-weight:800;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:8px 12px;font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--me);background:#fff4ec;color:#a4470b}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper b{font-size:24px;min-width:40px;text-align:center}
+.stepper button{width:52px}
+.pre{font-size:13px;color:var(--muted);margin-top:4px}
+/* 结果 */
+.res h3{margin:0 0 2px;font-size:18px}
+.res .st{font-size:14px;color:var(--muted);margin-bottom:8px}
+.res .stage{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#e6f3ec;color:var(--green);margin-left:6px}
+.step{border-top:1px solid var(--line);padding:10px 0 2px}
+.step b{display:block;margin-bottom:4px}
+.step p{margin:4px 0 8px;font-size:15px}
+.step .btn{min-height:44px;font-size:15px}
+.ok{color:var(--good);font-weight:800}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2b24;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;max-width:90vw;z-index:9}
+.foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.foot button,.foot label{font-size:14px;min-height:42px}
+.filebtn{font:inherit;font-weight:800;border:2px solid var(--line);border-radius:14px;padding:9px 14px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="lnk" id="back" href="../../v3/" data-t="back"></a>
+    <span class="sp"></span>
+    <span class="player"><span data-t="player"></span><select id="plSel" aria-label="player"></select></span>
+    <span class="lang"><a href="?lang=zh" data-l="zh">中文</a><a href="?lang=en" data-l="en">English</a></span>
+  </div>
+
+  <!-- 首页 -->
+  <section id="home">
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="loop"><div><b data-t="l1"></b><span data-t="l1s"></span></div><div><b data-t="l2"></b><span data-t="l2s"></span></div><div><b data-t="l3"></b><span data-t="l3s"></span></div></div>
+    <div id="curBox" class="box" hidden>
+      <b data-t="cur"></b>
+      <div id="curPages" class="note" style="margin:4px 0 10px"></div>
+      <div class="nav"><button id="btnCards" data-t="cards"></button><button class="pri" id="btnReview" data-t="toReview"></button></div>
+      <button id="btnDrop" class="undo" data-t="drop"></button>
+    </div>
+    <button class="pri wide" id="btnStart" data-t="start"></button>
+    <div id="histBox" hidden>
+      <h2 data-t="hist"></h2>
+      <div class="box hist" id="hist"></div>
+    </div>
+    <div class="foot">
+      <a class="btn" id="toGame" href="../" data-t="game"></a>
+      <button id="btnBackup" data-t="backup"></button>
+      <label class="filebtn"><span data-t="restore"></span><input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
+    </div>
+    <p class="note" data-t="local"></p>
+  </section>
+
+  <!-- 选球路 -->
+  <section id="pick" hidden>
+    <h1 data-t="pickT"></h1>
+    <h2 data-t="who"></h2>
+    <div class="seg" id="modes">
+      <button data-m="self" aria-pressed="true"><span data-t="mSelf"></span><small data-t="mSelfS"></small></button>
+      <button data-m="parent" aria-pressed="false"><span data-t="mPar"></span><small data-t="mParS"></small></button>
+    </div>
+    <label class="kid"><input type="checkbox" id="kid"><span data-t="kid"></span></label>
+    <h2 id="pickH"></h2>
+    <div class="pages" id="pages"></div>
+    <div class="bar"><div class="cnt" id="pickCnt"></div><div class="nav"><button id="pickBack" data-t="cancel"></button><button class="pri" id="pickGo" data-t="go"></button></div></div>
+  </section>
+
+  <!-- 球路卡 -->
+  <section id="cards" hidden>
+    <div class="dots" id="dots"></div>
+    <div class="card" id="card"></div>
+    <div class="nav"><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button></div>
+    <button class="pri wide" id="cardsDone" style="margin-top:12px" data-t="toReview"></button>
+    <button class="wide undo" id="cardsHome" style="margin-top:6px" data-t="home"></button>
+  </section>
+
+  <!-- 打后复盘 -->
+  <section id="review" hidden>
+    <h1 data-t="revT"></h1>
+    <p class="sub" data-t="revS"></p>
+    <div id="revList"></div>
+    <div class="bar"><div class="cnt" id="revCnt"></div><div class="nav"><button id="revBack" data-t="backCards"></button><button class="pri" id="revGo" data-t="revDone"></button></div></div>
+  </section>
+
+  <!-- 复盘结果：下一步 -->
+  <section id="result" hidden>
+    <h1 data-t="resT"></h1>
+    <div id="resList"></div>
+    <p class="note" id="nextTime"></p>
+    <button class="pri wide" id="resHome" data-t="home"></button>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script>window.BOOKCODE_CONFIG = {"free_pages": [1, 2, 3, 4, 5, 6, 7], "front_matter_free": true, "free_levels": {"first": 1, "last": 3}, "storage_key": "xsp_bookcode_v1", "verify_url": "https://tactics-book-live-production.up.railway.app/book/verify", "buy_url": "/book/buy/", "buy_text": "没有？到 posecap.com 购买。", "have_text": "已有书码？在这里输入。", "term_text": "书码含 3 年网页版，从你第一次输入书码那天算起。", "pro_text": "", "term_pro_text": "", "device_limit": 5, "support_email": "contact@posecap.com", "provinces": [{"code": "AB", "name": "艾伯塔"}, {"code": "BC", "name": "不列颠哥伦比亚"}, {"code": "MB", "name": "曼尼托巴"}, {"code": "NB", "name": "新不伦瑞克"}, {"code": "NL", "name": "纽芬兰与拉布拉多"}, {"code": "NS", "name": "新斯科舍"}, {"code": "NT", "name": "西北地区"}, {"code": "NU", "name": "努纳武特"}, {"code": "ON", "name": "安大略"}, {"code": "PE", "name": "爱德华王子岛"}, {"code": "QC", "name": "魁北克"}, {"code": "SK", "name": "萨斯喀彻温"}, {"code": "YT", "name": "育空"}, {"code": "OUTSIDE", "name": "加拿大以外"}], "test_codes": [], "texts": {"title": "输入书码", "lead": "输一次，这台设备上的翻页版、动画和闯关都能用。", "placeholder": "例如 ABCD-EFGH-JKLM", "go": "解锁", "cancel": "取消", "ok": "已解锁，有效期到 {date}。", "invalid": "这个书码不对，请再核对一下。", "expired": "这个书码已在 {date} 到期。纸质书照样能看。", "device_limit": "这个书码已经用在 {n} 台设备上了，不能再加新的设备。", "devices": "一个书码最多用在 {n} 台设备上。按浏览器算：同一台手机上的两个浏览器算两台；清掉网站数据后再输入，会多占一台。", "reset": "设备用满了，写信给我们，可以帮你重置：{email}", "not_open": "输入书码的地方还没开放，开放以后就在这里输入。", "network": "连不上验码服务，请检查网络后再试。", "province_title": "选你所在的省份", "province_prompt": "第一次用这个书码要选一次省份，以后换设备不用再选。", "region_not_available": "这个书码目前只能在加拿大使用（魁北克除外）。纸质书照样能看。", "revoked": "这个书码已停用。", "rate_limited": "试错太多次了，请过一会儿再试。", "badge": "已解锁 · 有效期到 {date}"}, "texts_en": {"term_text": "Your book code includes 3 years of web access, starting from the day you first enter it.", "ok": "Unlocked, valid until {date}.", "badge": "Unlocked, valid until {date}"}};</script>
+<script>/* 书码软锁：共用的解锁小模块（R-120，产品负责人 2026-11-14「锁还没派人做：三句话定了才能开工；按建议」：先做软锁）。
+   构建时内联进入口页、球路闯关（tactics-anim）、第 3 版网页动画、翻页版（tactics-book）；各页只调 window.BookCode。
+   ⚠ 软锁：只在页面上拦，内容照样在页面里（不是硬锁）。
+
+   配置：页面在内联本文件之前放 window.BOOKCODE_CONFIG（tactics-book 的叫法；BOOKCODE_CFG 也认），值来自 config/access.yaml：
+     storage_key, verify_url, test_codes, buy_url, have_text, buy_text, term_text, term_pro_text（第 14 版）, pro_text, device_limit, support_email, texts（输码框文字，tactics-book 出稿，键见下面 TX），
+     free_pages（页码表）, front_matter_free, free_levels {first, last}（闯关、入口页用；动画 / 翻页版可以不给）。
+   公开包 test_codes 必须是空数组（pack_posecap 查；scripts/bookcode.py 也查）。
+
+   环境（第 11 版，产品负责人 11-17「v3.0 走测试目录」，Coordinator 定口径，R-120）：出错落在测试那一侧——
+     prod = 在 posecap.com 上、路径不在 /book/beta/ 下：用配置里的正式 verify_url / buy_url / storage_key；配置里就算混进测试码也不认。
+     beta = posecap.com/book/beta/ 下：测试后台地址不进页面，读 /book/beta/_env.json {verify_url, buy_url}（posecap-web 管、放行时不随页面搬）；
+            读不到就不连任何后台：锁保持锁住，购买显示「即将开放」。读到了再问一次 <verify_url 的源>/book/status，回的 env 是正式就当没开。
+     test = 其余（claude.ai 审查稿、本地预览）：不连任何后台，只认审查稿本来就带的测试码。
+     beta、test 的存储键名一律加 _beta 后缀（BookCode.key(k) 给闯关存档用同一条判定）。
+   存储：localStorage 键 storage_key（默认 xsp_bookcode_v1；不在正式一侧加 _beta）。posecap.com/book/ 下各页同一个源，输一次全都认；
+   claude.ai 审查稿每页是单独的源，要各自输。读写都包 try/catch，读不到就当没解锁。
+
+   验码：pose-platform 契约 v0.4（pose_platform docs/features/book_code_api.md）：
+     POST <verify_url>（想三拍后端的 /book/verify；verify_url 给到 /book/verify 为止，只给域名时自动补上）
+       {code, device_id[, province]} → 200 {ok, credential: "bc1.<payload>.<sig>", scope, expires_at, devices: {used, max}}
+     首次激活要省份：400 province_required → 输码框里出省份选择，带 province 重发；QC 或加拿大以外 → 403 region_not_available。
+     其余错误：401 invalid_code、403 code_revoked / code_expired、409 device_limit（带 devices）、429 rate_limited、503 disabled / not_configured（保持锁住）。
+     device_id = 第一次需要时生成的随机 UUID v4（不许用设备指纹），存本机一直用。
+     「已解锁」= 本机有 bc1. 凭据、payload 能解码、s == "book3"、exp 未过（离线可判；软锁不验签）。
+   verify_url 为空（后端还没上线）：配置里有 test_codes 就认测试码（只有审查稿、本机的构建才带），存一个同格式的本机凭据；否则 not_open。
+
+   接口（window.BookCode）：
+     unlocked() → bool；info() → {expires_at, code_tail} | null；open({reason}) 弹输码框；onChange(fn) 解锁后调（有人订阅就不刷新页面）；
+     pageOpen(页码 | null=前置页)、levelOpen(级)、isFreePage、isFreeLevel；version；env（prod / beta / test）、key(k)（测试一侧加 _beta）。
+   入口按钮（第 12 版，产品负责人 11-18「输入书码后，入口页还显示“输入书码”」，Coordinator 转，R-120）：
+     页面上的「输入书码」按钮加属性 data-bookcode-btn，载入时和验码成功后由本模块换字：没解锁「🔑 输入书码」，解锁后「🔑 已解锁」，点开还是同一个框（看状态、换码）。
+     label() 返回当前该写的字、paint() 重画一遍（自己管按钮字的页面用）。文案键 btn / btn_on，配置 texts 里给了以配置为准。
+     （第 12 版曾不显示到期日：11-14「期限句先不上」，term_status = omitted；第 14 版改回，见下）
+   期限和到期日（第 14 版，R-125 / R-120 11-24：pose-docs 合规包 §15 结论「书码不算预付卡」，产品负责人 11-24「两样都可以。」——3 年从第一次输码那天算起，订 Pro 不暂停、不延长）：
+     状态行 texts.badge、验码成功 texts.ok 里的 {date} 换成到期日（服务端回的 expires_at，没有就取凭据 exp）；写不带 {date} 的文字照旧只写「已解锁」，所以共享配置没改之前页面不变。
+     日期拿不到时，「，有效期到 」「 · 到 」这类剩下的半句一起去掉，不留空的「到」。
+     输码框底下一行：Pro 那句 pro_text、期限句 term_text（§4.2 短版）、term_pro_text（「订阅 Pro 不会延长或暂停书码的 3 年。」），配置给了才出。
+     计时只在第一次成功激活时开始（服务端定 exp）：选魁北克被拦、输错码都不写凭据，本模块不在本机自己算起算日；不设兑换截止日。
+     测试码（审查稿 / 本机）的本机凭据按 3 年算，日期和上线版一个样子。 */
+(function () {
+  const BOOKCODE_VERSION = "15";   // 两边打包时核对是不是同一版：改了接口或行为就加一
+  const TX = {   // 文案兜底（以配置 texts 为准；键名同 tactics-book docs/book/v3.0/bookcode_copy.md 第 5 节）
+    title: "输入书码", lead: "", placeholder: "", go: "解锁", cancel: "取消", ok: "已解锁。", ok_nodate: "已解锁。",
+    invalid: "这个书码不对，请再核对一下。", revoked: "这个书码已停用。", rate_limited: "输错太多次了，请稍后再试。", unavailable: "现在验不了书码，请稍后再试。",
+    region_not_available: "目前只在加拿大魁北克以外地区提供。", province_title: "", province_prompt: "第一次激活，请选你所在的省份 / 地区：",   // 键名同 tactics-book 拟稿（交 tactics-ai 放进 texts） devices_left: "这个书码还能用在 {left} 台设备上。", expired: "这个书码已在 {date} 到期。", device_limit: "这个书码已经用在 3 台设备上了，不能再加新的设备。",
+    not_open: "输入书码的地方还没开放，开放以后就在这里输入。", network: "连不上验码服务，请检查网络后再试。", badge: "已解锁", btn: "🔑 输入书码", btn_on: "🔑 已解锁", empty: "先输入书码",
+    checking: "正在核对……", term_draft: "", buy_soon: "购买即将开放。", title_on: "书码", close: "关闭",   // title_on / close：第 13 版已解锁时框的标题和按钮（配置 texts 没给就用这里）
+  };
+  /* 第 15 版：英文（R-130，产品负责人 12-05「1 选 A」只翻界面，Coordinator 按默认：模块内置英文兜底 TX_EN，tactics-ai 以后在配置 texts_en 覆盖）。
+     用哪种语言跟页面走：<html lang> 以 en 开头就出英文（页面按 xsp_lang 定好再设 lang；没接英文的页面照旧中文，框不会单独变英文）。
+     have_text / buy_text / pro_text / term_text / term_pro_text 英文也走 texts_en（同名键）；英文缺了照出中文，不悄悄去掉（条款类不能漏）。 */
+  const TX_EN = {
+    title: "Enter book code", lead: "Enter it once and the flipbook, animations and challenge levels all work on this device.", placeholder: "e.g. ABCD-EFGH-JKLM",
+    go: "Unlock", cancel: "Cancel", ok: "Unlocked.", ok_nodate: "Unlocked.",
+    invalid: "That code doesn't look right. Please check it and try again.", revoked: "This book code has been deactivated.",
+    rate_limited: "Too many tries. Please wait a little and try again.", unavailable: "Book codes can't be checked right now. Please try again later.",
+    region_not_available: "For now, book codes can only be used in Canada (outside Quebec).",
+    province_title: "Choose your province or territory", province_prompt: "Choose once, the first time you use this code. Other devices won't ask again.",
+    devices_left: "This code can be used on {left} more device(s).", expired: "This book code expired on {date}.",
+    device_limit: "This book code is already used on {n} devices and can't be added to another one.",
+    devices: "One book code works on up to {n} devices. Each browser counts: two browsers on one phone count as two, and entering the code again after clearing site data uses one more.",
+    reset: "All devices used up? Email us and we can reset them: {email}",
+    not_open: "Book code entry isn't open yet. When it opens, you'll enter your code here.", network: "Can't reach the code check. Please check your connection and try again.",
+    badge: "Unlocked", btn: "🔑 Enter book code", btn_on: "🔑 Unlocked", empty: "Enter your book code first.", checking: "Checking…", term_draft: "",
+    buy_soon: "Buying opens soon.", title_on: "Book code", close: "Close",
+    have_text: "Already have a book code? Enter it here.", buy_text: "Don't have one? Buy it at posecap.com.",
+  };
+  const PROV_EN = { AB: "Alberta", BC: "British Columbia", MB: "Manitoba", NB: "New Brunswick", NL: "Newfoundland and Labrador", NS: "Nova Scotia",
+    NT: "Northwest Territories", NU: "Nunavut", ON: "Ontario", PE: "Prince Edward Island", QC: "Quebec", SK: "Saskatchewan", YT: "Yukon", OUTSIDE: "Outside Canada" };
+  const isEn = () => { try { return /^en/i.test(document.documentElement.lang || ""); } catch (e) { return false; } };
+  const ENV = (() => { try { const h = location.hostname.replace(/^www\./, ""), beta = /^\/book\/beta(\/|$)/.test(location.pathname);
+    return h === "posecap.com" ? (beta ? "beta" : "prod") : "test"; } catch (e) { return "test"; } })();   // 出错落在测试那一侧
+  const envKey = (k) => (ENV === "prod" ? k : k + "_beta");
+  const RAW = window.BOOKCODE_CONFIG || window.BOOKCODE_CFG || {};
+  const C = Object.assign({ storage_key: "xsp_bookcode_v1", verify_url: "", test_codes: [], buy_url: "", have_text: "", buy_text: "", term_text: "", term_pro_text: "", pro_text: "", device_limit: 5, support_email: "",
+    free_pages: [1, 2, 3, 4, 5, 6, 7], front_matter_free: true, free_levels: { first: 1, last: 3 } }, RAW);
+  C.storage_key = envKey(C.storage_key);
+  if (ENV === "prod") C.test_codes = [];                       // 正式一侧不认测试码（公开包本来就不带）
+  else { C.verify_url = ""; C.buy_url = ""; }                 // 测试一侧：页面里不带测试后台地址，正式地址也不用
+  if (ENV === "beta") C.test_codes = [];                       // beta 只认测试后台发的码（丙：任何公开包都不带测试码）
+  let envReady = ENV !== "beta" ? Promise.resolve() : fetch("/book/beta/_env.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : {}).then(async (e) => {
+    const v = String((e && e.verify_url) || ""), b = String((e && e.buy_url) || ""); if (!v) return;
+    try { const st = await fetch(new URL(v).origin + "/book/status", { cache: "no-store" }).then((r) => r.json());   // 后台说自己是正式的：当没开（Coordinator 11-17）
+      if (st && /^prod/i.test(String(st.env || ""))) return; } catch (x) { /* 问不到 status 不拦：验码时后台自己会拒 */ }
+    C.verify_url = v; C.buy_url = b;
+  }).catch(() => {});
+  const RAW_EN = RAW.texts_en || {};
+  const texts = () => isEn() ? Object.assign({}, TX_EN, RAW_EN) : Object.assign({}, TX, RAW.texts || RAW.text || {});
+  const CT = (k) => (isEn() && (RAW_EN[k] || TX_EN[k])) || C[k] || "";   // 配置里的整句（have_text 等）：英文先 texts_en、再内置英文；都没有（Pro、期限句）照出中文
+  const T = (k, date) => String(texts()[k] || "").replace("{date}", date || "").replace("{n}", C.device_limit).replace("{email}", C.support_email);
+  // 第 14 版：带到期日的状态文字；日期拿不到就把「，有效期到 」「 · 到 」这类空半句去掉（不留空的「到」）
+  const Td = (k, date) => date ? T(k, date) : T(k, "").replace(/\s*[，,·]?\s*(有效期)?(到|至)\s*(为止)?\s*(?=[。.]?$)/, "").replace(/,?\s*(valid\s+)?(until|through)\s*(?=\.?$)/i, "");
+  const subs = [];
+  function read() { try { return JSON.parse(localStorage.getItem(C.storage_key) || "null"); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(C.storage_key, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function uuid4() {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+      const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join(""); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; }
+    catch (e) { return "00000000-0000-4000-8000-" + Date.now().toString(16).padStart(12, "0").slice(-12); }
+  }
+  function deviceId() { const s = read() || {}; if (s.device_id) return s.device_id; s.device_id = uuid4(); write(s); return s.device_id; }   // 契约 §2：随机 UUID v4，不用指纹
+  function payload(cred) {   // bc1.<base64url JSON>.<sig> → {v, s, exp, iat} | null
+    try { const p = String(cred).split("."); if (p[0] !== "bc1" || p.length !== 3) return null;
+      const b = p[1].replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(decodeURIComponent(escape(atob(b + "===".slice((b.length + 3) % 4))))); } catch (e) { return null; }
+  }
+  function unlocked() {
+    const s = read(); if (!s || !s.credential) return false;
+    const pl = payload(s.credential); return !!(pl && pl.s === "book3" && pl.exp * 1000 > Date.now());
+  }
+  function info() { if (!unlocked()) return null; const s = read(), pl = payload(s.credential); return { expires_at: new Date(pl.exp * 1000).toISOString(), code_tail: String(s.code_tail || "") }; }
+  const norm = (c) => String(c || "").trim().toUpperCase().replace(/\s+/g, "");
+  const day = (iso) => (iso ? String(iso).slice(0, 10) : "");
+  const localDay = (iso) => { try { const d = new Date(iso); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); } catch (e) { return ""; } };   // 凭据 exp → 本地日期（toISOString 是 UTC，晚上会差一天）
+  const ERR = { invalid_code: "invalid", code_revoked: "revoked", code_expired: "expired", device_limit: "device_limit", rate_limited: "rate_limited",
+    province_required: "province", region_not_available: "region_not_available", disabled: "unavailable", not_configured: "unavailable", bad_request: "invalid" };
+  const endpoint = () => /\/book\/verify\/?$/.test(C.verify_url) ? C.verify_url : C.verify_url.replace(/\/+$/, "") + "/book/verify";
+  function b64url(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  async function verify(code, province) {
+    await envReady;
+    if (C.verify_url) {
+      let r, j = {};
+      try { r = await fetch(endpoint(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(province ? { code, device_id: deviceId(), province } : { code, device_id: deviceId() }) }); j = await r.json().catch(() => ({})); }
+      catch (e) { return { ok: false, reason: "network" }; }
+      if (r.ok && j.ok && j.credential) return { ok: true, credential: j.credential, expires_at: j.expires_at || null, devices: j.devices || null };
+      if (j.devices && j.devices.max) C.device_limit = j.devices.max;   // 文字里的 {n} 按服务端给的上限
+      return { ok: false, reason: ERR[j.error] || (r.status >= 500 ? "unavailable" : "invalid"), devices: j.devices || null };   // 503 等一律保持锁住
+    }
+    if ((C.test_codes || []).length) {   // 审查稿 / 本机：测试码 → 同格式的本机凭据（不验签）；首次激活和上线版一样先要省份（Coordinator 11-14：审查稿要和上线内容一致）
+      if (!(C.test_codes || []).map(norm).includes(code)) return { ok: false, reason: "invalid" };
+      const s0 = read() || {};
+      if (!province && !s0.test_activated) return { ok: false, reason: "province" };   // 模拟 400 province_required（同一台设备激活过就不再问，和上线版「已激活的码绑新设备不用选」相仿）
+      if (province === "QC") return { ok: false, reason: "region_not_available" };    // 模拟 403 region_not_available
+      if (province) { s0.test_activated = true; write(s0); }
+      const now = Math.floor(Date.now() / 1000);
+      const end = new Date(); end.setFullYear(end.getFullYear() + 3);   // 第 14 版：测试凭据也按 3 年（从这次成功激活起），日期和上线版一个样子
+      return { ok: true, credential: `bc1.${b64url({ v: 1, s: "book3", exp: Math.floor(end.getTime() / 1000), iat: now })}.test`, expires_at: null, test: true };
+    }
+    return { ok: false, reason: "not_open" };
+  }
+  async function submit(raw, province) {
+    const code = norm(raw); if (!code) return { ok: false, reason: "empty" };
+    const res = await verify(code, province);
+    if (res.ok) { const s = read() || {}; Object.assign(s, { credential: res.credential, code_tail: code.slice(-4), verified_at: new Date().toISOString() }); delete s.code; write(s); }   // 只存凭据和尾号，不存书码明文
+    return res;
+  }
+  const isFreePage = (p) => p == null ? !!C.front_matter_free : (C.free_pages || []).map(Number).includes(Number(p));   // p 空 = 前置页
+  const pageOpen = (p) => isFreePage(p) || unlocked();
+  const isFreeLevel = (n) => n >= C.free_levels.first && n <= C.free_levels.last;
+  const levelOpen = (n) => isFreeLevel(n) || unlocked();
+
+  // 省份 / 地区（ISO 子码；QC 与加拿大以外由服务端回 region_not_available）
+  const PROV = [["AB", "阿尔伯塔"], ["BC", "不列颠哥伦比亚"], ["MB", "马尼托巴"], ["NB", "新不伦瑞克"], ["NL", "纽芬兰与拉布拉多"], ["NS", "新斯科舍"], ["NT", "西北地区"],
+    ["NU", "努纳武特"], ["ON", "安大略"], ["PE", "爱德华王子岛"], ["QC", "魁北克"], ["SK", "萨斯喀彻温"], ["YT", "育空"], ["OUTSIDE", "加拿大以外"]];   // 兜底，配置 provinces 为准
+  /* 输码框：自带样式（不依赖页面的 CSS） */
+  let box = null;
+  const q = (k) => box.querySelector(`[data-${k}]`);
+  function build() {
+    box = document.createElement("div");
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);font:15px/1.6 'PingFang SC','Noto Sans SC',system-ui,sans-serif";
+    box.innerHTML = '<div style="background:#fffdf7;color:#1d1d1d;border-radius:16px;max-width:min(92vw,400px);width:100%;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.4)">'
+      + '<b data-h style="font-size:18px"></b><p data-why style="margin:6px 0 0;color:#1d1d1d;font-weight:700"></p><p data-have style="margin:6px 0 0;color:#1d1d1d"></p>'
+      + '<input data-i autocomplete="off" autocapitalize="characters" spellcheck="false" style="margin-top:10px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;letter-spacing:1px;padding:10px 12px;border:2px solid #d8cfbc;border-radius:10px;background:#fff;color:#1d1d1d">'
+      + '<div data-prov style="display:none;margin-top:8px"><b data-pt style="display:block;font-size:14px"></b><p data-pq style="margin:2px 0 6px;font-size:13px;color:#5b5446"></p><select data-ps style="font:inherit;padding:6px 8px;border-radius:8px;border:2px solid #d8cfbc;background:#fff;color:#1d1d1d;width:100%"></select></div>'
+      + '<p data-m style="margin:8px 0 0;min-height:1.6em"></p><p data-r style="margin:2px 0 0;font-size:13px;color:#5b5446"></p><p data-dev style="margin:2px 0 0;font-size:12px;color:#8a8170"></p>'
+      + '<p data-b style="margin:4px 0 0;font-size:13px;color:#5b5446"></p><p data-t style="margin:2px 0 0;font-size:12px;color:#8a8170"></p>'
+      + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button data-x type="button" style="font:inherit;border:0;border-radius:10px;padding:8px 14px;background:#ece5d6;color:#1d1d1d;cursor:pointer"></button>'
+      + '<button data-ok type="button" style="font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 16px;background:#f07a2a;color:#fff;cursor:pointer"></button></div></div>';
+    document.body.appendChild(box);
+    const close = () => { box.style.display = "none"; };
+    q("x").addEventListener("click", close);
+    box.addEventListener("click", (e) => { if (e.target === box) close(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); if (e.key === "Enter") q("ok").click(); });
+    q("ok").addEventListener("click", async () => {
+      if (box.dataset.on === "1") return;   // 第 13 版：已解锁时框里不收码（回车也不提交）
+      const m = q("m"); m.style.color = "#5b5446"; m.textContent = T("checking");
+      const pv = q("prov").style.display !== "none" ? q("ps").value : "";
+      if (q("prov").style.display !== "none" && !pv) { m.style.color = "#b4462b"; m.textContent = T("province_prompt"); return; }
+      if (pv === "OUTSIDE" || pv === "XX") { m.style.color = "#b4462b"; m.textContent = T("region_not_available"); return; }   // 加拿大以外：不发请求
+      const r = await submit(q("i").value, pv);
+      if (!r.ok && r.reason === "province") { m.textContent = ""; q("pt").textContent = T("province_title"); q("pq").textContent = T("province_prompt"); /* 标题、说明分两行（tactics-book 11-14：挤在一行没标点） */ q("prov").style.display = "block"; return; }   // 首次激活：选省份后再点一次
+      if (r.ok) {
+        const left = r.devices && r.devices.max ? r.devices.max - r.devices.used : null;
+        const inf = info(), until = day(r.expires_at) || (inf ? localDay(inf.expires_at) : "");
+        m.style.color = "#2d7a4f"; m.textContent = Td("ok", until) + (left != null ? " " + T("devices_left").replace("{left}", left) : "");   // 第 14 版：成功写到期日（texts.ok 带 {date} 时）
+        setTimeout(() => { close(); paintBtns(); if (subs.length) subs.forEach((f) => { try { f(true); } catch (e) {} }); else location.reload(); }, 900);   // 有人订阅就不刷新（翻页版要停在原处）
+      } else { m.style.color = "#b4462b"; m.textContent = (T(r.reason, day(r.expires_at)) || T("invalid")) + (r.reason === "device_limit" && T("reset") ? " " + T("reset") : ""); }
+    });
+  }
+  function open(opt) {
+    opt = opt || {};
+    if (!box) build();
+    box.setAttribute("aria-label", T("title"));
+    q("h").textContent = "🔑 " + T("title"); q("i").placeholder = T("placeholder"); q("x").textContent = T("cancel"); q("ok").textContent = T("go");
+    const inf = info();
+    /* 第 13 版（产品负责人 11-19「关于书码，如果已经解锁，还可以输入，为什么？是为了过期后更新准备的吗？」，pose-briefing → Coordinator 转，R-120）：
+       已解锁时框里只看状态——标题「书码」、写「已解锁」和输码说明两句（lead、devices），按钮只留「关闭」；不出输入框、「解锁」、购买那句。
+       到期后 unlocked() 自己变回 false，又是能输码的框，所以换码用不着已解锁时的输入框；已解锁再输别的码只会白占那个码一台设备 */
+    box.dataset.on = inf ? "1" : "";
+    if (inf) { q("h").textContent = "🔑 " + T("title_on"); q("x").textContent = T("close"); box.setAttribute("aria-label", T("title_on")); }
+    for (const k of ["i", "ok", "b", "t", "m"]) q(k).style.display = inf ? "none" : "";
+    q("why").textContent = inf ? Td("badge", localDay(inf.expires_at)) : (opt.reason || "");   // 第 14 版：badge 带 {date} 时写到期日（合规结论后改回）；到期提示 expired 照旧带日期
+    q("have").textContent = inf ? "" : CT("have_text"); q("r").textContent = T("lead"); q("dev").textContent = T("devices");
+    q("m").textContent = ""; q("i").value = ""; q("prov").style.display = "none";
+    q("ps").innerHTML = '<option value="">—</option>' + ((C.provinces && C.provinces.length) ? C.provinces.map((x) => [x.code, x.name]) : PROV).map(([k, v]) => `<option value="${k}">${(isEn() && PROV_EN[k]) || v}</option>`).join("");   // 省份表以配置为准
+    const b = q("b"); b.textContent = "";
+    const buyText = CT("buy_text");
+    if (C.buy_url) {   // 只把句子里的网址那几个字做成链接（产品负责人 11-16「这个能加上链接吗」）；新窗口打开，闯关里点了不丢进度。句子里找不到网址就整句做链接
+      let host = ""; try { host = new URL(C.buy_url).hostname.replace(/^www\./, ""); } catch (e) {}
+      const k = host ? buyText.indexOf(host) : -1, lk = k >= 0 ? host : buyText, at = k >= 0 ? k : 0;
+      const a = document.createElement("a"); a.href = C.buy_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = lk; a.style.color = "#c25a12"; a.style.textDecoration = "underline";
+      b.append(buyText.slice(0, at), a, buyText.slice(at + lk.length));
+    }
+    else if (ENV === "beta") b.textContent = T("buy_soon");   // beta 读不到测试支付地址：购买「即将开放」
+    else if (buyText) b.textContent = buyText;   // 未定事项不写在锁页卡上，只写审查说明区（产品负责人 11-15）
+    q("t").textContent = [C.pro_text && CT("pro_text"), C.term_text && CT("term_text"), C.term_pro_text && CT("term_pro_text")].filter(Boolean).join(isEn() ? " " : "　");   // Pro 那句、期限句、「订阅 Pro 不会延长或暂停书码的 3 年。」：配置给了才出（第 14 版加第三句）
+    box.style.display = "flex"; setTimeout(() => (inf ? q("x") : q("i")).focus(), 30);
+  }
+  /* 第 12 版：页面上带 data-bookcode-btn 的入口按钮跟着状态换字——没解锁「🔑 输入书码」，解锁后「🔑 已解锁」（点开是同一个框；第 13 版起已解锁时只看状态、不能输码）。
+     不进 subs：subs 有人订阅时验码成功不刷新页面，这里只换字，不改那条规矩 */
+  const btnLabel = () => T(unlocked() ? "btn_on" : "btn");
+  function paintBtns() { try { document.querySelectorAll("[data-bookcode-btn]").forEach((b) => { b.textContent = btnLabel(); }); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", paintBtns); else paintBtns();
+  window.BookCode = { version: BOOKCODE_VERSION, unlocked, info, open, onChange: (f) => subs.push(f), submit,
+    pageOpen, levelOpen, isFreePage, isFreeLevel, cfg: C, env: ENV, key: envKey, label: btnLabel, paint: paintBtns };   // label() / paint()：入口按钮的字（第 12 版）   // env / key(k)：闯关存档等按同一条判定分开正式和测试（第 11 版）
+})();
+</script>
+<script>/* 「今天打球」本场记录（R-131 想三拍「边打边学」，产品负责人 2026-12-21 派；格式由 tactics-anim 第一步报告定）。
+   今天打球页（game/today.html）和闯关（game/game.html）共用这一份：同一套玩家、同一套键、同一个备份文件。
+   · 存储：localStorage，按玩家分开，和闯关进度同一条规则——玩家名单 tactics_players_v1，玩家 p1 用原键，其他玩家键后加「:玩家id」；
+     beta / 审查稿 / 本机的键加 _beta（BookCode.key，书码模块同一条判定），和正式互不串。
+   · 键 tactics_play_v1（不塞进 tactics_game_v1：闯关会整个重写那个键，两个页面同时开着会互相覆盖）：
+     { v: 1, kid: 布尔（小孩子模式，只选 1–2 条）, sessions: [ {
+         id, date: "YYYY-MM-DD", mode: "self" | "parent", state: "playing" | "done", created, updated,
+         items: [ { page: 1–35, chances: { band: "0" | "1-2" | "3-5" | "5+" | null, n: 家长计数的准数或 null },
+                    done: 整数或 null, stuck: ["see" 没认出局面 | "choose" 选错 | "exec" 打不好 | "follow" 下一拍没跟上],
+                    next: ["anim" | "book" | "coach" | "lv4" | "lv7"], log: 家长计数的顺序（"y" 做到 / "n" 没做到，撤销用） } ] } ] }
+     最多存 MAX 场。下一步在复盘时按卡点推出来、存下来，以后规则改了，老记录不变。
+   · 执行率（第二批「实战执行率」，读的时候现算，存的是原始回答）：机会 = 家长计数的准数；自己模式取档位中间值
+     （1–2 算 1.5、3–5 算 4、5+ 算 6），不小于做到次数（按默认，未裁）。
+   · 阶段（第二批，按默认，未裁）：认得 = 有过机会、最近一场没勾「没认出」；想到 = 做到过、最近一场没勾「选错」；
+     学会 = 连续 3 场（这一页打过的场）每场至少 3 次机会（档位 3–5、5+，或准数 ≥ 3）、执行率 ≥ 70%（需求原文）。 */
+(function () {
+  const PLAY_KEY = "tactics_play_v1", PLAYERS_KEY = "tactics_players_v1", SAVE_KEY = "tactics_game_v1", MAX = 100;
+  const BANDS = ["0", "1-2", "3-5", "5+"], BAND_MID = { "0": 0, "1-2": 1.5, "3-5": 4, "5+": 6 }, BAND_MIN = { "0": 0, "1-2": 1, "3-5": 3, "5+": 5 };
+  const STUCK = ["see", "choose", "exec", "follow"];
+  const LEARN = { sessions: 3, min_chances: 3, rate: 0.7 };
+  const ek = (k) => (window.BookCode && BookCode.key ? BookCode.key(k) : k + "_beta");
+  const get = (k) => { try { return localStorage.getItem(ek(k)); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(ek(k), v); return true; } catch (e) { return false; } };
+  const pk = (k, id) => (id === "p1" ? k : k + ":" + id);
+  const parse = (s, d) => { try { const x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } };
+
+  function players() {   // 和闯关同一份玩家名单；没有就是默认的「玩家 1」
+    const PL = parse(get(PLAYERS_KEY), null);
+    const ok = PL && Array.isArray(PL.list) && PL.list.length ? PL : { cur: "p1", list: [{ id: "p1", name: "玩家 1" }] };
+    if (!ok.list.some((p) => p.id === ok.cur)) ok.cur = ok.list[0].id;
+    return ok;
+  }
+  const savePlayers = (PL) => set(PLAYERS_KEY, JSON.stringify(PL));
+  const gameSave = (id) => parse(get(pk(SAVE_KEY, id)), {}) || {};
+  function load(id) {
+    const d = parse(get(pk(PLAY_KEY, id)), null);
+    return d && Array.isArray(d.sessions) ? d : { v: 1, kid: null, sessions: [] };
+  }
+  function store(id, d) { d.v = 1; d.sessions = d.sessions.slice(-MAX); return set(pk(PLAY_KEY, id), JSON.stringify(d)); }
+
+  const today = (t) => { const x = t ? new Date(t) : new Date(); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+  function newSession(pages, mode) {
+    const t = new Date().toISOString();
+    return { id: "s" + Date.now().toString(36), date: today(), mode: mode === "parent" ? "parent" : "self", state: "playing", created: t, updated: t,
+      items: pages.map((p) => ({ page: Number(p), chances: { band: null, n: null }, done: null, stuck: [], next: [], log: [] })) };
+  }
+  const current = (d) => { const s = d.sessions[d.sessions.length - 1]; return s && s.state === "playing" ? s : null; };
+
+  function bandOf(n) { return n <= 0 ? "0" : n <= 2 ? "1-2" : n <= 5 ? "3-5" : "5+"; }   // 0 / 1–2 / 3–5 / 5+：5 次算 3–5
+  function chances(it) {
+    if (!it || !it.chances) return null;
+    if (it.chances.n != null) return it.chances.n;
+    if (it.chances.band == null) return null;
+    return Math.max(BAND_MID[it.chances.band], it.done || 0);
+  }
+  const enoughChances = (it) => (it.chances.n != null ? it.chances.n >= LEARN.min_chances : BAND_MIN[it.chances.band] >= LEARN.min_chances);
+  function rate(it) { const c = chances(it); return c ? Math.min(1, (it.done || 0) / c) : null; }
+
+  /* 下一步（需求第 2 条）：没认出 → 这一页动画；选错 → 这一页书和口诀；打不好 → 跟教练练、给练习方法；没跟上 → 闯关 4 级（回中）或 7 级（启动）。
+     没跟上的去哪一级：4 级还没拿到解锁星数（unlockStars）→ 4 级先练回中，拿到了 → 7 级练启动（按默认，未裁） */
+  function nextOf(stuck, opt) {
+    const o = opt || {}, out = [];
+    if (stuck.includes("see")) out.push("anim");
+    if (stuck.includes("choose")) out.push("book");
+    if (stuck.includes("exec")) out.push("coach");
+    if (stuck.includes("follow")) out.push((o.lv4Stars || 0) >= (o.unlockStars || 2) ? "lv7" : "lv4");
+    return out;
+  }
+  function finish(s) { s.state = "done"; s.updated = new Date().toISOString(); return s; }
+
+  /* 一页在每场里的记录（只算复盘答完的场），按时间排 */
+  function history(d, page) {
+    const out = [];
+    for (const s of d.sessions) if (s.state === "done") for (const it of s.items) if (it.page === Number(page) && it.chances.band != null) out.push({ date: s.date, mode: s.mode, it });
+    return out;
+  }
+  function stage(d, page) {   // 0 = 还没在场上打过 / 1 认得 / 2 想到 / 3 学会
+    const h = history(d, page); if (!h.length) return 0;
+    const last3 = h.slice(-LEARN.sessions);
+    if (last3.length === LEARN.sessions && last3.every((x) => enoughChances(x.it) && rate(x.it) >= LEARN.rate)) return 3;
+    const lastWith = [...h].reverse().find((x) => chances(x.it) > 0); if (!lastWith) return 0;
+    if (lastWith.it.stuck.includes("see")) return 0;
+    if ((lastWith.it.done || 0) > 0 && !lastWith.it.stuck.includes("choose")) return 2;
+    return 1;
+  }
+  function pageRate(d, page) {   // 实战执行率：全部场次的做到 ÷ 机会
+    let c = 0, k = 0; for (const x of history(d, page)) { const n = chances(x.it); if (n) { c += n; k += Math.min(n, x.it.done || 0); } }
+    return c ? { done: k, chances: c, rate: k / c } : null;
+  }
+  /* 默认带上「上次没学会的」：最近一场复盘里，有卡点、或执行率不到 70%、或没机会的页（按原来的顺序），已经学会的不带 */
+  function lastUnlearned(d) {
+    const s = [...d.sessions].reverse().find((x) => x.state === "done"); if (!s) return [];
+    return s.items.filter((it) => stage(d, it.page) < 3 && (it.stuck.length || chances(it) === 0 || (rate(it) ?? 0) < LEARN.rate)).map((it) => it.page);
+  }
+  /* 第二批第 6 条：复盘里「没认出 / 选错 / 没跟上」的页，下次闯关优先出这些局面（最近一场为准） */
+  function weakPages(d) {
+    const s = [...d.sessions].reverse().find((x) => x.state === "done"); if (!s) return [];
+    return s.items.filter((it) => it.stuck.some((k) => k !== "exec")).map((it) => it.page);
+  }
+
+  window.PlayStore = { PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, weakPages, today };
+})();
+
+/* 备份 / 恢复（R-131）：和闯关「备份全部进度」同一种文件（qiulu-backup/1），今天打球页也能备份、恢复；闯关的 PDATA 加了 tactics_play_v1。
+   恢复：备份里没有的键不动（老备份里没有本场记录，恢复后今天打球的记录还在） */
+(function (S) {
+  const PDATA = ["tactics_game_v1", "tactics_history_v1", "tactics_logs_v1", "tactics_last_log", "tactics_play_v1"];
+  const ek = (k) => (window.BookCode && BookCode.key ? BookCode.key(k) : k + "_beta");
+  const pk = (k, id) => (id === "p1" ? k : k + ":" + id);
+  const read = (k, id) => { try { return JSON.parse(localStorage.getItem(ek(pk(k, id))) || "null"); } catch (e) { return null; } };
+  const write = (k, id, v) => { try { if (v == null) localStorage.removeItem(ek(pk(k, id))); else localStorage.setItem(ek(pk(k, id)), JSON.stringify(v)); return true; } catch (e) { return false; } };
+  function backupAll(version) {
+    const PL = S.players();
+    const players = PL.list.map((p) => { const data = {}; for (const k of PDATA) data[k] = read(k, p.id); return { id: p.id, name: p.name, hand: p.hand || "R", sta: p.sta || "mid", opSta: p.opSta || null, data }; });
+    return { format: "qiulu-backup/1", game_version: version || "", created: new Date().toISOString(), cur: PL.cur, players };
+  }
+  function restoreAll(b) {   // 返回恢复了几个玩家；-1 = 不是备份文件；full = 设备存储不够
+    if (!b || b.format !== "qiulu-backup/1" || !Array.isArray(b.players)) return { n: -1 };
+    const PL = S.players(); let n = 0, full = false;
+    for (const p of b.players) {
+      if (!p || !p.id || !p.data) continue;
+      const ex = PL.list.find((x) => x.id === p.id), hd = p.hand === "L" ? "L" : "R", sta = ["low", "mid", "high"].includes(p.sta) ? p.sta : "mid", opSta = ["low", "mid", "high"].includes(p.opSta) ? p.opSta : null;
+      if (ex) Object.assign(ex, { name: p.name || ex.name, hand: hd, sta, opSta }); else PL.list.push({ id: p.id, name: p.name || p.id, hand: hd, sta, opSta });
+      for (const k of PDATA) if (k in p.data && !write(k, p.id, p.data[k])) full = true;
+      n++;
+    }
+    if (PL.list.some((x) => x.id === b.cur)) PL.cur = b.cur;
+    S.savePlayers(PL);
+    return { n, full };
+  }
+  Object.assign(S, { PDATA, backupAll, restoreAll });
+})(window.PlayStore);
+</script>
+<script>
+const CARDS = {"zh":[{"page":1,"pdf_page":10,"title":"高发球，先站稳","koujue":"发得高，发得远，他回来，我再拉。","koujue_lines":["发得高，发得远，","他回来，我再拉。"],"drill":"教练站在对面后场。我连续发 10 个高发球，数一数有几个落在底线那一块。再和教练对拉高远球，一来一回 10 拍不掉地。","free":true},{"page":2,"pdf_page":11,"title":"短发球，等他挑","koujue":"发得短，贴着网，他一挑，我就拉。","koujue_lines":["发得短，贴着网，","他一挑，我就拉。"],"drill":"教练在网对面挑球。我发 10 个短发球，要刚刚过网、不能高。发完马上退到后场回高远球，10 组不掉地。","free":true},{"page":3,"pdf_page":12,"title":"被杀了别慌，挑高球","koujue":"他杀球，我别慌，挑得高，挑得远。","koujue_lines":["他杀球，我别慌，","挑得高，挑得远。"],"drill":"教练在后场连续杀球，我在中场接杀挑高，每次挑完都回中。先 10 个不掉地，再挑战 20 个。","free":true},{"page":4,"pdf_page":13,"title":"挡一下，再挑高","koujue":"球太低，先挡网，他放网，我挑高。","koujue_lines":["球太低，先挡网，","他放网，我挑高。"],"drill":"教练在后场杀球，我在前场挡网；教练放网，我挑高。10 组不掉地。每组挡完上网一步，挑完回中。","free":true},{"page":5,"pdf_page":14,"title":"被动时，挑回平手","koujue":"被动了，先挑高，他拉我拉，又平手。","koujue_lines":["被动了，先挑高，","他拉我拉，又平手。"],"drill":"教练吊球，我在前场挑高；教练回高远球，我退到后场再打高远球。10 组，每拍打完都回中。","free":true},{"page":6,"pdf_page":15,"title":"后场对拉，比耐心","koujue":"拉得高，拉得深，你来我往比耐心。","koujue_lines":["拉得高，拉得深，","你来我往比耐心。"],"drill":"和同伴对拉高远球，球要落到对方后场最后一块。先 10 拍不掉地，再挑战 20 拍。每拍打完回中一步。","free":true},{"page":7,"pdf_page":16,"title":"网前对放，逼他挑","koujue":"放得轻，贴着网，谁先挑高谁吃亏。","koujue_lines":["放得轻，贴着网，","谁先挑高谁吃亏。"],"drill":"和同伴隔网对放，球过网后不能高过网一个拳头。先 6 拍不掉地，再挑战 10 拍。放完退半步、举拍。","free":true},{"page":8,"pdf_page":18,"title":"短发球，他推我抽","koujue":"发得短，他推后，我不挑，平着抽。","koujue_lines":["发得短，他推后，","我不挑，平着抽。"],"drill":"教练接我的短发球，推球到我中场；我平抽回去。10 组。整个过程拍子一直举在胸前。","free":false},{"page":9,"pdf_page":19,"title":"平抽快打，比手快","koujue":"球平平，拍举高，你抽我抽比手快。","koujue_lines":["球平平，拍举高，","你抽我抽比手快。"],"drill":"和同伴各站在自己的中场平抽，球不能高过头。先 10 拍不掉地，再挑战 20 拍。拍子不许掉到腰下面。","free":false},{"page":10,"pdf_page":20,"title":"拉一拍，吊一拍","koujue":"先拉深，再吊短，前后跑，他就乱。","koujue_lines":["先拉深，再吊短，","前后跑，他就乱。"],"drill":"教练喂高远球，我拉一拍、吊一拍交替打。吊球要在高点出手，动作要和拉球一模一样，让他猜不出来。10 组。","free":false},{"page":11,"pdf_page":21,"title":"吊一拍，挑到底线","koujue":"先吊网前，他放网，我一挑深，他跑后。","koujue_lines":["先吊网前，他放网，","我一挑深，他跑后。"],"drill":"教练在后场喂高球 → 我吊球 → 教练放网 → 我挑到底线。10 组。挑球要落到最后一块，不是中场。","free":false},{"page":12,"pdf_page":22,"title":"连拉三拍，再吊","koujue":"拉拉拉，吊一下，拉到他累，吊到他慢。","koujue_lines":["拉拉拉，吊一下，","拉到他累，吊到他慢。"],"drill":"教练喂高远球，我拉 3 拍、吊 1 拍，连做 8 组。拉球每拍都要落到底线，不许偷懒拉短。","free":false},{"page":13,"pdf_page":23,"title":"小吊球，大杀球","koujue":"先轻放，等他挑，球一高，就重杀。","koujue_lines":["先轻放，等他挑，","球一高，就重杀。"],"drill":"教练在后场喂高球 → 我吊网前 → 教练挑高 → 我杀球。先 10 组不计分，只看吊球有没有过网、杀球有没有打中。","free":false},{"page":14,"pdf_page":24,"title":"杀一拍不够，再杀一拍","koujue":"杀了挑，挑了杀，连着杀，他就慌。","koujue_lines":["杀了挑，挑了杀，","连着杀，他就慌。"],"drill":"教练在中场接杀、挑高，我连续杀 3 拍，每拍杀完回中。8 组。落点要变：左边、右边、他身上。","free":false},{"page":15,"pdf_page":25,"title":"挡网放网，逼他挑再杀","koujue":"先挡住，再放网，他一挑，我就翻身。","koujue_lines":["先挡住，再放网，","他一挑，我就翻身。"],"drill":"教练杀球 → 我挡网 → 教练放网 → 我放网 → 教练挑高 → 我杀球。整条链练 8 组，每一拍打完都动一步。","free":false},{"page":16,"pdf_page":26,"title":"杀完上网，扑！","koujue":"杀一拍，别停下，他一挡，冲上去扑。","koujue_lines":["杀一拍，别停下，","他一挡，冲上去扑。"],"drill":"教练在后场喂高球，我杀球后马上向前冲两步；教练挡网，我扑杀。10 组。嘴里念着顺序：杀 → 冲 → 扑。","free":false},{"page":17,"pdf_page":27,"title":"吊完上网，扑！","koujue":"轻轻吊，马上冲，他放网，我就扑。","koujue_lines":["轻轻吊，马上冲，","他放网，我就扑。"],"drill":"教练在后场喂高球 → 我吊球 → 立刻上网 → 教练放网 → 我扑。10 组。先练吊完上网的步伐，再练扑球。","free":false},{"page":18,"pdf_page":28,"title":"对放时，一冒高就扑","koujue":"放得紧，等他冒，一冒高，就扑掉。","koujue_lines":["放得紧，等他冒，","一冒高，就扑掉。"],"drill":"和同伴网前对放，谁的球冒高了，另一个就扑。10 组，轮流来。练到一冒高就能马上反应。","free":false},{"page":19,"pdf_page":30,"title":"四方球，赶着他跑","koujue":"四个角，轮着打，他跑不到，球就软。","koujue_lines":["四个角，轮着打，","他跑不到，球就软。"],"drill":"教练站在中场喂球，我按顺序打四个角：后左 → 后右 → 前右 → 后左。先慢速打准，8 组后再加快。每拍打完回中。","free":false},{"page":20,"pdf_page":31,"title":"同一个角，再来一次","koujue":"他刚回中，我不换角，再放一次同一个角。","koujue_lines":["他刚回中，我不换角，","再放一次同一个角。"],"drill":"教练网前放球，我连续两次放同一个角，第三次再换角。8 组。第二次要比第一次更贴网、更低。","free":false},{"page":21,"pdf_page":32,"title":"平高球突击","koujue":"拉着拉着，突然变平，他回软了，我就杀。","koujue_lines":["拉着拉着，突然变平，","他回软了，我就杀。"],"drill":"教练和我对拉高远球，我拉 2 拍后打 1 拍平高球，教练回短球，我杀。8 组。平高球要刚好过他的拍子。","free":false},{"page":22,"pdf_page":33,"title":"接杀挡斜线，再扑","koujue":"他杀直线，我挡斜线，他追不上，我上网扑。","koujue_lines":["他杀直线，我挡斜线，","他追不上，我上网扑。"],"drill":"教练从一边杀直线，我接杀挡斜线；教练跑过去放网，我跟上去扑。8 组。挡球要贴网，关键是拍面转一下。","free":false},{"page":23,"pdf_page":34,"title":"平抽时推后场，等弱球杀","koujue":"抽着抽着，推他身后，他回不好，我就杀。","koujue_lines":["抽着抽着，推他身后，","他回不好，我就杀。"],"drill":"教练和我平抽，我抽 2 拍后推 1 拍后场，教练回短球，我杀。8 组。推球要快要平，不能变成挑球。","free":false},{"page":24,"pdf_page":35,"title":"斜线杀，冲对角扑","koujue":"杀斜线，冲对角，他一挡，我就扑。","koujue_lines":["杀斜线，冲对角，","他一挡，我就扑。"],"drill":"教练喂高球，我杀斜线后冲向对角网前；教练挡网，我扑。8 组。杀斜线前要先转身对准那个角。","free":false},{"page":25,"pdf_page":36,"title":"截杀：不等球落，抢高点","koujue":"球还在高处，我就跳起来，早一步打，他来不及。","koujue_lines":["球还在高处，我就跳起来，","早一步打，他来不及。"],"drill":"教练从中场推球过我头顶，我在中场跳起来截杀。先 10 个不管落点，再 10 个杀到指定的一边。","free":false},{"page":26,"pdf_page":37,"title":"截吊：跳起来像杀，手一软","koujue":"跳起来像要杀，手一软，吊过去。","koujue_lines":["跳起来像要杀，","手一软，吊过去。"],"drill":"教练推球过头顶，我跳起来截击：3 个杀、1 个吊，顺序打乱。教练回球，我扑。8 组。吊球落点要贴网。","free":false},{"page":27,"pdf_page":38,"title":"假动作：让他先动错","koujue":"眼睛看那边，球打这边，他一动，就错了。","koujue_lines":["眼睛看那边，球打这边，","他一动，就错了。"],"drill":"教练在网前喂球，我每个球都先做勾对角的动作，再随机选：真勾 / 直线推 / 直线放。10 组。教练猜方向，猜错算我赢。","free":false},{"page":28,"pdf_page":40,"title":"他放网，我挑到底线","koujue":"他放网，我不硬放，挑高挑远，再回中。","koujue_lines":["他放网，我不硬放，","挑高挑远，再回中。"],"drill":"教练在网前接我的短发球并放网，我上网把球挑到底线那一块。10 组，每组挑完回中。","free":false},{"page":29,"pdf_page":41,"title":"发球抢攻：他挑后场，我先下压","koujue":"发短球，他一挑，我快退，先压下。","koujue_lines":["发短球，他一挑，","我快退，先压下。"],"drill":"教练接我的短发球就挑后场，我发完马上后退，杀 5 个、吊 5 个，交替。10 组。","free":false},{"page":30,"pdf_page":42,"title":"高发球被杀，先挡网","koujue":"高发后，他一杀，拍子低，轻轻挡。","koujue_lines":["高发后，他一杀，","拍子低，轻轻挡。"],"drill":"我发高远球，教练在后场接发直接杀，我在中间挡网。10 组，挡完回中。","free":false},{"page":31,"pdf_page":43,"title":"接短发，抢网前","koujue":"他发短，我上前，放得贴，他就挑。","koujue_lines":["他发短，我上前，","放得贴，他就挑。"],"drill":"教练连续发短球，我上网放网或推后场，10 个一组，数一数有几个逼得他挑高。","free":false},{"page":32,"pdf_page":44,"title":"短发逼他冒高，我推底线","koujue":"短发贴网他难受，放网一冒高，我平推到底。","koujue_lines":["短发贴网他难受，","放网一冒高，我平推到底。"],"drill":"教练接我的短发球，有时放得贴网、有时故意放高。放高的我上网平推到底线，贴网的我挑底线。10 组，每组推完回中。","free":false},{"page":33,"pdf_page":45,"title":"高发被吊，上网放网","koujue":"高发后，他一吊，早上网，轻轻放。","koujue_lines":["高发后，他一吊，","早上网，轻轻放。"],"drill":"我发高远球，教练在后场接发吊网前，我上网放网；放不好就挑到底线。10 组，每组打完回中。","free":false},{"page":34,"pdf_page":46,"title":"发平高逼他后退，我抢攻","koujue":"平高发得快又深，他退不到位，我就抢。","koujue_lines":["平高发得快又深，","他退不到位，我就抢。"],"drill":"教练站在中场接发。我发平高球压他底线，教练被逼后退回高远或吊，我第三拍杀或吊。10 组，每组发完马上回中。","free":false},{"page":35,"pdf_page":47,"title":"被推到后场，打被动高远","koujue":"退不到位别硬打，又高又深打回去。","koujue_lines":["退不到位别硬打，","又高又深打回去。"],"drill":"教练在网前往我后场推平快球，我退两步打被动高远，打完马上回中。10 个一组，数一数有几个落在他后场最后一块。","free":false}],"en":[{"page":1,"pdf_page":10,"title":"High serve, get set first","koujue":"Serve it high, serve it deep, when it comes back, clear it deep.","koujue_lines":["Serve it high, serve it deep,","when it comes back, clear it deep."],"drill":"The coach stands in the back court on the other side. Hit 10 high serves in a row and count how many land in the zone by the back line. Then rally clears with the coach: 10 shots back and forth without the shuttle touching the floor.","free":true},{"page":2,"pdf_page":11,"title":"Short serve, wait for the lift","koujue":"Serve it short, skim the net, when they lift, I clear it deep.","koujue_lines":["Serve it short, skim the net,","when they lift, I clear it deep."],"drill":"The coach lifts from across the net. Hit 10 short serves that just clear the net and stay low. After each serve, move straight back and clear: 10 sets without the shuttle touching the floor.","free":true},{"page":3,"pdf_page":12,"title":"Don't panic under a smash, lift it high","koujue":"They smash, I don't panic, lift it high and lift it deep.","koujue_lines":["They smash, I don't panic,","lift it high and lift it deep."],"drill":"The coach smashes again and again from the back court; I stand in midcourt and lift each smash, getting back to the middle after every lift. First reach 10 without the shuttle touching the floor, then try for 20.","free":true},{"page":4,"pdf_page":13,"title":"Block first, then lift","koujue":"Too low to hit? Block it first, they play it short, I lift it deep.","koujue_lines":["Too low to hit? Block it first,","they play it short, I lift it deep."],"drill":"The coach smashes from the back court; I block at the front. The coach plays a net shot; I lift. 10 sets without the shuttle touching the floor. After each block, step in toward the net; after each lift, get back to the middle.","free":true},{"page":5,"pdf_page":14,"title":"Under pressure, lift back to even","koujue":"Under pressure, lift it high, clear for clear, we're even again.","koujue_lines":["Under pressure, lift it high,","clear for clear, we're even again."],"drill":"The coach plays drops; I lift from the front. The coach clears; I move back and clear again. 10 sets, getting back to the middle after every shot.","free":true},{"page":6,"pdf_page":15,"title":"Clear rallies: who's more patient?","koujue":"Clear it high, clear it deep, back and forth, be patient.","koujue_lines":["Clear it high, clear it deep,","back and forth, be patient."],"drill":"Rally clears with a partner; the shuttle must land in the last zone of the back court. First reach 10 shots without it touching the floor, then try for 20. After each shot, take a step back to the middle.","free":true},{"page":7,"pdf_page":16,"title":"Net exchange: make them lift","koujue":"Play it soft and skim the net, whoever lifts first loses out.","koujue_lines":["Play it soft and skim the net,","whoever lifts first loses out."],"drill":"Play net shots with a partner across the net; once over, the shuttle can't rise more than a fist above the net. First reach 6 shots without it touching the floor, then try for 10. After each shot, step half a step back and raise the racket.","free":true},{"page":8,"pdf_page":18,"title":"Short serve: they push, I drive","koujue":"Serve short, they push fast, don't lift, drive it past.","koujue_lines":["Serve short, they push fast,","don't lift, drive it past."],"drill":"The coach returns my short serve with a push to my midcourt; I drive it back. 10 sets. Keep the racket up in front of your chest the whole time.","free":false},{"page":9,"pdf_page":19,"title":"Fast drives: quicker hands win","koujue":"Flat and fast, racket high, drive for drive, quick hands fly.","koujue_lines":["Flat and fast, racket high,","drive for drive, quick hands fly."],"drill":"Stand in your own midcourt with a partner and drive back and forth; the shuttle can't go above your heads. First reach 10 shots without it touching the floor, then try for 20. Never let the racket drop below your waist.","free":false},{"page":10,"pdf_page":20,"title":"Clear, then drop","koujue":"Clear it deep, then drop, front and back, nonstop.","koujue_lines":["Clear it deep, then drop,","front and back, nonstop."],"drill":"The coach feeds clears; I take turns hitting one clear and one drop. Play the drop at the highest point with exactly the same action as the clear, so they can't tell which is coming. 10 sets.","free":false},{"page":11,"pdf_page":21,"title":"Drop, then lift to the back line","koujue":"Drop, they play it tight, lift it deep, out of sight.","koujue_lines":["Drop, they play it tight,","lift it deep, out of sight."],"drill":"The coach feeds a high shuttle to my back court → I drop → the coach plays a net shot → I lift to the back line. 10 sets. The lift has to land in the last zone, not midcourt.","free":false},{"page":12,"pdf_page":22,"title":"Three clears, then a drop","koujue":"Clear, clear, clear, then drop, tire them out until they stop.","koujue_lines":["Clear, clear, clear, then drop,","tire them out until they stop."],"drill":"The coach feeds clears; I play 3 clears and 1 drop, 8 sets in a row. Every clear must land on the back line; no lazy short clears.","free":false},{"page":13,"pdf_page":23,"title":"Little drop, big smash","koujue":"Drop it soft and wait for the lift, when it's high, smash it swift.","koujue_lines":["Drop it soft and wait for the lift,","when it's high, smash it swift."],"drill":"The coach feeds a high shuttle to my back court → I drop to the net → the coach lifts → I smash. First do 10 sets without scoring; just check that the drop gets over and the smash connects.","free":false},{"page":14,"pdf_page":24,"title":"One smash isn't enough: smash again","koujue":"Smash, they lift, once more, keep smashing, then score.","koujue_lines":["Smash, they lift, once more,","keep smashing, then score."],"drill":"The coach returns smashes from midcourt with a lift; I smash 3 times in a row and get back to the middle after each one. 8 sets. Mix up where they land: left, right, at the body.","free":false},{"page":15,"pdf_page":25,"title":"Block and net, make them lift, then smash","koujue":"Block it first, then play it tight, when they lift, I turn the fight.","koujue_lines":["Block it first, then play it tight,","when they lift, I turn the fight."],"drill":"The coach smashes → I block → the coach plays a net shot → I play a net shot → the coach lifts → I smash. Practise the whole chain 8 times and move after every shot.","free":false},{"page":16,"pdf_page":26,"title":"Smash, rush the net, kill!","koujue":"Smash and don't stand still, they block, rush in, kill.","koujue_lines":["Smash and don't stand still,","they block, rush in, kill."],"drill":"The coach feeds a high shuttle to my back court; I smash, then take two quick steps forward. The coach blocks, and I kill it. 10 sets. Say the order out loud: smash → rush → kill.","free":false},{"page":17,"pdf_page":27,"title":"Drop, rush the net, kill!","koujue":"Drop, then rush in quick, it pops up: kill it slick.","koujue_lines":["Drop, then rush in quick,","it pops up: kill it slick."],"drill":"The coach feeds a high shuttle to my back court → I drop → I move straight in to the net → the coach plays a net shot → I kill. 10 sets. First practise the footwork from the drop to the net, then the kill.","free":false},{"page":18,"pdf_page":28,"title":"Net exchange: kill it as soon as it pops up","koujue":"Tight at the net, wait a bit, it pops up high, kill it.","koujue_lines":["Tight at the net, wait a bit,","it pops up high, kill it."],"drill":"Play a net exchange with a partner; whoever pops it up gets killed by the other. 10 sets, taking turns. Practise until you react the moment it pops up.","free":false},{"page":19,"pdf_page":30,"title":"Four corners: keep them running","koujue":"Four corners, one by one, they're too slow, it's done.","koujue_lines":["Four corners, one by one,","they're too slow, it's done."],"drill":"The coach feeds from midcourt; I hit the four corners in order: back left → back right → front right → back left. First go slowly and accurately, then speed up after 8 sets. Get back to the middle after every shot.","free":false},{"page":20,"pdf_page":31,"title":"Same corner, one more time","koujue":"They head back, I stay, same corner: no getaway.","koujue_lines":["They head back, I stay,","same corner: no getaway."],"drill":"The coach plays net shots; I play to the same corner twice in a row, then switch corners on the third. 8 sets. The second one has to be tighter and lower than the first.","free":false},{"page":21,"pdf_page":32,"title":"Attacking clear surprise","koujue":"Clear and clear, then flat, a soft reply, I smash that.","koujue_lines":["Clear and clear, then flat,","a soft reply, I smash that."],"drill":"The coach and I rally clears; after 2 clears I hit 1 attacking clear, the coach returns it short and I smash. 8 sets. The attacking clear should just clear their racket.","free":false},{"page":22,"pdf_page":33,"title":"Block the smash cross-court, then kill","koujue":"Smash straight? Block cross, I kill it: their loss.","koujue_lines":["Smash straight? Block cross,","I kill it: their loss."],"drill":"The coach smashes straight from one side; I return it with a cross-court block. The coach runs over and plays a net shot, and I follow in and kill. 8 sets. Keep the block tight to the net; the key is turning the racket face.","free":false},{"page":23,"pdf_page":34,"title":"Drive rally: push deep, smash the weak reply","koujue":"Drive, drive, push behind, weak reply? Smash is mine.","koujue_lines":["Drive, drive, push behind,","weak reply? Smash is mine."],"drill":"The coach and I drive back and forth; after 2 drives I push 1 to the back court, the coach returns it short and I smash. 8 sets. The push must be fast and flat; it mustn't turn into a lift.","free":false},{"page":24,"pdf_page":35,"title":"Cross-court smash, rush in and kill","koujue":"Smash cross, race across, a short block: their loss.","koujue_lines":["Smash cross, race across,","a short block: their loss."],"drill":"The coach feeds a high shuttle; I smash cross-court, then rush to the opposite front corner. The coach blocks, and I kill. 8 sets. Before a cross-court smash, turn to face that corner.","free":false},{"page":25,"pdf_page":36,"title":"Intercept smash: don't wait, take it high","koujue":"It's still up high, I jump up too, take it early, too quick for you.","koujue_lines":["It's still up high, I jump up too,","take it early, too quick for you."],"drill":"From midcourt, the coach pushes shuttles over my head; I jump in midcourt and intercept smash. First 10 without worrying where they land, then 10 to a chosen side.","free":false},{"page":26,"pdf_page":37,"title":"Intercept drop: jump like a smash, then soft hands","koujue":"Jump up like a smash, soft hand: a drop, a flash.","koujue_lines":["Jump up like a smash,","soft hand: a drop, a flash."],"drill":"The coach pushes shuttles over my head; I jump and intercept: 3 smashes and 1 drop, in random order. The coach returns it, and I kill. 8 sets. The drop must land tight to the net.","free":false},{"page":27,"pdf_page":38,"title":"Deception: make them move the wrong way","koujue":"Look there, hit here, they move wrong, it's clear.","koujue_lines":["Look there, hit here,","they move wrong, it's clear."],"drill":"The coach feeds at the net; for every shuttle I first show a cross-court net shot, then pick at random: a real cross-court, a straight push or a straight net shot. 10 sets. The coach guesses the direction; a wrong guess is a win for me.","free":false},{"page":28,"pdf_page":40,"title":"They play a net shot, I lift to the back line","koujue":"Their net shot's tight? Lift it deep, lift it high.","koujue_lines":["Their net shot's tight?","Lift it deep, lift it high."],"drill":"The coach returns my short serve with a net shot; I move in and lift to the last zone by the back line. 10 sets; get back to the middle after each lift.","free":false},{"page":29,"pdf_page":41,"title":"Serve and attack: they lift deep, I hit down first","koujue":"Serve it short, they lift, back I go, hit down swift.","koujue_lines":["Serve it short, they lift,","back I go, hit down swift."],"drill":"The coach returns my short serve with a lift to the back court; right after the serve I move back and alternate 5 smashes and 5 drops. 10 sets.","free":false},{"page":30,"pdf_page":42,"title":"High serve gets smashed? Block it first","koujue":"They smash my high serve, racket low, block with nerve.","koujue_lines":["They smash my high serve,","racket low, block with nerve."],"drill":"I serve high; the coach smashes the serve from the back court and I block from the middle. 10 sets; get back to the middle after each block.","free":false},{"page":31,"pdf_page":43,"title":"Return the short serve: take the net","koujue":"Short serve? Step in near, tight reply, the lift's here.","koujue_lines":["Short serve? Step in near,","tight reply, the lift's here."],"drill":"The coach plays short serve after short serve; I move in and play a net shot or push to the back court. Sets of 10: count how many force the coach to lift.","free":false},{"page":32,"pdf_page":44,"title":"Short serve makes them lift high, I push deep","koujue":"Tight serve, it pops high, flat, deep push: bye-bye!","koujue_lines":["Tight serve, it pops high,","flat, deep push: bye-bye!"],"drill":"The coach returns my short serve, sometimes with a tight net shot, sometimes deliberately high. The high ones I push flat to the back line; the tight ones I lift to the back line. 10 sets; get back to the middle after each one.","free":false},{"page":33,"pdf_page":45,"title":"High serve, they drop: get in and play a net shot","koujue":"High serve, they drop, get in early, soft net shot.","koujue_lines":["High serve, they drop,","get in early, soft net shot."],"drill":"I serve high; the coach returns it from the back court with a drop to the net, and I move in and play a net shot; if it's not good, I lift to the back line. 10 sets; get back to the middle after each one.","free":false},{"page":34,"pdf_page":46,"title":"Flick serve pushes them back, then I attack","koujue":"Flick serve, flat and deep, they're late: I attack, I leap.","koujue_lines":["Flick serve, flat and deep,","they're late: I attack, I leap."],"drill":"The coach returns serve from midcourt. I flick serve to their back line; the coach is forced back and returns a clear or a drop, and I smash or drop with the third shot. 10 sets; get back to the middle right after each serve.","free":false},{"page":35,"pdf_page":47,"title":"Pushed to the back court: defensive clear","koujue":"Can't get there? Don't force, high and deep, stay the course.","koujue_lines":["Can't get there? Don't force,","high and deep, stay the course."],"drill":"From the net, the coach pushes fast, flat shuttles to my back court; I take two steps back, hit a defensive clear and get straight back to the middle. Sets of 10: count how many land in the last zone of their back court.","free":false}]};   // {zh: [...35 页], en: [...]}，tactics-book 交的页名、口诀、练习方法（R-131）
+const CFG = {"entry":"../../v3/","anim":"../../badminton-v3/","anim_en":"../../badminton-v3-en/","flip":"../../badminton-v3-flip/","flip_en":"../../badminton-v3-flip-en/","unlock_stars":2,"version":"v101"};
+const EN = window.XSP_LANG === "en", L = EN ? "en" : "zh", S = window.PlayStore;
+const $ = (id) => document.getElementById(id);
+const T = {   // 英文 22 条按 pose-marketing f49e306 / c3a8540 / 51ceab5 复核改（kid 照原文）（R-131 12-21，经 Coordinator 转：用词跟英文书附录 3、4 走；闯关叫 Shot-pattern challenge，第 7 级是 split step，51ceab5 收回 first step）
+  back: ["← 想三拍", "← Think Three"], player: ["玩家", "Player"],
+  title: ["今天打球", "Play today"], sub: ["每次打球走一个小循环，和球路闯关用同一份球路清单。", "One small loop every time you play. Same patterns as the Shot-pattern challenge."],
+  l1: ["打前", "Before"], l1s: ["定 2–3 条球路", "Pick 2–3 patterns"], l2: ["打中", "During"], l2s: ["看做到没有", "Did you do it?"], l3: ["打后", "After"], l3s: ["复盘卡在哪", "Where did it break down?"],
+  cur: ["今天的球路", "Today's patterns"], cards: ["看球路卡", "Pattern cards"], toReview: ["打完了，复盘", "Finished? Review it"], drop: ["不打了，删掉这一场", "Didn't play? Delete this session"],
+  start: ["开始：选今天的球路", "Start: pick today's patterns"], hist: ["打过的场次", "Past sessions"], game: ["🎮 球路闯关", "🎮 Shot-pattern challenge"],
+  backup: ["💾 备份", "💾 Back up"], restore: ["📂 从备份恢复", "📂 Restore"],
+  local: ["记录只存在这台设备的这个浏览器里，和球路闯关的进度存在一起、备份在同一个文件里。换设备前先备份。", "Records stay in this browser on this device, together with your challenge progress, in the same backup file. Back up before you switch devices."],
+  pickT: ["选今天的球路", "Pick today's patterns"], who: ["谁来记", "Who keeps track"],
+  mSelf: ["自己记", "I'll track it"], mSelfS: ["打完自己复盘", "Review after playing"], mPar: ["家长记", "A parent tracks it"], mParS: ["场边点「做到 / 没做到」", "Tap Did it / Missed it courtside"],
+  kid: ["小孩子模式：只选 1–2 条", "Young kids: pick only 1–2"], cancel: ["返回", "Back"], go: ["开始打球", "Let's play"],
+  free: ["基础篇 · 免费", "Basic · free"], more: ["更多球路 · 要书码", "More patterns · book code"], again: ["上次没学会", "Not learned yet"], learned: ["学会了", "Learned"],
+  prev: ["‹ 上一条", "‹ Previous"], next: ["下一条 ›", "Next ›"], home: ["回首页", "Home"], say: ["🔊 念口诀", "🔊 Hear the rhyme"], anim: ["▶ 看动画", "▶ Watch"], book: ["📖 看书", "📖 Read"],
+  did: ["✓ 做到", "✓ Did it"], miss: ["✗ 没做到", "✗ Missed it"], undo: ["↶ 撤销刚才那一下", "↶ Undo last tap"],
+  revT: ["打后复盘", "After-play review"], revS: ["每条球路三个问题，凭印象选就行。", "Three questions per pattern. Your best guess is fine."], backCards: ["‹ 球路卡", "‹ Cards"], revDone: ["看下一步", "See next steps"],
+  q1: ["这条球路的机会有几次？", "How many chances did you get?"], q2: ["做到几次？", "How many times did you do it?"], q3: ["卡在哪一步？（可多选，没卡就不选）", "Where did it break down? (Tick any, or none)"],
+  see: ["没认出局面", "Didn't recognise the situation"], choose: ["选错了球", "Saw it, picked the wrong shot"], exec: ["打不好", "Right shot, didn't hit it well"], follow: ["下一拍没跟上", "Too late for the next shot"],
+  resT: ["下一步", "Next steps"], none: ["做得好！照这样多打几场。", "Nice! Keep it up for a few more sessions."], noChance: ["今天没碰到这个局面，下次再带上它。", "This situation didn't come up today. Keep it for next time."],
+  nAnim: ["没认出局面 → 看这一页的动画，看清什么时候用", "Didn't see it → watch this page's animation to see when to use it"],
+  nBook: ["选错了 → 看这一页书，记住口诀", "Wrong shot → read this page again and learn the rhyme"],
+  nCoach: ["打不好 → 跟教练练这一招，练习方法：", "Poor hit → practise with your coach, using this drill:"],
+  nLv4: ["没跟上 → 去球路闯关第 4 级练回中", "Too late → Shot-pattern challenge level 4: get back to the middle"],
+  nLv7: ["没跟上 → 去球路闯关第 7 级练启动", "Too late → Shot-pattern challenge level 7: split step"],
+  goAnim: ["▶ 看第 {n} 页动画", "▶ Page {n} animation"], goBook: ["📖 看第 {n} 页书", "📖 Read page {n}"], goLv: ["🎮 去第 {n} 级", "🎮 Go to level {n}"],
+  nextTime: ["下次打球默认带上：", "Next time, bring: "], allGood: ["今天的球路都打得不错，下次可以换新的。", "Today's patterns went well. Try new ones next time."],
+  stage1: ["认得", "Spotted"], stage2: ["想到", "Thought of it"], stage3: ["学会", "Learned"],
+  self: ["自己记", "Self"], parent: ["家长记", "Parent"], playing: ["还没复盘", "Not reviewed"],
+  dropAsk: ["再点一次就删掉这一场", "Tap again to delete this session"], saved: ["已备份：", "Backed up: "], copied: ["备份已复制，粘到备忘录保存", "Backup copied. Paste it somewhere safe."],
+  restored: ["恢复了 {n} 个玩家", "Restored {n} player(s)"], notBackup: ["不是想三拍的备份文件", "Not a Think Three backup file"],
+  pickN: ["已选 {n} 条（{a}–{b} 条）", "{n} picked ({a}–{b})"], pickH: ["选 {a}–{b} 条", "Pick {a}–{b}"], lockAsk: ["第 {n} 页要书码：输入书码，35 页都能选。", "Page {n} needs a book code. Enter it to unlock all 35 pages."],
+  review_need: ["还有 {n} 条没选机会次数", "{n} pattern(s) still need a chance count"],
+  page: ["第 {n} 页", "Page {n}"], times: ["做到 {d} / 机会 {c}", "Done {d} / Chances {c}"], parentCount: ["家长记了：机会 {c} 次、做到 {d} 次", "Parent tally: {c} chances, {d} done"],
+  noVoice: ["这个浏览器不能朗读", "This browser can't read aloud"],
+};
+const t = (k, v) => { let s = (T[k] || [k, k])[EN ? 1 : 0]; if (v) for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(b); return s; };
+document.querySelectorAll("[data-t]").forEach((e) => { e.textContent = t(e.dataset.t); });
+document.title = t("title") + (EN ? " · Think Three" : " · 想三拍");
+document.querySelectorAll(".lang a").forEach((a) => { a.hidden = a.dataset.l === L; });
+document.documentElement.classList.remove("xsp-en-wait");
+if (EN) $("back").href = CFG.entry_en || CFG.entry;
+const CARD = {}; for (const c of CARDS[L]) CARD[c.page] = c;
+const ZH = {}; for (const c of CARDS.zh) ZH[c.page] = c;
+const animUrl = (n) => (EN ? CFG.anim_en : CFG.anim) + "#a" + n;
+const bookUrl = (n) => (EN ? CFG.flip_en : CFG.flip) + "#p" + CARD[n].pdf_page;
+const BC = () => window.BookCode || { pageOpen: () => true, open: () => {}, onChange: () => {} };
+const open = (n) => BC().pageOpen(n);
+let tT = null;
+function toast(s) { const e = $("toast"); e.textContent = s; e.hidden = false; clearTimeout(tT); tT = setTimeout(() => { e.hidden = true; }, 2600); }
+
+/* ---------- 玩家：和闯关同一份名单，这里只切换 ---------- */
+let PL = S.players(), pid = PL.cur, D = S.load(pid);
+function drawPlayer() {
+  PL = S.players(); const sel = $("plSel"); sel.innerHTML = "";
+  for (const p of PL.list) { const o = document.createElement("option"); o.value = p.id; o.textContent = EN ? p.name.replace(/^玩家 (\d+)$/, "Player $1") : p.name; sel.appendChild(o); }   // 闯关默认的「玩家 N」，英文界面写 Player N（改过的名字照原样）
+  sel.value = pid; sel.disabled = PL.list.length < 2;
+}
+$("plSel").addEventListener("change", (e) => { PL = S.players(); PL.cur = pid = e.target.value; S.savePlayers(PL); D = S.load(pid); show("home"); });
+const kidDefault = () => { const g = S.gameSave(pid); return g.tier === "t5"; };   // 闯关选了最小的年龄档 → 默认小孩子模式
+const isKid = () => (D.kid == null ? kidDefault() : !!D.kid);
+const range = () => (isKid() ? [1, 2] : [2, 3]);
+
+function show(id) {
+  for (const s of ["home", "pick", "cards", "review", "result"]) $(s).hidden = s !== id;
+  window.scrollTo(0, 0);
+  ({ home: drawHome, pick: drawPick, cards: drawCards, review: drawReview, result: drawResult })[id]();
+}
+const pname = (n) => `${n}. ${CARD[n].title}`;
+
+/* ---------- 首页 ---------- */
+let dropArm = false;
+function drawHome() {
+  drawPlayer(); D = S.load(pid);
+  const cur = S.current(D); $("curBox").hidden = !cur; $("btnStart").hidden = !!cur; dropArm = false; $("btnDrop").textContent = t("drop");
+  if (cur) $("curPages").textContent = cur.items.map((it) => pname(it.page)).join(" · ");
+  const done = D.sessions.filter((s) => s.state === "done").slice(-8).reverse();
+  $("histBox").hidden = !done.length;
+  $("hist").innerHTML = "";
+  for (const s of done) {
+    const r = document.createElement("div"); r.className = "row";
+    const a = document.createElement("span"); a.textContent = `${s.date} · ${t(s.mode)}`;
+    const b = document.createElement("span"); b.textContent = s.items.map((it) => `${it.page}：${it.done || 0}/${fmtC(it)}`).join("  ");
+    r.append(a, b); $("hist").appendChild(r);
+  }
+}
+const fmtC = (it) => (it.chances.n != null ? it.chances.n : (it.chances.band || "?").replace("-", "–"));
+$("btnStart").addEventListener("click", () => show("pick"));
+$("btnCards").addEventListener("click", () => { ci = 0; show("cards"); });
+$("btnReview").addEventListener("click", () => show("review"));
+$("btnDrop").addEventListener("click", () => {
+  if (!dropArm) { dropArm = true; $("btnDrop").textContent = t("dropAsk"); return; }
+  D.sessions = D.sessions.filter((s) => s !== S.current(D)); S.store(pid, D); drawHome();
+});
+
+/* ---------- 选球路 ---------- */
+let pick = { mode: "self", pages: [] };
+function drawPick() {
+  D = S.load(pid);
+  const last = S.lastUnlearned(D).filter(open);
+  const [a, b] = range();
+  pick = { mode: pick.mode, pages: last.slice(0, b) };
+  $("kid").checked = isKid();
+  drawPickList();
+}
+function drawPickList() {
+  const [a, b] = range(), again = new Set(S.lastUnlearned(D));
+  document.querySelectorAll("#modes button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === pick.mode)));
+  $("pickH").textContent = t("pickH", { a, b });
+  const box = $("pages"); box.innerHTML = "";
+  let secFree = false, secMore = false;
+  for (const c of CARDS[L]) {
+    if (c.free && !secFree) { secFree = true; const h = document.createElement("div"); h.className = "sec"; h.textContent = t("free"); box.appendChild(h); }
+    if (!c.free && !secMore) { secMore = true; const h = document.createElement("div"); h.className = "sec"; h.textContent = t("more"); box.appendChild(h); }
+    const on = pick.pages.includes(c.page), lock = !open(c.page), st = S.stage(D, c.page);
+    const bt = document.createElement("button"); bt.className = "pg" + (lock ? " lock" : ""); bt.setAttribute("aria-pressed", String(on));
+    bt.innerHTML = `<span class="no"></span><span class="t"><span class="tt"></span><small></small></span>`;
+    bt.querySelector(".no").textContent = c.page; bt.querySelector(".tt").textContent = c.title; bt.querySelector("small").textContent = c.koujue;
+    const tag = again.has(c.page) ? t("again") : st === 3 ? t("learned") : "";
+    if (tag) { const g = document.createElement("span"); g.className = "tag"; g.textContent = tag; bt.appendChild(g); }
+    bt.addEventListener("click", () => {
+      if (lock) { BC().open({ reason: t("lockAsk", { n: c.page }) }); return; }
+      if (on) pick.pages = pick.pages.filter((x) => x !== c.page);
+      else if (pick.pages.length < b) pick.pages.push(c.page);
+      else { pick.pages.shift(); pick.pages.push(c.page); }
+      drawPickList();
+    });
+    box.appendChild(bt);
+  }
+  const n = pick.pages.length;
+  $("pickCnt").textContent = t("pickN", { n, a, b }); $("pickGo").disabled = n < a || n > b;
+}
+document.querySelectorAll("#modes button").forEach((x) => x.addEventListener("click", () => { pick.mode = x.dataset.m; drawPickList(); }));
+$("kid").addEventListener("change", (e) => { D.kid = e.target.checked; S.store(pid, D); const [, b] = range(); pick.pages = pick.pages.slice(0, b); drawPickList(); });
+$("pickBack").addEventListener("click", () => show("home"));
+$("pickGo").addEventListener("click", () => {
+  D = S.load(pid); D.kid = $("kid").checked; D.sessions = D.sessions.filter((s) => s.state === "done");   // 没复盘的旧场次换成这一场
+  D.sessions.push(S.newSession(pick.pages, pick.mode)); S.store(pid, D); ci = 0; show("cards");
+});
+BC().onChange && BC().onChange(() => { if (!$("pick").hidden) drawPickList(); });
+
+/* ---------- 球路卡 ---------- */
+let ci = 0;
+function speak(text) {
+  if (!window.speechSynthesis) return toast(t("noVoice"));
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = EN ? "en-US" : "zh-CN"; u.rate = EN ? 0.95 : 0.9; speechSynthesis.speak(u); } catch (e) { toast(t("noVoice")); }
+}
+function drawCards() {
+  D = S.load(pid); const s = S.current(D); if (!s) return show("home");
+  ci = Math.max(0, Math.min(ci, s.items.length - 1));
+  const it = s.items[ci], c = CARD[it.page];
+  $("dots").innerHTML = s.items.map((_, i) => `<i class="${i === ci ? "on" : ""}"></i>`).join("");
+  const card = $("card"); card.innerHTML = `<div class="pno"></div><h2></h2><div class="kj"></div><button class="say pri"></button><div class="more"><a class="an" target="_blank" rel="noopener"></a><a class="bk" target="_blank" rel="noopener"></a></div>`;
+  card.querySelector(".pno").textContent = t("page", { n: it.page }); card.querySelector("h2").textContent = c.title;
+  for (const l of c.koujue_lines) { const sp = document.createElement("span"); sp.textContent = l; card.querySelector(".kj").appendChild(sp); }
+  const sb = card.querySelector(".say"); sb.textContent = t("say"); sb.addEventListener("click", () => speak(c.koujue));
+  const an = card.querySelector(".an"); an.textContent = t("anim"); an.href = animUrl(it.page);
+  const bk = card.querySelector(".bk"); bk.textContent = t("book"); bk.href = bookUrl(it.page);
+  if (s.mode === "parent") {   // 家长计数：做到 / 没做到两个大按钮，可撤销一次（R-131 第 3 条；场边打点的打点屏不动）
+    const y = it.log.filter((x) => x === "y").length, n = it.log.length;
+    const box = document.createElement("div"); box.className = "count";
+    box.innerHTML = `<div class="nums"></div><div class="yn"><button class="y"></button><button class="n"></button></div><button class="undo"></button>`;
+    box.querySelector(".nums").innerHTML = t("times", { d: `<b>${y}</b>`, c: `<b>${n}</b>` });
+    box.querySelector(".y").textContent = t("did"); box.querySelector(".n").textContent = t("miss");
+    const u = box.querySelector(".undo"); u.textContent = t("undo"); u.disabled = !it.log.length || it.undone;
+    const tap = (v) => { it.log.push(v); it.undone = false; s.updated = new Date().toISOString(); S.store(pid, D); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} drawCards(); };
+    box.querySelector(".y").addEventListener("click", () => tap("y"));
+    box.querySelector(".n").addEventListener("click", () => tap("n"));
+    u.addEventListener("click", () => { it.log.pop(); it.undone = true; S.store(pid, D); drawCards(); });   // 只撤最近一下，撤完要再点一下才能再撤
+    card.appendChild(box);
+  }
+  $("prev").disabled = ci === 0; $("next").disabled = ci === s.items.length - 1;
+}
+$("prev").addEventListener("click", () => { ci--; drawCards(); });
+$("next").addEventListener("click", () => { ci++; drawCards(); });
+{ let x0 = null; $("card").addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  $("card").addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    const s = S.current(D); if (!s || Math.abs(dx) < 60) return; if (dx < 0 && ci < s.items.length - 1) { ci++; drawCards(); } else if (dx > 0 && ci > 0) { ci--; drawCards(); } }); }
+$("cardsDone").addEventListener("click", () => show("review"));
+$("cardsHome").addEventListener("click", () => show("home"));
+
+/* ---------- 打后复盘 ---------- */
+function drawReview() {
+  D = S.load(pid); const s = S.current(D); if (!s) return show("home");
+  for (const it of s.items) if (s.mode === "parent" && it.log.length && it.chances.n == null && it.chances.band == null) {   // 家长计数直接填进复盘
+    it.chances.n = it.log.length; it.chances.band = S.bandOf(it.log.length); it.done = it.log.filter((x) => x === "y").length;
+  }
+  const box = $("revList"); box.innerHTML = "";
+  for (const it of s.items) {
+    const c = CARD[it.page], b = document.createElement("div"); b.className = "box";
+    b.innerHTML = `<b></b><div class="q q1"></div><div class="chips c1"></div><div class="pre"></div><div class="q2w"><div class="q"></div><div class="stepper"><button class="m">−</button><b class="v"></b><button class="p">+</button></div></div><div class="q q3"></div><div class="chips c3"></div>`;
+    b.querySelector("b").textContent = pname(it.page);
+    b.querySelector(".q1").textContent = t("q1");
+    for (const band of S.BANDS) {
+      const x = document.createElement("button"); x.textContent = band.replace("-", "–"); x.setAttribute("aria-pressed", String(it.chances.band === band));
+      x.addEventListener("click", () => { if (it.chances.band !== band) { it.chances.band = band; it.chances.n = null; const mx = maxDone(it); it.done = Math.min(it.done == null ? 0 : it.done, mx); } save(); drawReview(); });
+      b.querySelector(".c1").appendChild(x);
+    }
+    b.querySelector(".pre").textContent = it.chances.n != null ? t("parentCount", { c: it.chances.n, d: it.done || 0 }) : "";
+    const q2 = b.querySelector(".q2w"); q2.hidden = !it.chances.band || it.chances.band === "0";
+    q2.querySelector(".q").textContent = t("q2"); q2.querySelector(".v").textContent = it.done || 0;
+    q2.querySelector(".m").addEventListener("click", () => { it.done = Math.max(0, (it.done || 0) - 1); if (it.chances.n != null && it.done > it.chances.n) it.done = it.chances.n; save(); drawReview(); });
+    q2.querySelector(".p").addEventListener("click", () => { it.done = Math.min(maxDone(it), (it.done || 0) + 1); save(); drawReview(); });
+    b.querySelector(".q3").textContent = t("q3");
+    for (const k of S.STUCK) {
+      const x = document.createElement("button"); x.textContent = t(k); x.setAttribute("aria-pressed", String(it.stuck.includes(k)));
+      x.addEventListener("click", () => { it.stuck = it.stuck.includes(k) ? it.stuck.filter((y) => y !== k) : S.STUCK.filter((y) => y === k || it.stuck.includes(y)); save(); drawReview(); });
+      b.querySelector(".c3").appendChild(x);
+    }
+    box.appendChild(b);
+  }
+  const miss = s.items.filter((it) => !it.chances.band).length;
+  $("revCnt").textContent = miss ? t("review_need", { n: miss }) : ""; $("revGo").disabled = !!miss;
+  function save() { s.updated = new Date().toISOString(); S.store(pid, D); }
+}
+const maxDone = (it) => (it.chances.n != null ? it.chances.n : { "0": 0, "1-2": 2, "3-5": 5, "5+": 99 }[it.chances.band] ?? 0);
+$("revBack").addEventListener("click", () => show("cards"));
+$("revGo").addEventListener("click", () => {
+  D = S.load(pid); const s = S.current(D); if (!s) return show("home");
+  const g = S.gameSave(pid), opt = { lv4Stars: (g.stars || {})[4] || 0, unlockStars: CFG.unlock_stars };
+  for (const it of s.items) { if (it.chances.band === "0") it.done = 0; else if (it.done == null) it.done = 0; it.next = S.nextOf(it.stuck, opt); delete it.undone; }
+  S.finish(s); S.store(pid, D); lastDone = s.id; show("result");
+});
+
+/* ---------- 复盘结果 ---------- */
+let lastDone = null;
+function drawResult() {
+  D = S.load(pid); const s = D.sessions.find((x) => x.id === lastDone) || [...D.sessions].reverse().find((x) => x.state === "done"); if (!s) return show("home");
+  const box = $("resList"); box.innerHTML = "";
+  for (const it of s.items) {
+    const c = CARD[it.page], b = document.createElement("div"); b.className = "box res";
+    const st = S.stage(D, it.page), ch = S.chances(it);
+    b.innerHTML = `<h3></h3><div class="st"></div>`;
+    b.querySelector("h3").textContent = pname(it.page);
+    if (st) { const g = document.createElement("span"); g.className = "stage"; g.textContent = t("stage" + st); b.querySelector("h3").appendChild(g); }
+    b.querySelector(".st").textContent = it.chances.band === "0" ? "" : t("times", { d: it.done || 0, c: fmtC(it) });
+    const add = (title, body, link, label) => {
+      const d = document.createElement("div"); d.className = "step"; const h = document.createElement("b"); h.textContent = title; d.appendChild(h);
+      if (body) { const p = document.createElement("p"); p.textContent = body; d.appendChild(p); }
+      if (link) { const a = document.createElement("a"); a.className = "btn"; a.href = link; a.textContent = label; if (!/^\.\.\//.test(link)) { a.target = "_blank"; a.rel = "noopener"; } d.appendChild(a); }
+      b.appendChild(d);
+    };
+    for (const k of it.next) {
+      if (k === "anim") add(t("nAnim"), "", animUrl(it.page), t("goAnim", { n: it.page }));
+      if (k === "book") add(t("nBook"), c.koujue, bookUrl(it.page), t("goBook", { n: it.page }));
+      if (k === "coach") add(t("nCoach"), c.drill);
+      if (k === "lv4" || k === "lv7") { const n = k === "lv4" ? 4 : 7; add(t(k === "lv4" ? "nLv4" : "nLv7"), "", "../#lv=" + n, t("goLv", { n })); }
+    }
+    if (!it.next.length) { const p = document.createElement("p"); p.className = ch === 0 ? "note" : "ok"; p.textContent = ch === 0 ? t("noChance") : t("none"); b.appendChild(p); }
+    box.appendChild(b);
+  }
+  const nx = S.lastUnlearned(D);
+  $("nextTime").textContent = nx.length ? t("nextTime") + nx.map(pname).join(" · ") : t("allGood");
+}
+$("resHome").addEventListener("click", () => show("home"));
+
+/* ---------- 备份 / 恢复（和闯关同一种文件） ---------- */
+$("btnBackup").addEventListener("click", async () => {
+  const b = S.backupAll(CFG.version), name = `qiulu_backup_${b.created.slice(0, 10).replace(/-/g, "")}.json`, text = JSON.stringify(b);
+  let DL = null; try { if (window.claude && claude.use) DL = await claude.use("downloads"); } catch (e) {}
+  if (DL) return DL.save({ filename: name, data: text }).then(() => toast(t("saved") + name), () => {});
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast(t("saved") + name); }
+  catch (e) { try { await navigator.clipboard.writeText(text); toast(t("copied")); } catch (x) {} }
+});
+$("fileRestore").addEventListener("change", async (e) => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  let b = null; try { b = JSON.parse(await f.text()); } catch (x) {}
+  const r = S.restoreAll(b); if (r.n < 0) return toast(t("notBackup"));
+  PL = S.players(); pid = PL.cur; D = S.load(pid); toast(t("restored", { n: r.n })); show("home");
+});
+
+show(S.current(D) ? "home" : "home");
+</script>
+</body>
+</html>
