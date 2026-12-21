@@ -10,8 +10,8 @@
   <url><loc>https://posecap.com/about/tos/fr/</loc></url>
   <url><loc>https://posecap.com/about/tos/zh/</loc></url>
   <url><loc>https://posecap.com/about/zh/</loc></url>
-  <url><loc>https://posecap.com/book/privacy/</loc></url>
-  <url><loc>https://posecap.com/book/terms/</loc></url>
+  <url><loc>https://posecap.com/book/faq/</loc></url>
+  <url><loc>https://posecap.com/book/faq/en/</loc></url>
   <url><loc>https://posecap.com/fr/</loc></url>
   <url><loc>https://posecap.com/methodology/en/</loc></url>
   <url><loc>https://posecap.com/methodology/fr/</loc></url>
@@ -47,6 +47,6 @@
   <url><loc>https://posecap.com/posecoach/zh/</loc></url>
   <url><loc>https://posecap.com/zh/</loc></url>
   <url><loc>https://posecap.com/zh/videos/</loc></url>
-  <url><loc>https://posecap.com/book/</loc></url>
+  <url><loc>https://posecap.com/book/v3/</loc></url>
   <url><loc>https://posecap.com/courtside/</loc></url>
 </urlset>
