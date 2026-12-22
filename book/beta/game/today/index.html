@@ -74,11 +74,32 @@ button:disabled{opacity:.45;cursor:default}
 .pg .no{flex:none;width:34px;height:34px;border-radius:50%;background:#eef1ec;display:grid;place-items:center;font-size:14px;font-weight:900}
 .pg .t{flex:1;min-width:0}
 .pg .t small{display:block;font-weight:600;font-size:12.5px;color:var(--muted)}
-.pg .tag{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fff1d6;color:#8a5a00}
+.pg .tag{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fff1d6;color:#8a5a00;white-space:nowrap}
+.pg .tag.did,.pg .tag.learned{background:#e2f3e8;color:#1f6b45}   /* 学会了 / 上次做到了：同一种绿（R-131 12-21 产品负责人裁「绿色按建议分两种字」） */
+.pg small .tag{display:none;margin-right:6px;padding:1px 7px;font-size:11px;vertical-align:1px}
+/* 每行右边的 ▶：点它只弹这一页动画，点这一行其他地方照旧选中 / 取消（R-131 12-21 产品负责人「每行右边放一个小 ▶ 按钮」）。
+   和这一行是兄弟按钮（按钮里不能套按钮），压在行的右端、隔一条细线 */
+.prow{position:relative}
+.prow .pg{width:100%;padding-right:64px}
+.pv{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #c9d6cd;background:#fff;color:var(--green);font-size:15px;justify-content:center}
+.pv:active{transform:translateY(-50%) scale(.95)}
+.pv::before{content:"";position:absolute;left:-9px;top:4px;bottom:4px;border-left:1px solid var(--line)}
+.pv.hot{background:var(--me);border-color:var(--me);color:#fff;box-shadow:0 2px 6px #f07a2a55}   /* 上次没学会：实心橙，先复习 */
+.pv.lock{color:var(--muted);border-color:var(--line)}
+@media (max-width:400px){.pg>.tag{display:none}.pg small .tag{display:inline-block}}   /* 窄屏状态标挪到球路名下面那行小字前面（按默认，未裁） */
+.am{position:fixed;inset:0;z-index:50;background:#0d1a14cc;display:flex;align-items:center;justify-content:center;padding:16px}
+.am[hidden]{display:none}
+.am .box{width:min(1000px,100%);height:min(720px,100%);display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden}
+.am .hd{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--line);font-weight:800;font-size:15px}
+.am .hd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.am .hd button{padding:8px 14px;border-radius:99px;font-size:15px}
+.am iframe{flex:1;width:100%;border:0;background:#fff}
+@media (max-width:600px){.am{padding:0}.am .box{height:100%;border-radius:0}}
 .pg[aria-pressed=true]{border-color:var(--me);background:#fff4ec}
 .pg[aria-pressed=true] .no{background:var(--me);color:#fff}
 .pg.lock{color:var(--muted)}
 .pg.lock .no::after{content:"🔒";font-size:11px;margin-left:1px}
+.fold{width:100%;min-height:46px;padding:8px 12px;font-size:14px;color:#1f6b45;background:transparent;border-style:dashed}   /* 已做到的（绿色两种）收成一行（R-131 12-21） */
 .sec{font-size:13px;font-weight:800;color:var(--muted);margin:12px 2px 2px}
 .bar{position:sticky;bottom:0;padding:10px 0 max(6px,env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
 .bar .cnt{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin-bottom:6px}
@@ -199,6 +220,7 @@ html[lang=en] .card .kj{font-size:25px}
     <button class="pri wide" id="resHome" data-t="home"></button>
   </section>
 </div>
+<div class="am" id="am" hidden role="dialog" aria-modal="true" aria-labelledby="amT"><div class="box"><div class="hd"><span id="amT"></span><button id="amX" data-t="close"></button></div><iframe id="amF" title="" allow="autoplay; fullscreen"></iframe></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>window.BOOKCODE_CONFIG = {"free_pages": [1, 2, 3, 4, 5, 6, 7], "front_matter_free": true, "free_levels": {"first": 1, "last": 3}, "storage_key": "xsp_bookcode_v1", "verify_url": "https://tactics-book-live-production.up.railway.app/book/verify", "buy_url": "/book/buy/", "buy_text": "没有？到 posecap.com 购买。", "have_text": "已有书码？在这里输入。", "term_text": "书码含 3 年网页版，从你第一次输入书码那天算起。", "pro_text": "", "term_pro_text": "", "device_limit": 5, "support_email": "contact@posecap.com", "provinces": [{"code": "AB", "name": "艾伯塔"}, {"code": "BC", "name": "不列颠哥伦比亚"}, {"code": "MB", "name": "曼尼托巴"}, {"code": "NB", "name": "新不伦瑞克"}, {"code": "NL", "name": "纽芬兰与拉布拉多"}, {"code": "NS", "name": "新斯科舍"}, {"code": "NT", "name": "西北地区"}, {"code": "NU", "name": "努纳武特"}, {"code": "ON", "name": "安大略"}, {"code": "PE", "name": "爱德华王子岛"}, {"code": "QC", "name": "魁北克"}, {"code": "SK", "name": "萨斯喀彻温"}, {"code": "YT", "name": "育空"}, {"code": "OUTSIDE", "name": "加拿大以外"}], "test_codes": [], "texts": {"title": "输入书码", "lead": "输一次，这台设备上的翻页版、动画和闯关都能用。", "placeholder": "例如 ABCD-EFGH-JKLM", "go": "解锁", "cancel": "取消", "ok": "已解锁，有效期到 {date}。", "invalid": "这个书码不对，请再核对一下。", "expired": "这个书码已在 {date} 到期。纸质书照样能看。", "device_limit": "这个书码已经用在 {n} 台设备上了，不能再加新的设备。", "devices": "一个书码最多用在 {n} 台设备上。按浏览器算：同一台手机上的两个浏览器算两台；清掉网站数据后再输入，会多占一台。", "reset": "设备用满了，写信给我们，可以帮你重置：{email}", "not_open": "输入书码的地方还没开放，开放以后就在这里输入。", "network": "连不上验码服务，请检查网络后再试。", "province_title": "选你所在的省份", "province_prompt": "第一次用这个书码要选一次省份，以后换设备不用再选。", "region_not_available": "这个书码目前只能在加拿大使用（魁北克除外）。纸质书照样能看。", "revoked": "这个书码已停用。", "rate_limited": "试错太多次了，请过一会儿再试。", "badge": "已解锁 · 有效期到 {date}"}, "texts_en": {"term_text": "Your book code includes 3 years of web access, starting from the day you first enter it.", "ok": "Unlocked, valid until {date}.", "badge": "Unlocked, valid until {date}"}};</script>
 <script>/* 书码软锁：共用的解锁小模块（R-120，产品负责人 2026-11-14「锁还没派人做：三句话定了才能开工；按建议」：先做软锁）。
@@ -523,13 +545,27 @@ html[lang=en] .card .kj{font-size:25px}
     const s = [...d.sessions].reverse().find((x) => x.state === "done"); if (!s) return [];
     return s.items.filter((it) => stage(d, it.page) < 3 && (it.stuck.length || chances(it) === 0 || (rate(it) ?? 0) < LEARN.rate)).map((it) => it.page);
   }
+  /* 每一页最近一次复盘的结果，给「选今天的球路」每行右边的状态标和排序用（R-131 12-21 产品负责人「每行右边按该球路上次复盘的结果显示状态」；
+     判法按默认，未裁；绿色分两种字产品负责人 12-21 裁「绿色按建议分两种字」）：
+     "again" = 那次卡在某处 / 0 次机会（没填也算）/ 做到不到 70%，和「上次没学会」同一条判法；
+     "learned" = 原来的学会口径（stage 3，连续 3 场达标），不动；
+     "did" = 只有上次达标（机会 ≥3、做到 ≥70%、没卡住）；
+     "" = 还没复盘过，或只有 1–2 次机会全做到（太少，说不准）。没复盘完的场次不算 */
+  function lastStatus(d, page) {
+    let it = null;
+    for (const s of d.sessions) if (s.state === "done") for (const x of s.items) if (x.page === Number(page)) it = x;
+    if (!it) return "";
+    if (it.stuck.length || !chances(it) || (rate(it) ?? 0) < LEARN.rate) return "again";
+    if (stage(d, page) === 3) return "learned";
+    return enoughChances(it) ? "did" : "";
+  }
   /* 第二批第 6 条：复盘里「没认出 / 选错 / 没跟上」的页，下次闯关优先出这些局面（最近一场为准） */
   function weakPages(d) {
     const s = [...d.sessions].reverse().find((x) => x.state === "done"); if (!s) return [];
     return s.items.filter((it) => it.stuck.some((k) => k !== "exec")).map((it) => it.page);
   }
 
-  window.PlayStore = { PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, weakPages, today };
+  window.PlayStore = { PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, lastStatus, weakPages, today };
 })();
 
 /* 备份 / 恢复（R-131）：和闯关「备份全部进度」同一种文件（qiulu-backup/1），今天打球页也能备份、恢复；闯关的 PDATA 加了 tactics_play_v1。
@@ -578,7 +614,9 @@ const T = {   // 英文 22 条按 pose-marketing f49e306 / c3a8540 / 51ceab5 复
   pickT: ["选今天的球路", "Pick today's patterns"], who: ["谁来记", "Who keeps track"],
   mSelf: ["自己记", "I'll track it"], mSelfS: ["打完自己复盘", "Review after playing"], mPar: ["家长记", "A parent tracks it"], mParS: ["场边点「做到 / 没做到」", "Tap Did it / Missed it courtside"],
   kid: ["小孩子模式：只选 1–2 条", "Young kids: pick only 1–2"], cancel: ["返回", "Back"], go: ["开始打球", "Let's play"],
-  free: ["基础篇 · 免费", "Basic · free"], more: ["更多球路 · 要书码", "More patterns · book code"], again: ["上次没学会", "Not learned yet"], learned: ["学会了", "Learned"],
+  free: ["基础篇 · 免费", "Basic · free"], more: ["更多球路 · 要书码", "More patterns · book code"], again: ["上次没学会", "Missed last time"], learned: ["学会了", "Learned"], didLast: ["上次做到了", "Done last time"],
+  foldShow: ["已做到的 {n} 条 · 展开", "{n} done · Show"], foldHide: ["已做到的 {n} 条 · 收起", "{n} done · Hide"], foldShowSel: ["已做到的 {n} 条 · 已选 {k} 条 · 展开", "{n} done · {k} picked · Show"],
+  pv: ["看第 {n} 页动画", "Watch the page {n} animation"], amT: ["第 {n} 页 · {t}", "Page {n} · {t}"], close: ["关闭 ✕", "Close ✕"],
   prev: ["‹ 上一条", "‹ Previous"], next: ["下一条 ›", "Next ›"], home: ["回首页", "Home"], say: ["🔊 念口诀", "🔊 Hear the rhyme"], anim: ["▶ 看动画", "▶ Watch"], book: ["📖 看书", "📖 Read"],
   did: ["✓ 做到", "✓ Did it"], miss: ["✗ 没做到", "✗ Missed it"], undo: ["↶ 撤销刚才那一下", "↶ Undo last tap"],
   revT: ["打后复盘", "After-play review"], revS: ["每条球路三个问题，凭印象选就行。", "Three questions per pattern. Your best guess is fine."], backCards: ["‹ 球路卡", "‹ Cards"], revDone: ["看下一步", "See next steps"],
@@ -662,29 +700,58 @@ $("btnDrop").addEventListener("click", () => {
 
 /* ---------- 选球路 ---------- */
 let pick = { mode: "self", pages: [] };
+let STAT = {}, RANK = {};   // 每页上次复盘的结果和排位：进这一页时定好，之后点选、取消、输书码都不重排，选中的行不跳（按默认，未裁）
+let unfold = {};   // 哪一段的「已做到的」展开着（键 0 基础篇 / 1 更多球路）；每次进这一页清空 = 都折着（按默认，未裁）
+const isGreen = (p) => STAT[p] === "did" || STAT[p] === "learned";
+const STAT_RANK = { again: 0, "": 1, did: 2, learned: 3 };   // 上次没学会 → 没打过（含 1–2 次机会的）→ 上次做到了 → 学会了；同一类按页码
 function drawPick() {
   D = S.load(pid);
+  STAT = {}; RANK = {}; unfold = {};
+  for (const c of CARDS[L]) { STAT[c.page] = S.lastStatus(D, c.page); RANK[c.page] = STAT_RANK[STAT[c.page]] * 100 + c.page; }
   const last = S.lastUnlearned(D).filter(open);
   const [a, b] = range();
   pick = { mode: pick.mode, pages: last.slice(0, b) };
   $("kid").checked = isKid();
   drawPickList();
 }
+function foldBtn(k, green) {
+  const b = document.createElement("button"), sel = green.filter((c) => pick.pages.includes(c.page)).length;   // 选了又折起来：写明已选几条，不让选中的行不见了
+  b.type = "button"; b.className = "fold"; b.dataset.sec = k; b.setAttribute("aria-expanded", String(!!unfold[k]));
+  b.textContent = t(unfold[k] ? "foldHide" : sel ? "foldShowSel" : "foldShow", { n: green.length, k: sel });
+  b.addEventListener("click", () => { unfold[k] = !unfold[k]; drawPickList(); document.querySelector(`#pages .fold[data-sec="${k}"]`).focus({ preventScroll: true }); });
+  return b;
+}
 function drawPickList() {
-  const [a, b] = range(), again = new Set(S.lastUnlearned(D));
+  const [a, b] = range();
   document.querySelectorAll("#modes button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === pick.mode)));
   $("pickH").textContent = t("pickH", { a, b });
   const box = $("pages"); box.innerHTML = "";
   let secFree = false, secMore = false;
-  for (const c of CARDS[L]) {
+  const list = [...CARDS[L].filter((c) => c.free), ...CARDS[L].filter((c) => !c.free)];   // 基础篇、更多球路两段照旧分开，各段里面排
+  const sec = (c) => (c.free ? 0 : 1);
+  list.sort((x, y) => sec(x) - sec(y) || (RANK[x.page] ?? x.page) - (RANK[y.page] ?? y.page));
+  const folded = {};   // 这一段的「已做到的」那一行画过没有；绿色排在段末，所以它正好在没做到的后面，展开的行接在它下面
+  for (const c of list) {
     if (c.free && !secFree) { secFree = true; const h = document.createElement("div"); h.className = "sec"; h.textContent = t("free"); box.appendChild(h); }
     if (!c.free && !secMore) { secMore = true; const h = document.createElement("div"); h.className = "sec"; h.textContent = t("more"); box.appendChild(h); }
-    const on = pick.pages.includes(c.page), lock = !open(c.page), st = S.stage(D, c.page);
+    if (isGreen(c.page)) {
+      const k = sec(c);
+      if (!folded[k]) { folded[k] = true; box.appendChild(foldBtn(k, list.filter((x) => sec(x) === k && isGreen(x.page)))); }
+      if (!unfold[k]) continue;
+    }
+    const on = pick.pages.includes(c.page), lock = !open(c.page), st = STAT[c.page] || "";
     const bt = document.createElement("button"); bt.className = "pg" + (lock ? " lock" : ""); bt.setAttribute("aria-pressed", String(on));
     bt.innerHTML = `<span class="no"></span><span class="t"><span class="tt"></span><small></small></span>`;
     bt.querySelector(".no").textContent = c.page; bt.querySelector(".tt").textContent = c.title; bt.querySelector("small").textContent = c.koujue;
-    const tag = again.has(c.page) ? t("again") : st === 3 ? t("learned") : "";
-    if (tag) { const g = document.createElement("span"); g.className = "tag"; g.textContent = tag; bt.appendChild(g); }
+    if (st) {   // 宽屏放行右边，窄屏放口诀前面（CSS 二选一显示）
+      const tag = t(st === "did" ? "didLast" : st), mk = () => { const g = document.createElement("span"); g.className = "tag " + st; g.textContent = tag; return g; };
+      bt.appendChild(mk()); bt.querySelector("small").prepend(mk());
+    }
+    const row = document.createElement("div"); row.className = "prow"; row.dataset.page = c.page; row.appendChild(bt);
+    const pv = document.createElement("button"); pv.type = "button"; pv.className = "pv" + (st === "again" ? " hot" : "") + (lock ? " lock" : "");
+    pv.textContent = lock ? "🔒" : "▶"; pv.setAttribute("aria-label", t("pv", { n: c.page }));
+    pv.addEventListener("click", () => { if (lock) BC().open({ reason: t("lockAsk", { n: c.page }) }); else playAnim(c); });
+    row.appendChild(pv);
     bt.addEventListener("click", () => {
       if (lock) { BC().open({ reason: t("lockAsk", { n: c.page }) }); return; }
       if (on) pick.pages = pick.pages.filter((x) => x !== c.page);
@@ -692,7 +759,7 @@ function drawPickList() {
       else { pick.pages.shift(); pick.pages.push(c.page); }
       drawPickList();
     });
-    box.appendChild(bt);
+    box.appendChild(row);
   }
   const n = pick.pages.length;
   $("pickCnt").textContent = t("pickN", { n, a, b }); $("pickGo").disabled = n < a || n > b;
@@ -705,6 +772,29 @@ $("pickGo").addEventListener("click", () => {
   D.sessions.push(S.newSession(pick.pages, pick.mode)); S.store(pid, D); ci = 0; show("cards");
 });
 BC().onChange && BC().onChange(() => { if (!$("pick").hidden) drawPickList(); });
+
+/* ---------- 选球路页的动画弹窗（R-131 12-21 产品负责人：「点开在选球路这页上弹出该球路的动画，关掉回来，已选的球路不丢」） ----------
+   嵌网页动画版的单页 anim/NN.html（和网页动画版自己的弹窗嵌的是同一个文件，地址同「看动画」链接：中文 badminton-v3、英文 badminton-v3-en）；
+   动画页的返回键在嵌入时 postMessage {anim:"close"}，这里接了关窗。只在和动画同一个站时弹（posecap.com 上）：
+   claude.ai 审查稿、本机文件嵌不了别的站的页面，改成新开窗口看动画（按默认，未裁）。锁住的页不走到这里（行上先弹书码框） */
+const animBase = () => new URL(EN ? CFG.anim_en : CFG.anim, location.href);
+const canEmbed = () => /^https?:$/.test(location.protocol) && animBase().origin === location.origin;
+function playAnim(c) {
+  if (!canEmbed()) { window.open(animUrl(c.page), "_blank", "noopener"); return; }
+  const f = $("amF"), n = String(c.page).padStart(2, "0");
+  $("amT").textContent = t("amT", { n: c.page, t: c.title }); f.title = $("amT").textContent;
+  f.src = new URL(`anim/${n}.html`, animBase()).href;
+  $("am").hidden = false; document.body.style.overflow = "hidden"; $("amX").focus();
+}
+function closeAnim() {
+  if ($("am").hidden) return;
+  const f = $("amF"); try { f.contentWindow.speechSynthesis && f.contentWindow.speechSynthesis.cancel(); } catch (e) {}
+  f.src = "about:blank"; $("am").hidden = true; document.body.style.overflow = "";
+}
+$("amX").addEventListener("click", closeAnim);
+$("am").addEventListener("click", (e) => { if (e.target === $("am")) closeAnim(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") closeAnim(); });
+addEventListener("message", (e) => { if (e.source === $("amF").contentWindow && e.data && e.data.anim === "close") closeAnim(); });
 
 /* ---------- 球路卡 ---------- */
 let ci = 0;
