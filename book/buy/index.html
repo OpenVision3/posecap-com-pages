@@ -117,6 +117,7 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
 @media (max-width: 350px) { .brand b { font-size: 1.2rem; } .brand svg { width: 40px; height: 25px; } }
 </style>
 <!-- @page-body -->
+<script src="/book/xsp-ch.js?v=84e9714a"></script>
 </head>
 <body>
 <div class="wrap" id="app" data-api-live="https://tactics-book-live-production.up.railway.app" data-preview="">
@@ -450,13 +451,18 @@ section h3 { font: 700 1.05rem var(--display); margin: 0 0 12px; }
     })();
   }
 
+  // 渠道码（R-132）：由全站共用脚本给（window.xspCh，posecap-web 部署时加进每一页）；没有脚本或出错 ⇒ none。后台会再校验一遍。
+  function channel() {
+    try { return String((typeof window.xspCh === "function" && window.xspCh()) || "none"); } catch (e) { return "none"; }
+  }
+
   function checkout(id, btn, err) {
     var t = T[lang];
     if (PREVIEW) { err.textContent = t.preview; err.hidden = false; return; }
     btn.setAttribute("data-label", btn.textContent); btn.disabled = true; btn.textContent = t.going; err.hidden = true;
     fetch(API + "/book/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ product: id, locale: lang })
+      body: JSON.stringify({ product: id, locale: lang, ch: channel() })
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) { if (!j.url) throw new Error("no url"); location.href = j.url; })
       .catch(function () { btn.disabled = false; btn.textContent = btn.getAttribute("data-label") || t.buy; err.textContent = t.fail; err.hidden = false; });
