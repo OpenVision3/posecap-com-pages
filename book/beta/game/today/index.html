@@ -76,8 +76,9 @@ button:disabled{opacity:.45;cursor:default}
 .pg .no{flex:none;width:34px;height:34px;border-radius:50%;background:#eef1ec;display:grid;place-items:center;font-size:14px;font-weight:900}
 .pg .t{flex:1;min-width:0}
 .pg .t small{display:block;font-weight:600;font-size:12.5px;color:var(--muted)}
-.pg .tag{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fff1d6;color:#8a5a00;white-space:nowrap}
-.pg .tag.did,.pg .tag.learned{background:#e2f3e8;color:#1f6b45}   /* 学会了 / 上次做到了：同一种绿（R-131 12-21 产品负责人裁「绿色按建议分两种字」） */
+.tag{flex:none;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fff1d6;color:#8a5a00;white-space:nowrap}
+.tag.none{background:#eceeea;color:#5a6660}
+.tag.did,.tag.learned{background:#e2f3e8;color:#1f6b45}   /* 学会了 / 上次做到了：同一种绿（R-131 12-21 产品负责人裁「绿色按建议分两种字」） */
 .pg small .tag{display:none;margin-right:6px;padding:1px 7px;font-size:11px;vertical-align:1px}
 /* 每行右边的 ▶：点它只弹这一页动画，点这一行其他地方照旧选中 / 取消（R-131 12-21 产品负责人「每行右边放一个小 ▶ 按钮」）。
    和这一行是兄弟按钮（按钮里不能套按钮），压在行的右端、隔一条细线 */
@@ -149,6 +150,27 @@ html[lang=en] .card .kj{font-size:25px}
 /* 首页底部（产品负责人 2026-12-21）：闯关独占一行；备份、恢复并排各一半，样式轻一点 */
 .foot{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px} .foot .btn{grid-column:1/-1}
 .foot button,.foot label{box-sizing:border-box;justify-content:center;width:100%;margin:0;font-size:14px;font-weight:600;min-height:44px;color:var(--muted);background:transparent;border-width:1px}
+/* 分级训练计划（R-131，产品负责人 2026-12-22） */
+.plan h2{margin:0;font-size:20px} .plan .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap} .plan .hd span{font-size:13px;font-weight:700;color:var(--muted)}
+.plan p{margin:6px 0 12px;font-size:14.5px;color:var(--muted)}
+.sum.gap{margin-bottom:12px}
+.plan ul{list-style:none;margin:8px 0 12px;padding:0}
+.li{display:flex;gap:8px;align-items:baseline;padding:5px 0;font-size:16px;font-weight:700;line-height:1.35}
+.li .x{flex:1;min-width:0} .li .r{flex:none;font-size:13px;font-weight:600;color:var(--muted)}
+.pt{flex:none;font-size:11.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:#e3edf9;color:#22598f;white-space:nowrap} .pt.plan{background:var(--green);color:#fff}
+.pg small .pt{margin-right:6px;padding:1px 7px;font-size:11px;vertical-align:1px}
+.links{display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;margin-top:6px} .links button,.txt{border:0;background:none;color:var(--green);font-size:14px;font-weight:700;min-height:44px;padding:8px 6px;text-decoration:underline;text-underline-offset:3px}
+.lv{display:flex;flex-direction:column;gap:8px} .lv button{flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px} .lv b{font-size:19px} .lv small{font-weight:600;font-size:14px;color:var(--muted)}
+.lv button[aria-pressed=true],.opt button[aria-pressed=true]{border-color:var(--me);background:#fff4ec}
+.help{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px} .help b{display:block;margin-bottom:10px;font-size:17px}
+.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .opt button{padding:10px 4px}
+.steps{font-size:13px;font-weight:800;color:var(--muted);margin:6px 0 0}
+.ck{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #b9c6bd;display:grid;place-items:center;font-size:15px;font-weight:900;color:transparent;background:#fff} .pg[aria-pressed=true] .ck{background:var(--me);border-color:var(--me);color:#fff}
+.sum{font-size:16px;font-weight:800;margin:0 0 4px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin:8px 0} .wk h3{margin:2px 0 4px;font-size:15px;color:var(--green)}
+.ss{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45} .ss .n{flex:none;width:26px;height:26px;border-radius:50%;background:#eef1ec;display:grid;place-items:center;font-size:13px;font-weight:900} .ss .x{flex:1;min-width:0}
+.ss .x div{font-weight:700} .ss .x small{color:var(--muted);font-size:13px;font-weight:600} .ss.done .n{background:var(--good);color:#fff} .ss.now{margin:0 -8px;padding:7px 8px;background:#fff4ec;border-radius:10px;border-top-color:transparent} .ss.now .n{background:var(--me);color:#fff}
+.tip{margin:0 0 12px;padding:8px 10px;border-radius:12px;background:#fff1d6;color:#6f4900;font-size:14.5px;font-weight:700}
 .filebtn{font:inherit;font-weight:800;border:2px solid var(--line);border-radius:14px;padding:9px 14px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center}
 </style>
 <script src="/book/beta/xsp-ch.js?v=9af67945"></script>
@@ -173,6 +195,7 @@ html[lang=en] .card .kj{font-size:25px}
       <div class="nav"><button id="btnCards" data-t="cards"></button><button class="pri" id="btnReview" data-t="toReview"></button></div>
       <button id="btnDrop" class="undo" data-t="drop"></button>
     </div>
+    <div id="planBox" class="box plan"></div>
     <button class="pri wide" id="btnStart" data-t="start"></button>
     <div id="histBox" hidden>
       <h2 data-t="hist"></h2>
@@ -184,6 +207,24 @@ html[lang=en] .card .kj{font-size:25px}
       <label class="filebtn"><span data-t="restore"></span><input type="file" id="fileRestore" accept=".json,application/json" hidden></label>
     </div>
     <p class="note" data-t="local"></p>
+  </section>
+
+  <!-- 排计划三步：选水平 → 勾已会 → 周数和次数 + 预览 -->
+  <section id="setup" hidden>
+    <p class="steps" id="suStep"></p>
+    <h1 id="suT" style="margin-top:0"></h1>
+    <p class="sub" id="suS"></p>
+    <div id="suBody"></div>
+    <div class="bar"><div class="cnt" id="suCnt"></div><div class="nav"><button id="suBack" data-t="cancel"></button><button class="pri" id="suGo"></button></div></div>
+  </section>
+
+  <!-- 计划总览 -->
+  <section id="planAll" hidden>
+    <h1 data-t="planT"></h1>
+    <p class="sub" id="paS"></p>
+    <div id="paBody"></div>
+    <div class="nav"><button id="paHome" data-t="home"></button><button id="paEdit" data-t="planEdit"></button></div>
+    <div class="links"><button id="paDrop"></button></div>
   </section>
 
   <!-- 选球路 -->
@@ -466,6 +507,7 @@ html[lang=en] .card .kj{font-size:25px}
          items: [ { page: 1–35, chances: { band: "0" | "1-2" | "3-5" | "5+" | null, n: 家长计数的准数或 null },
                     done: 整数或 null, stuck: ["see" 没认出局面 | "choose" 选错 | "exec" 打不好 | "follow" 下一拍没跟上],
                     next: ["anim" | "book" | "coach" | "lv4" | "lv7"], log: 家长计数的顺序（"y" 做到 / "n" 没做到，撤销用） } ] } ] }
+     另有 plan：分级训练计划的设置，格式见 game/play_plan.js；没有这个字段 = 没排过计划。
      最多存 MAX 场。下一步在复盘时按卡点推出来、存下来，以后规则改了，老记录不变。
    · 执行率（第二批「实战执行率」，读的时候现算，存的是原始回答）：机会 = 家长计数的准数；自己模式取档位中间值
      （1–2 算 1.5、3–5 算 4、5+ 算 6），不小于做到次数（按默认，未裁）。
@@ -552,7 +594,8 @@ html[lang=en] .card .kj{font-size:25px}
   }
   /* 每一页最近一次复盘的结果，给「选今天的球路」每行右边的状态标和排序用（R-131 12-21 产品负责人「每行右边按该球路上次复盘的结果显示状态」；
      判法按默认，未裁；绿色分两种字产品负责人 12-21 裁「绿色按建议分两种字」）：
-     "again" = 那次卡在某处 / 0 次机会（没填也算）/ 做到不到 70%，和「上次没学会」同一条判法；
+     "none" = 那次 0 次机会：灰色「没机会」，不算没学会（R-131 训练计划，产品负责人 12-22 裁）；
+     "again" = 那次卡在某处 / 机会没填 / 做到不到 70%；
      "learned" = 原来的学会口径（stage 3，连续 3 场达标），不动；
      "did" = 只有上次达标（机会 ≥3、做到 ≥70%、没卡住）；
      "" = 还没复盘过，或只有 1–2 次机会全做到（太少，说不准）。没复盘完的场次不算 */
@@ -560,10 +603,12 @@ html[lang=en] .card .kj{font-size:25px}
     let it = null;
     for (const s of d.sessions) if (s.state === "done") for (const x of s.items) if (x.page === Number(page)) it = x;
     if (!it) return "";
+    if (chances(it) === 0) return "none";
     if (it.stuck.length || !chances(it) || (rate(it) ?? 0) < LEARN.rate) return "again";
     if (stage(d, page) === 3) return "learned";
     return enoughChances(it) ? "did" : "";
   }
+  const noChanceTwice = (d, page) => { const h = history(d, page).slice(-2); return h.length === 2 && h.every((x) => chances(x.it) === 0); };   // 连着两场都没机会：提示请陪练喂这个局面
   /* 第二批第 6 条：复盘里「没认出 / 选错 / 没跟上」的页，下次闯关优先出这些局面（最近一场为准） */
   function weakPages(d) {
     const s = [...d.sessions].reverse().find((x) => x.state === "done"); if (!s) return [];
@@ -573,7 +618,7 @@ html[lang=en] .card .kj{font-size:25px}
   /* 闯关第 n 级打开了没有（和 game.html 的 progressOpen 同一条）：今天打球页决定「赛前预演」能不能点 */
   const levelOpen = (g, n, unlockStars) => n === 1 || n <= ((g && g.unlockTo) || 1) || (((g && g.stars) || {})[n - 1] || 0) >= unlockStars;
 
-  window.PlayStore = { levelOpen, PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, lastStatus, weakPages, today };
+  window.PlayStore = { levelOpen, PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, lastStatus, noChanceTwice, weakPages, today };
 })();
 
 /* 备份 / 恢复（R-131）：和闯关「备份全部进度」同一种文件（qiulu-backup/1），今天打球页也能备份、恢复；闯关的 PDATA 加了 tactics_play_v1。
@@ -589,6 +634,8 @@ html[lang=en] .card .kj{font-size:25px}
     const players = PL.list.map((p) => { const data = {}; for (const k of PDATA) data[k] = read(k, p.id); return { id: p.id, name: p.name, hand: p.hand || "R", sta: p.sta || "mid", opSta: p.opSta || null, data }; });
     return { format: "qiulu-backup/1", game_version: version || "", created: new Date().toISOString(), cur: PL.cur, players };
   }
+  /* 排计划之前的老备份里没有 plan：和「备份里没有的键不动」同一条，留着这台设备上的计划（R-131）。闯关页的恢复也用这个 */
+  const PLAY = S.PLAY_KEY, keepPlan = (v, plan) => (v && plan && !("plan" in v) ? { ...v, plan } : v);
   function restoreAll(b) {   // 返回恢复了几个玩家；-1 = 不是备份文件；full = 设备存储不够
     if (!b || b.format !== "qiulu-backup/1" || !Array.isArray(b.players)) return { n: -1 };
     const PL = S.players(); let n = 0, full = false;
@@ -596,19 +643,128 @@ html[lang=en] .card .kj{font-size:25px}
       if (!p || !p.id || !p.data) continue;
       const ex = PL.list.find((x) => x.id === p.id), hd = p.hand === "L" ? "L" : "R", sta = ["low", "mid", "high"].includes(p.sta) ? p.sta : "mid", opSta = ["low", "mid", "high"].includes(p.opSta) ? p.opSta : null;
       if (ex) Object.assign(ex, { name: p.name || ex.name, hand: hd, sta, opSta }); else PL.list.push({ id: p.id, name: p.name || p.id, hand: hd, sta, opSta });
-      for (const k of PDATA) if (k in p.data && !write(k, p.id, p.data[k])) full = true;
+      const plan = (read(PLAY, p.id) || {}).plan;
+      for (const k of PDATA) if (k in p.data && !write(k, p.id, k === PLAY ? keepPlan(p.data[k], plan) : p.data[k])) full = true;
       n++;
     }
     if (PL.list.some((x) => x.id === b.cur)) PL.cur = b.cur;
     S.savePlayers(PL);
     return { n, full };
   }
-  Object.assign(S, { PDATA, backupAll, restoreAll });
+  Object.assign(S, { PDATA, backupAll, restoreAll, keepPlan });
 })(window.PlayStore);
+
+/* 「今天打球」分级训练计划的排期（R-131，产品负责人 2026-12-22 裁）：纯计算，不碰页面和存储。
+   计划只存设置，每场练什么每次按「设置 + 复盘记录」从头重放一遍算出来：
+     tactics_play_v1.plan = { v: 1, level: "new" | "mid" | "high", weeks: 2–4, times: 1–3, known: [自己说会的页], round: 1 | 2 | 3,
+       from: 第一次排计划的时间（之后的场次才算「练过几场」）, start: 这次设置开始生效的时间, past: [改设置前已经算进计划的场次 id],
+       checked / spot: { 页: "ok" | "fail" }（抽查结果：改设置之前的 / 到现在为止的；重放只用 checked，spot 是存下来给闯关学习路线看的） }
+   · 只算复盘完的场；一场里一条计划的球路都没有，计划不往前走，记录照样影响后面的排法。
+   · 每组 2 条连练 2 场，换下的那条留在原位、下一场再出现；按场次走，不按日历。每周 3 次时第 3 次只复习。
+   · 练满 2 场进复习：学会了移出；「上次没学会」排前面；「上次做到了」「没机会」排后面；同一类先放最久没练的。
+   · 复习里「没学会」满 3 条停新课，最多连停一周，之后先加一组新的。
+   · 没新课可排：先复习；不够 2 条，新手加第 2 页，再没有就练最久没练的。
+   · 中级、高级一次只排一轮（产品负责人 2026-12-22 改裁）：第一轮 = 主表，新的练完就在那一周打完，周数跟着变短，不自动接第二轮；
+     点「接着学第二轮」才排 round 2；两轮都练过，点「接着复习」排 round 3（只复习，打满周数）。没写 round 的老计划当第一轮。
+     小孩子模式平时没有复习位，新的练完、周数还有剩时留一周复习再结束。
+   · 还没打的场按「都做到了」往下推，只用来预览；复习位到时看复盘结果定。 */
+(function () {
+  window.PlayPlan = function (S, C, PRE) {
+    const minShow = 2;
+    function calc(d, plan, opt) {
+      const L = C.levels[plan.level], kid = !!(opt && opt.kid), N = plan.weeks * plan.times, times = plan.times, past = plan.past || [], round = plan.round || 1, short = L.round2.length > 0 && round < 3;
+      const done = d.sessions.filter((s) => s.state === "done"), before = done.filter((s) => s.created < plan.start), after = done.filter((s) => s.created >= plan.start);
+      const rec = { sessions: before.slice() }, known = new Set(plan.known), spot = { ...(plan.checked || {}) }, failed = new Set(), cnt = {};
+      for (const p of Object.keys(spot)) if (spot[p] === "fail" && !known.has(+p)) failed.add(+p);
+      const count = (s, i) => { for (const it of s.items) if (it.chances.band != null) { const c = cnt[it.page] || (cnt[it.page] = { c: 0, last: -1 }); if (s.created >= plan.from) c.c++; c.last = i; } };
+      before.forEach(count);
+      const learned = (n) => S.stage(rec, n) === 3, status = (n) => S.lastStatus(rec, n);
+      const closed = (n) => failed.has(n) || ((cnt[n] || {}).c || 0) >= C.main_sessions;
+      const last = (n) => (cnt[n] ? cnt[n].last : -1);
+      const queue = () => [...new Set([...Object.keys(cnt).map(Number), ...failed])].filter((n) => closed(n) && !known.has(n) && !learned(n))
+        .sort((a, b) => (status(a) === "again" ? 0 : 1) - (status(b) === "again" ? 0 : 1) || last(a) - last(b) || a - b);
+      // 顺序：主表，第二轮点了才接在后面；没满足的「先学会」补到它前面（自己说会、学会了、练满 2 场都算满足）
+      const order = [], ok0 = (n) => known.has(n) || learned(n) || closed(n), skipped = (round > 1 ? L.round2 : L.main).filter((n) => known.has(n) || learned(n));
+      const put = (n) => { if (order.includes(n) || ok0(n)) return; for (const q of PRE[n] || []) put(q); order.push(n); };
+      [...L.main, ...(round > 1 ? L.round2 : [])].forEach(put);
+      const fresh = (list) => list.filter((n) => !ok0(n)), nextGroup = () => fresh(order).slice(0, C.group);
+      const reviewOnly = (s) => times === 3 && s % 3 === 2;
+      const left = (s) => { let k = 0; for (let i = s; i < N; i++) if (!reviewOnly(i)) k++; return k; };
+
+      let grp = [], stopLeft = 0, justStopped = false, first = !past.length && !Object.keys(plan.checked || {}).length;
+      const groups = [], rows = past.map((id, i) => ({ i, done: true, session: d.sessions.find((x) => x.id === id) || null, pages: [] }));
+      const active = () => grp.filter((n) => !closed(n) && !learned(n) && !known.has(n));
+      let spotPage = null;
+      if (L.review_slots && first) {   // 抽查：默认那一页没勾就换一条后面要用到的，再不行就第一条勾了的；有记录证明学会了的不用查
+        const can = [...known].filter((n) => !learned(n)), need = order.flatMap((n) => PRE[n] || []);
+        spotPage = can.includes(L.spot) ? L.spot : can.find((n) => need.includes(n)) || can[0] || null;
+      }
+      function decide(s) {   // 这一场是什么场：main 主练 / stop 停新课 / review 复习
+        if (reviewOnly(s)) return "review";
+        if (active().length) return "main";
+        if (stopLeft > 0) { stopLeft--; return "stop"; }
+        const g = nextGroup();
+        if (!g.length || left(s) < C.main_sessions) return "review";
+        if (kid && L.review_slots && s >= N - times && groups.length) return "review";   // 小孩子模式：复习集中到最后一周
+        if (!justStopped && queue().filter((n) => status(n) === "again").length >= C.stop_at) { justStopped = true; stopLeft = Math.min(2, times) - 1; return "stop"; }
+        justStopped = false; grp = g; groups.push(g); return "main";
+      }
+      function fill(kind) {   // [{page, tag: plan | review | spot}]
+        const slots = L.review_slots && !kid ? C.group + L.review_slots : C.group, out = [], has = (n) => out.some((x) => x.page === n);
+        const add = (list, tag, max) => { for (const n of list) if (out.length < max && !has(n)) out.push({ page: n, tag }); };
+        if (kind === "main") { add(active(), "plan", slots); if (spotPage && groups.length === 1 && known.has(spotPage)) add([spotPage], "spot", slots); }
+        add(queue(), "review", slots);
+        if (out.length < minShow && !nextGroup().length) add((L.extra || []).filter((n) => !known.has(n) && !learned(n) && !closed(n)), "plan", minShow);
+        if (out.length < minShow) add([...new Set([...Object.keys(cnt).map(Number), ...known])].filter((n) => known.has(n) || learned(n) || closed(n)).sort((a, b) => last(a) - last(b) || a - b), "review", minShow);
+        if (!out.length) add(nextGroup(), "plan", minShow);
+        return out;
+      }
+      function apply(s) {
+        rec.sessions.push(s); count(s, rec.sessions.length);
+        for (const it of s.items) if (known.has(it.page) && it.chances.band != null) {   // 自己说会的打了一场：没学会就取消；没机会不算
+          const st = status(it.page); if (st === "again") { known.delete(it.page); failed.add(it.page); spot[it.page] = "fail"; } else if (st !== "none" && it.page === spotPage) spot[it.page] = "ok";
+        }
+      }
+      let next = null, realGroups = 0, lastWeek = false;
+      const over = (s) => {   // 这一轮没有新的了：打完这一周就结束
+        if (!short || s % times || active().length || nextGroup().length) return false;
+        if (kid && L.review_slots && groups.length && !lastWeek) { lastWeek = true; return false; }
+        return true;
+      };
+      for (let s = past.length; s < N; s++) {
+        if (over(s)) break;
+        const kind = decide(s); let pages = fill(kind), hit = null;
+        while (after.length && !hit) { const x = after.shift(); if (x.items.some((it) => pages.some((p) => p.page === it.page))) hit = x; apply(x); if (!hit) pages = fill(kind); }
+        const row = { i: s, week: 0, turn: 0, kind, pages, done: !!hit, session: hit }; rows.push(row);
+        if (hit) continue;
+        if (!next) { next = row; realGroups = groups.length; row.state = { known: [...known], spot: { ...spot } }; }
+        apply({ id: "x" + s, state: "done", created: "9999", items: pages.map((p) => ({ page: p.page, chances: { band: "3-5", n: 3 }, done: 3, stuck: [] })) });
+      }
+      if (!next) after.splice(0).forEach(apply);   // 打完以后自己又练的也算数：还剩几条、哪些会了
+      const left1 = fresh(order).length, more = round > 1 ? 0 : fresh(L.round2).length;
+      rows.forEach((r) => { r.week = Math.floor(r.i / times) + 1; r.turn = (r.i % times) + 1; });
+      const st = next ? next.state : { known: [...known], spot };   // 往下推的不算数：自己说会、抽查只认真打过的
+      return { rows, next, total: rows.length, round, weeks: Math.ceil(rows.length / times), short: short && rows.length < N, left: left1, more, doneCount: rows.filter((r) => r.done).length, finished: !next, groups, skipped,
+        opened: realGroups, newPages: [...new Set(groups.flat())], known: st.known, spot: st.spot };
+    }
+    /* 改设置：已经算进计划的场次留着，从下一场按新设置重排；换了水平、换了一轮（或上一份打完了）从第 1 周开始 */
+    function make(d, set, old, now, opt) {
+      const t = now || new Date().toISOString(), p = { v: 1, level: set.level, round: set.round || 1, weeks: set.weeks, times: set.times, known: [...set.known].sort((a, b) => a - b), from: old ? old.from : t, start: t, past: [], checked: {}, spot: {} };
+      if (old && old.level === set.level) {
+        const c = calc(d, old, opt); p.checked = Object.fromEntries(Object.entries(c.spot).filter(([n, v]) => v === "ok" || !p.known.includes(+n)));
+        if (!c.finished && (old.round || 1) === p.round) p.past = c.rows.filter((r) => r.done && r.session).map((r) => r.session.id);
+      }
+      p.spot = { ...p.checked }; return p;
+    }
+    /* 排计划第二步默认勾哪些：这个水平的默认已会，去掉复盘里没学会、没机会的；同一水平改设置就用现在的 */
+    const defaults = (d, level) => C.levels[level].known.filter((n) => !["again", "none"].includes(S.lastStatus(d, n)));
+    return { calc, make, defaults };
+  };
+})();
 </script>
 <script>
 const CARDS = {"zh":[{"page":1,"pdf_page":10,"title":"高发球，先站稳","koujue":"发得高，发得远，他回来，我再拉。","koujue_lines":["发得高，发得远，","他回来，我再拉。"],"drill":"教练站在对面后场。我连续发 10 个高发球，数一数有几个落在底线那一块。再和教练对拉高远球，一来一回 10 拍不掉地。","free":true},{"page":2,"pdf_page":11,"title":"短发球，等他挑","koujue":"发得短，贴着网，他一挑，我就拉。","koujue_lines":["发得短，贴着网，","他一挑，我就拉。"],"drill":"教练在网对面挑球。我发 10 个短发球，要刚刚过网、不能高。发完马上退到后场回高远球，10 组不掉地。","free":true},{"page":3,"pdf_page":12,"title":"被杀了别慌，挑高球","koujue":"他杀球，我别慌，挑得高，挑得远。","koujue_lines":["他杀球，我别慌，","挑得高，挑得远。"],"drill":"教练在后场连续杀球，我在中场接杀挑高，每次挑完都回中。先 10 个不掉地，再挑战 20 个。","free":true},{"page":4,"pdf_page":13,"title":"挡一下，再挑高","koujue":"球太低，先挡网，他放网，我挑高。","koujue_lines":["球太低，先挡网，","他放网，我挑高。"],"drill":"教练在后场杀球，我在前场挡网；教练放网，我挑高。10 组不掉地。每组挡完上网一步，挑完回中。","free":true},{"page":5,"pdf_page":14,"title":"被动时，挑回平手","koujue":"被动了，先挑高，他拉我拉，又平手。","koujue_lines":["被动了，先挑高，","他拉我拉，又平手。"],"drill":"教练吊球，我在前场挑高；教练回高远球，我退到后场再打高远球。10 组，每拍打完都回中。","free":true},{"page":6,"pdf_page":15,"title":"后场对拉，比耐心","koujue":"拉得高，拉得深，你来我往比耐心。","koujue_lines":["拉得高，拉得深，","你来我往比耐心。"],"drill":"和同伴对拉高远球，球要落到对方后场最后一块。先 10 拍不掉地，再挑战 20 拍。每拍打完回中一步。","free":true},{"page":7,"pdf_page":16,"title":"网前对放，逼他挑","koujue":"放得轻，贴着网，谁先挑高谁吃亏。","koujue_lines":["放得轻，贴着网，","谁先挑高谁吃亏。"],"drill":"和同伴隔网对放，球过网后不能高过网一个拳头。先 6 拍不掉地，再挑战 10 拍。放完退半步、举拍。","free":true},{"page":8,"pdf_page":18,"title":"短发球，他推我抽","koujue":"发得短，他推后，我不挑，平着抽。","koujue_lines":["发得短，他推后，","我不挑，平着抽。"],"drill":"教练接我的短发球，推球到我中场；我平抽回去。10 组。整个过程拍子一直举在胸前。","free":false},{"page":9,"pdf_page":19,"title":"平抽快打，比手快","koujue":"球平平，拍举高，你抽我抽比手快。","koujue_lines":["球平平，拍举高，","你抽我抽比手快。"],"drill":"和同伴各站在自己的中场平抽，球不能高过头。先 10 拍不掉地，再挑战 20 拍。拍子不许掉到腰下面。","free":false},{"page":10,"pdf_page":20,"title":"拉一拍，吊一拍","koujue":"先拉深，再吊短，前后跑，他就乱。","koujue_lines":["先拉深，再吊短，","前后跑，他就乱。"],"drill":"教练喂高远球，我拉一拍、吊一拍交替打。吊球要在高点出手，动作要和拉球一模一样，让他猜不出来。10 组。","free":false},{"page":11,"pdf_page":21,"title":"吊一拍，挑到底线","koujue":"先吊网前，他放网，我一挑深，他跑后。","koujue_lines":["先吊网前，他放网，","我一挑深，他跑后。"],"drill":"教练在后场喂高球 → 我吊球 → 教练放网 → 我挑到底线。10 组。挑球要落到最后一块，不是中场。","free":false},{"page":12,"pdf_page":22,"title":"连拉三拍，再吊","koujue":"拉拉拉，吊一下，拉到他累，吊到他慢。","koujue_lines":["拉拉拉，吊一下，","拉到他累，吊到他慢。"],"drill":"教练喂高远球，我拉 3 拍、吊 1 拍，连做 8 组。拉球每拍都要落到底线，不许偷懒拉短。","free":false},{"page":13,"pdf_page":23,"title":"小吊球，大杀球","koujue":"先轻放，等他挑，球一高，就重杀。","koujue_lines":["先轻放，等他挑，","球一高，就重杀。"],"drill":"教练在后场喂高球 → 我吊网前 → 教练挑高 → 我杀球。先 10 组不计分，只看吊球有没有过网、杀球有没有打中。","free":false},{"page":14,"pdf_page":24,"title":"杀一拍不够，再杀一拍","koujue":"杀了挑，挑了杀，连着杀，他就慌。","koujue_lines":["杀了挑，挑了杀，","连着杀，他就慌。"],"drill":"教练在中场接杀、挑高，我连续杀 3 拍，每拍杀完回中。8 组。落点要变：左边、右边、他身上。","free":false},{"page":15,"pdf_page":25,"title":"挡网放网，逼他挑再杀","koujue":"先挡住，再放网，他一挑，我就翻身。","koujue_lines":["先挡住，再放网，","他一挑，我就翻身。"],"drill":"教练杀球 → 我挡网 → 教练放网 → 我放网 → 教练挑高 → 我杀球。整条链练 8 组，每一拍打完都动一步。","free":false},{"page":16,"pdf_page":26,"title":"杀完上网，扑！","koujue":"杀一拍，别停下，他一挡，冲上去扑。","koujue_lines":["杀一拍，别停下，","他一挡，冲上去扑。"],"drill":"教练在后场喂高球，我杀球后马上向前冲两步；教练挡网，我扑杀。10 组。嘴里念着顺序：杀 → 冲 → 扑。","free":false},{"page":17,"pdf_page":27,"title":"吊完上网，扑！","koujue":"轻轻吊，马上冲，他放网，我就扑。","koujue_lines":["轻轻吊，马上冲，","他放网，我就扑。"],"drill":"教练在后场喂高球 → 我吊球 → 立刻上网 → 教练放网 → 我扑。10 组。先练吊完上网的步伐，再练扑球。","free":false},{"page":18,"pdf_page":28,"title":"对放时，一冒高就扑","koujue":"放得紧，等他冒，一冒高，就扑掉。","koujue_lines":["放得紧，等他冒，","一冒高，就扑掉。"],"drill":"和同伴网前对放，谁的球冒高了，另一个就扑。10 组，轮流来。练到一冒高就能马上反应。","free":false},{"page":19,"pdf_page":30,"title":"四方球，赶着他跑","koujue":"四个角，轮着打，他跑不到，球就软。","koujue_lines":["四个角，轮着打，","他跑不到，球就软。"],"drill":"教练站在中场喂球，我按顺序打四个角：后左 → 后右 → 前右 → 后左。先慢速打准，8 组后再加快。每拍打完回中。","free":false},{"page":20,"pdf_page":31,"title":"同一个角，再来一次","koujue":"他刚回中，我不换角，再放一次同一个角。","koujue_lines":["他刚回中，我不换角，","再放一次同一个角。"],"drill":"教练网前放球，我连续两次放同一个角，第三次再换角。8 组。第二次要比第一次更贴网、更低。","free":false},{"page":21,"pdf_page":32,"title":"平高球突击","koujue":"拉着拉着，突然变平，他回软了，我就杀。","koujue_lines":["拉着拉着，突然变平，","他回软了，我就杀。"],"drill":"教练和我对拉高远球，我拉 2 拍后打 1 拍平高球，教练回短球，我杀。8 组。平高球要刚好过他的拍子。","free":false},{"page":22,"pdf_page":33,"title":"接杀挡斜线，再扑","koujue":"他杀直线，我挡斜线，他追不上，我上网扑。","koujue_lines":["他杀直线，我挡斜线，","他追不上，我上网扑。"],"drill":"教练从一边杀直线，我接杀挡斜线；教练跑过去放网，我跟上去扑。8 组。挡球要贴网，关键是拍面转一下。","free":false},{"page":23,"pdf_page":34,"title":"平抽时推后场，等弱球杀","koujue":"抽着抽着，推他身后，他回不好，我就杀。","koujue_lines":["抽着抽着，推他身后，","他回不好，我就杀。"],"drill":"教练和我平抽，我抽 2 拍后推 1 拍后场，教练回短球，我杀。8 组。推球要快要平，不能变成挑球。","free":false},{"page":24,"pdf_page":35,"title":"斜线杀，冲对角扑","koujue":"杀斜线，冲对角，他一挡，我就扑。","koujue_lines":["杀斜线，冲对角，","他一挡，我就扑。"],"drill":"教练喂高球，我杀斜线后冲向对角网前；教练挡网，我扑。8 组。杀斜线前要先转身对准那个角。","free":false},{"page":25,"pdf_page":36,"title":"截杀：不等球落，抢高点","koujue":"球还在高处，我就跳起来，早一步打，他来不及。","koujue_lines":["球还在高处，我就跳起来，","早一步打，他来不及。"],"drill":"教练从中场推球过我头顶，我在中场跳起来截杀。先 10 个不管落点，再 10 个杀到指定的一边。","free":false},{"page":26,"pdf_page":37,"title":"截吊：跳起来像杀，手一软","koujue":"跳起来像要杀，手一软，吊过去。","koujue_lines":["跳起来像要杀，","手一软，吊过去。"],"drill":"教练推球过头顶，我跳起来截击：3 个杀、1 个吊，顺序打乱。教练回球，我扑。8 组。吊球落点要贴网。","free":false},{"page":27,"pdf_page":38,"title":"假动作：让他先动错","koujue":"眼睛看那边，球打这边，他一动，就错了。","koujue_lines":["眼睛看那边，球打这边，","他一动，就错了。"],"drill":"教练在网前喂球，我每个球都先做勾对角的动作，再随机选：真勾 / 直线推 / 直线放。10 组。教练猜方向，猜错算我赢。","free":false},{"page":28,"pdf_page":40,"title":"他放网，我挑到底线","koujue":"他放网，我不硬放，挑高挑远，再回中。","koujue_lines":["他放网，我不硬放，","挑高挑远，再回中。"],"drill":"教练在网前接我的短发球并放网，我上网把球挑到底线那一块。10 组，每组挑完回中。","free":false},{"page":29,"pdf_page":41,"title":"发球抢攻：他挑后场，我先下压","koujue":"发短球，他一挑，我快退，先压下。","koujue_lines":["发短球，他一挑，","我快退，先压下。"],"drill":"教练接我的短发球就挑后场，我发完马上后退，杀 5 个、吊 5 个，交替。10 组。","free":false},{"page":30,"pdf_page":42,"title":"高发球被杀，先挡网","koujue":"高发后，他一杀，拍子低，轻轻挡。","koujue_lines":["高发后，他一杀，","拍子低，轻轻挡。"],"drill":"我发高远球，教练在后场接发直接杀，我在中间挡网。10 组，挡完回中。","free":false},{"page":31,"pdf_page":43,"title":"接短发，抢网前","koujue":"他发短，我上前，放得贴，他就挑。","koujue_lines":["他发短，我上前，","放得贴，他就挑。"],"drill":"教练连续发短球，我上网放网或推后场，10 个一组，数一数有几个逼得他挑高。","free":false},{"page":32,"pdf_page":44,"title":"短发逼他冒高，我推底线","koujue":"短发贴网他难受，放网一冒高，我平推到底。","koujue_lines":["短发贴网他难受，","放网一冒高，我平推到底。"],"drill":"教练接我的短发球，有时放得贴网、有时故意放高。放高的我上网平推到底线，贴网的我挑底线。10 组，每组推完回中。","free":false},{"page":33,"pdf_page":45,"title":"高发被吊，上网放网","koujue":"高发后，他一吊，早上网，轻轻放。","koujue_lines":["高发后，他一吊，","早上网，轻轻放。"],"drill":"我发高远球，教练在后场接发吊网前，我上网放网；放不好就挑到底线。10 组，每组打完回中。","free":false},{"page":34,"pdf_page":46,"title":"发平高逼他后退，我抢攻","koujue":"平高发得快又深，他退不到位，我就抢。","koujue_lines":["平高发得快又深，","他退不到位，我就抢。"],"drill":"教练站在中场接发。我发平高球压他底线，教练被逼后退回高远或吊，我第三拍杀或吊。10 组，每组发完马上回中。","free":false},{"page":35,"pdf_page":47,"title":"被推到后场，打被动高远","koujue":"退不到位别硬打，又高又深打回去。","koujue_lines":["退不到位别硬打，","又高又深打回去。"],"drill":"教练在网前往我后场推平快球，我退两步打被动高远，打完马上回中。10 个一组，数一数有几个落在他后场最后一块。","free":false}],"en":[{"page":1,"pdf_page":10,"title":"High serve, get set first","koujue":"Serve it high, serve it deep, when it comes back, clear it deep.","koujue_lines":["Serve it high, serve it deep,","when it comes back, clear it deep."],"drill":"The coach stands in the back court on the other side. Hit 10 high serves in a row and count how many land in the zone by the back line. Then rally clears with the coach: 10 shots back and forth without the shuttle touching the floor.","free":true},{"page":2,"pdf_page":11,"title":"Short serve, wait for the lift","koujue":"Serve it short, skim the net, when they lift, I clear it deep.","koujue_lines":["Serve it short, skim the net,","when they lift, I clear it deep."],"drill":"The coach lifts from across the net. Hit 10 short serves that just clear the net and stay low. After each serve, move straight back and clear: 10 sets without the shuttle touching the floor.","free":true},{"page":3,"pdf_page":12,"title":"Don't panic under a smash, lift it high","koujue":"They smash, I don't panic, lift it high and lift it deep.","koujue_lines":["They smash, I don't panic,","lift it high and lift it deep."],"drill":"The coach smashes again and again from the back court; I stand in midcourt and lift each smash, getting back to the middle after every lift. First reach 10 without the shuttle touching the floor, then try for 20.","free":true},{"page":4,"pdf_page":13,"title":"Block first, then lift","koujue":"Too low to hit? Block it first, they play it short, I lift it deep.","koujue_lines":["Too low to hit? Block it first,","they play it short, I lift it deep."],"drill":"The coach smashes from the back court; I block at the front. The coach plays a net shot; I lift. 10 sets without the shuttle touching the floor. After each block, step in toward the net; after each lift, get back to the middle.","free":true},{"page":5,"pdf_page":14,"title":"Under pressure, lift back to even","koujue":"Under pressure, lift it high, clear for clear, we're even again.","koujue_lines":["Under pressure, lift it high,","clear for clear, we're even again."],"drill":"The coach plays drops; I lift from the front. The coach clears; I move back and clear again. 10 sets, getting back to the middle after every shot.","free":true},{"page":6,"pdf_page":15,"title":"Clear rallies: who's more patient?","koujue":"Clear it high, clear it deep, back and forth, be patient.","koujue_lines":["Clear it high, clear it deep,","back and forth, be patient."],"drill":"Rally clears with a partner; the shuttle must land in the last zone of the back court. First reach 10 shots without it touching the floor, then try for 20. After each shot, take a step back to the middle.","free":true},{"page":7,"pdf_page":16,"title":"Net exchange: make them lift","koujue":"Play it soft and skim the net, whoever lifts first loses out.","koujue_lines":["Play it soft and skim the net,","whoever lifts first loses out."],"drill":"Play net shots with a partner across the net; once over, the shuttle can't rise more than a fist above the net. First reach 6 shots without it touching the floor, then try for 10. After each shot, step half a step back and raise the racket.","free":true},{"page":8,"pdf_page":18,"title":"Short serve: they push, I drive","koujue":"Serve short, they push fast, don't lift, drive it past.","koujue_lines":["Serve short, they push fast,","don't lift, drive it past."],"drill":"The coach returns my short serve with a push to my midcourt; I drive it back. 10 sets. Keep the racket up in front of your chest the whole time.","free":false},{"page":9,"pdf_page":19,"title":"Fast drives: quicker hands win","koujue":"Flat and fast, racket high, drive for drive, quick hands fly.","koujue_lines":["Flat and fast, racket high,","drive for drive, quick hands fly."],"drill":"Stand in your own midcourt with a partner and drive back and forth; the shuttle can't go above your heads. First reach 10 shots without it touching the floor, then try for 20. Never let the racket drop below your waist.","free":false},{"page":10,"pdf_page":20,"title":"Clear, then drop","koujue":"Clear it deep, then drop, front and back, nonstop.","koujue_lines":["Clear it deep, then drop,","front and back, nonstop."],"drill":"The coach feeds clears; I take turns hitting one clear and one drop. Play the drop at the highest point with exactly the same action as the clear, so they can't tell which is coming. 10 sets.","free":false},{"page":11,"pdf_page":21,"title":"Drop, then lift to the back line","koujue":"Drop, they play it tight, lift it deep, out of sight.","koujue_lines":["Drop, they play it tight,","lift it deep, out of sight."],"drill":"The coach feeds a high shuttle to my back court → I drop → the coach plays a net shot → I lift to the back line. 10 sets. The lift has to land in the last zone, not midcourt.","free":false},{"page":12,"pdf_page":22,"title":"Three clears, then a drop","koujue":"Clear, clear, clear, then drop, tire them out until they stop.","koujue_lines":["Clear, clear, clear, then drop,","tire them out until they stop."],"drill":"The coach feeds clears; I play 3 clears and 1 drop, 8 sets in a row. Every clear must land on the back line; no lazy short clears.","free":false},{"page":13,"pdf_page":23,"title":"Little drop, big smash","koujue":"Drop it soft and wait for the lift, when it's high, smash it swift.","koujue_lines":["Drop it soft and wait for the lift,","when it's high, smash it swift."],"drill":"The coach feeds a high shuttle to my back court → I drop to the net → the coach lifts → I smash. First do 10 sets without scoring; just check that the drop gets over and the smash connects.","free":false},{"page":14,"pdf_page":24,"title":"One smash isn't enough: smash again","koujue":"Smash, they lift, once more, keep smashing, then score.","koujue_lines":["Smash, they lift, once more,","keep smashing, then score."],"drill":"The coach returns smashes from midcourt with a lift; I smash 3 times in a row and get back to the middle after each one. 8 sets. Mix up where they land: left, right, at the body.","free":false},{"page":15,"pdf_page":25,"title":"Block and net, make them lift, then smash","koujue":"Block it first, then play it tight, when they lift, I turn the fight.","koujue_lines":["Block it first, then play it tight,","when they lift, I turn the fight."],"drill":"The coach smashes → I block → the coach plays a net shot → I play a net shot → the coach lifts → I smash. Practise the whole chain 8 times and move after every shot.","free":false},{"page":16,"pdf_page":26,"title":"Smash, rush the net, kill!","koujue":"Smash and don't stand still, they block, rush in, kill.","koujue_lines":["Smash and don't stand still,","they block, rush in, kill."],"drill":"The coach feeds a high shuttle to my back court; I smash, then take two quick steps forward. The coach blocks, and I kill it. 10 sets. Say the order out loud: smash → rush → kill.","free":false},{"page":17,"pdf_page":27,"title":"Drop, rush the net, kill!","koujue":"Drop, then rush in quick, it pops up: kill it slick.","koujue_lines":["Drop, then rush in quick,","it pops up: kill it slick."],"drill":"The coach feeds a high shuttle to my back court → I drop → I move straight in to the net → the coach plays a net shot → I kill. 10 sets. First practise the footwork from the drop to the net, then the kill.","free":false},{"page":18,"pdf_page":28,"title":"Net exchange: kill it as soon as it pops up","koujue":"Tight at the net, wait a bit, it pops up high, kill it.","koujue_lines":["Tight at the net, wait a bit,","it pops up high, kill it."],"drill":"Play a net exchange with a partner; whoever pops it up gets killed by the other. 10 sets, taking turns. Practise until you react the moment it pops up.","free":false},{"page":19,"pdf_page":30,"title":"Four corners: keep them running","koujue":"Four corners, one by one, they're too slow, it's done.","koujue_lines":["Four corners, one by one,","they're too slow, it's done."],"drill":"The coach feeds from midcourt; I hit the four corners in order: back left → back right → front right → back left. First go slowly and accurately, then speed up after 8 sets. Get back to the middle after every shot.","free":false},{"page":20,"pdf_page":31,"title":"Same corner, one more time","koujue":"They head back, I stay, same corner: no getaway.","koujue_lines":["They head back, I stay,","same corner: no getaway."],"drill":"The coach plays net shots; I play to the same corner twice in a row, then switch corners on the third. 8 sets. The second one has to be tighter and lower than the first.","free":false},{"page":21,"pdf_page":32,"title":"Attacking clear surprise","koujue":"Clear and clear, then flat, a soft reply, I smash that.","koujue_lines":["Clear and clear, then flat,","a soft reply, I smash that."],"drill":"The coach and I rally clears; after 2 clears I hit 1 attacking clear, the coach returns it short and I smash. 8 sets. The attacking clear should just clear their racket.","free":false},{"page":22,"pdf_page":33,"title":"Block the smash cross-court, then kill","koujue":"Smash straight? Block cross, I kill it: their loss.","koujue_lines":["Smash straight? Block cross,","I kill it: their loss."],"drill":"The coach smashes straight from one side; I return it with a cross-court block. The coach runs over and plays a net shot, and I follow in and kill. 8 sets. Keep the block tight to the net; the key is turning the racket face.","free":false},{"page":23,"pdf_page":34,"title":"Drive rally: push deep, smash the weak reply","koujue":"Drive, drive, push behind, weak reply? Smash is mine.","koujue_lines":["Drive, drive, push behind,","weak reply? Smash is mine."],"drill":"The coach and I drive back and forth; after 2 drives I push 1 to the back court, the coach returns it short and I smash. 8 sets. The push must be fast and flat; it mustn't turn into a lift.","free":false},{"page":24,"pdf_page":35,"title":"Cross-court smash, rush in and kill","koujue":"Smash cross, race across, a short block: their loss.","koujue_lines":["Smash cross, race across,","a short block: their loss."],"drill":"The coach feeds a high shuttle; I smash cross-court, then rush to the opposite front corner. The coach blocks, and I kill. 8 sets. Before a cross-court smash, turn to face that corner.","free":false},{"page":25,"pdf_page":36,"title":"Intercept smash: don't wait, take it high","koujue":"It's still up high, I jump up too, take it early, too quick for you.","koujue_lines":["It's still up high, I jump up too,","take it early, too quick for you."],"drill":"From midcourt, the coach pushes shuttles over my head; I jump in midcourt and intercept smash. First 10 without worrying where they land, then 10 to a chosen side.","free":false},{"page":26,"pdf_page":37,"title":"Intercept drop: jump like a smash, then soft hands","koujue":"Jump up like a smash, soft hand: a drop, a flash.","koujue_lines":["Jump up like a smash,","soft hand: a drop, a flash."],"drill":"The coach pushes shuttles over my head; I jump and intercept: 3 smashes and 1 drop, in random order. The coach returns it, and I kill. 8 sets. The drop must land tight to the net.","free":false},{"page":27,"pdf_page":38,"title":"Deception: make them move the wrong way","koujue":"Look there, hit here, they move wrong, it's clear.","koujue_lines":["Look there, hit here,","they move wrong, it's clear."],"drill":"The coach feeds at the net; for every shuttle I first show a cross-court net shot, then pick at random: a real cross-court, a straight push or a straight net shot. 10 sets. The coach guesses the direction; a wrong guess is a win for me.","free":false},{"page":28,"pdf_page":40,"title":"They play a net shot, I lift to the back line","koujue":"Their net shot's tight? Lift it deep, lift it high.","koujue_lines":["Their net shot's tight?","Lift it deep, lift it high."],"drill":"The coach returns my short serve with a net shot; I move in and lift to the last zone by the back line. 10 sets; get back to the middle after each lift.","free":false},{"page":29,"pdf_page":41,"title":"Serve and attack: they lift deep, I hit down first","koujue":"Serve it short, they lift, back I go, hit down swift.","koujue_lines":["Serve it short, they lift,","back I go, hit down swift."],"drill":"The coach returns my short serve with a lift to the back court; right after the serve I move back and alternate 5 smashes and 5 drops. 10 sets.","free":false},{"page":30,"pdf_page":42,"title":"High serve gets smashed? Block it first","koujue":"They smash my high serve, racket low, block with nerve.","koujue_lines":["They smash my high serve,","racket low, block with nerve."],"drill":"I serve high; the coach smashes the serve from the back court and I block from the middle. 10 sets; get back to the middle after each block.","free":false},{"page":31,"pdf_page":43,"title":"Return the short serve: take the net","koujue":"Short serve? Step in near, tight reply, the lift's here.","koujue_lines":["Short serve? Step in near,","tight reply, the lift's here."],"drill":"The coach plays short serve after short serve; I move in and play a net shot or push to the back court. Sets of 10: count how many force the coach to lift.","free":false},{"page":32,"pdf_page":44,"title":"Short serve makes them lift high, I push deep","koujue":"Tight serve, it pops high, flat, deep push: bye-bye!","koujue_lines":["Tight serve, it pops high,","flat, deep push: bye-bye!"],"drill":"The coach returns my short serve, sometimes with a tight net shot, sometimes deliberately high. The high ones I push flat to the back line; the tight ones I lift to the back line. 10 sets; get back to the middle after each one.","free":false},{"page":33,"pdf_page":45,"title":"High serve, they drop: get in and play a net shot","koujue":"High serve, they drop, get in early, soft net shot.","koujue_lines":["High serve, they drop,","get in early, soft net shot."],"drill":"I serve high; the coach returns it from the back court with a drop to the net, and I move in and play a net shot; if it's not good, I lift to the back line. 10 sets; get back to the middle after each one.","free":false},{"page":34,"pdf_page":46,"title":"Flick serve pushes them back, then I attack","koujue":"Flick serve, flat and deep, they're late: I attack, I leap.","koujue_lines":["Flick serve, flat and deep,","they're late: I attack, I leap."],"drill":"The coach returns serve from midcourt. I flick serve to their back line; the coach is forced back and returns a clear or a drop, and I smash or drop with the third shot. 10 sets; get back to the middle right after each serve.","free":false},{"page":35,"pdf_page":47,"title":"Pushed to the back court: defensive clear","koujue":"Can't get there? Don't force, high and deep, stay the course.","koujue_lines":["Can't get there? Don't force,","high and deep, stay the course."],"drill":"From the net, the coach pushes fast, flat shuttles to my back court; I take two steps back, hit a defensive clear and get straight back to the middle. Sets of 10: count how many land in the last zone of their back court.","free":false}]};   // {zh: [...35 页], en: [...]}，tactics-book 交的页名、口诀、练习方法（R-131）
-const CFG = {"entry":"../../v3/","anim":"../../badminton-v3/","anim_en":"../../badminton-v3-en/","flip":"../../badminton-v3-flip/","flip_en":"../../badminton-v3-flip-en/","rehearse":{"1":1,"3":1,"4":1,"5":1,"6":1,"7":1,"10":1,"2":2,"8":2,"9":2,"11":2,"12":3,"15":3,"18":3,"23":3,"28":3,"13":4,"14":4,"16":4,"30":4,"31":4,"33":4,"35":4,"19":5,"20":5,"17":6,"29":6},"unlock_stars":2,"version":"v108"};
+const CFG = {"entry":"../../v3/","anim":"../../badminton-v3/","anim_en":"../../badminton-v3-en/","flip":"../../badminton-v3-flip/","flip_en":"../../badminton-v3-flip-en/","rehearse":{"1":1,"3":1,"4":1,"5":1,"6":1,"7":1,"10":1,"2":2,"8":2,"9":2,"11":2,"12":3,"15":3,"18":3,"23":3,"28":3,"13":4,"14":4,"16":4,"30":4,"31":4,"33":4,"35":4,"19":5,"20":5,"17":6,"29":6},"plan":{"weeks":[2,3,4],"times":[1,2,3],"default":{"weeks":4,"times":2},"main_sessions":2,"group":2,"stop_at":3,"levels":{"new":{"known":[],"main":[1,6,3,4,5,7],"round2":[],"extra":[2],"review_slots":0,"spot":null},"mid":{"known":[1,3,4,5,6,7],"main":[2,31,9,10,11,14,13,16],"round2":[30,17,18,12,15,8,33,28,29,35],"extra":[],"review_slots":1,"spot":6},"high":{"known":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,28,30,31,33,35],"main":[32,34,19,20,24,26,22,27],"round2":[29,21,23,25],"extra":[],"review_slots":1,"spot":16}},"stages":{"open":[1,2,31,30,33,28,8,29,32,34],"defend":[3,4,5,35],"rally":[6,7,9],"move":[10,11,12,19,20],"finish":[14,13,16,17,18,24,25,26],"turn":[15,22,21,23,27]}},"pre":{"6":[1],"8":[9],"10":[6],"11":[10],"12":[10],"13":[10,14],"15":[4,7],"18":[7],"19":[11],"22":[4],"23":[9],"24":[16],"30":[1],"33":[1]},"unlock_stars":2,"version":"v110"};
 const EN = window.XSP_LANG === "en", L = EN ? "en" : "zh", S = window.PlayStore;
 const $ = (id) => document.getElementById(id);
 const T = {   // 英文 22 条按 pose-marketing f49e306 / c3a8540 / 51ceab5 复核改（kid 照原文）（R-131 12-21，经 Coordinator 转：用词跟英文书附录 3、4 走；闯关叫 Shot-pattern challenge，第 7 级是 split step，51ceab5 收回 first step）
@@ -646,6 +802,42 @@ const T = {   // 英文 22 条按 pose-marketing f49e306 / c3a8540 / 51ceab5 复
   pickN: ["已选 {n} 条（{a}–{b} 条）", "{n} picked ({a}–{b})"], pickH: ["选 {a}–{b} 条", "Pick {a}–{b}"], lockAsk: ["第 {n} 页要书码：输入书码，35 页都能选。", "Page {n} needs a book code. Enter it to unlock all 35 pages."],
   review_need: ["还有 {n} 条没选机会次数", "{n} pattern(s) still need a chance count"],
   page: ["第 {n} 页", "Page {n}"], times: ["做到 {d} / 机会 {c}", "Done {d} / Chances {c}"], parentCount: ["家长记了：机会 {c} 次、做到 {d} 次", "Parent tally: {c} chances, {d} done"],
+  /* 分级训练计划（R-131，产品负责人 12-22）；英文 pose-marketing 12-22 复核过（9090ff3） */
+  planNew: ["排一个 2–4 周计划", "Make a 2–4 week plan"], planNewS: ["选水平、勾掉已会的，每次打球练哪 2–3 条就排好了。", "Pick a level and tick what you already know. The plan picks 2–3 patterns for every session."], planNewB: ["开始排计划", "Make my plan"],
+  planT: ["训练计划", "Training plan"], wkTurn: ["第 {w} 周 · 第 {t} 次", "Week {w} · Session {t}"], ofN: ["第 {i} / {n} 场", "Session {i} of {n}"],
+  planGo: ["照这个练", "Go with this plan"], planSee: ["看全部计划", "See the full plan"], planEdit: ["调整计划", "Change the plan"], startOwn: ["自己挑今天的球路", "Pick my own patterns"],
+  tagPlan: ["计划", "Plan"], tagReview: ["复习", "Review"], tagSpot: ["抽查", "Spot check"], none0: ["没机会", "No chance last time"],
+  lvNew: ["新手", "Beginner"], lvMid: ["中级", "Intermediate"], lvHigh: ["高级", "Advanced"],
+  lvNewS: ["刚开始打比赛，常被压着丢分。每场 2 条，全部免费", "New to matches and often loses points under pressure. 2 patterns a session, all free"],
+  lvMidS: ["常打 B 组，被压时能挑回去。每场 3 条", "Plays in B-level events and can lift out of trouble. 3 patterns a session"],
+  lvHighS: ["打 A 组，或已经有排名。每场 3 条", "Plays in A-level events or has a ranking. 3 patterns a session"],
+  help: ["拿不准？帮我选", "Not sure? Help me choose"], yes: ["能", "Yes"], no: ["还不能", "Not yet"], yes3: ["会", "Yes"], no3: ["还不会", "Not yet"],
+  h1: ["发高球，能发到对方后场吗？", "Can you hit a high serve to the back of their court?"], h2: ["对方杀球时，多数能挑回后场吗？", "When they smash, can you lift most of them to the back court?"],
+  h3: ["常打 B 组以上，自己会拉吊、会杀完上网吗？", "Do you often play in B-level events or above, move them with clears and drops, and rush the net after a smash?"], helpGot: ["建议选「{l}」", "We suggest {l}"],
+  su: ["第 {n} 步，共 3 步", "Step {n} of 3"], su1: ["选水平", "Pick a level"], su1S: ["只决定先练哪几条，和闯关的级数没关系。", "This only sets which patterns come first. It isn't linked to challenge levels."],
+  su2: ["勾已经会的", "Tick what you already know"], su2S: ["勾了就不排进计划。拿不准就别勾。", "Ticked patterns stay out of the plan. If you're not sure, leave it unticked."], su2N: ["勾了 {n} 条", "{n} ticked"],
+  su3: ["练几周、每周几次", "How many weeks, how often"], weeks: ["练几周", "Weeks"], weekN: ["{n} 周", "{n} weeks"], perWk: ["每周打几次球", "Sessions a week"], timeN: ["{n} 次", "{n}"],
+  nextStep: ["下一步", "Next"], back1: ["上一步", "Back"], planOn: ["开始", "Start"], planSave: ["保存，从下一场重排", "Save and replan from next session"],
+  sum: ["一共 {n} 场，能练到 {g} 组、{p} 条新球路", "{n} sessions, {p} new patterns in {g} groups"], sum0: ["一共 {n} 场，都是复习", "{n} sessions, all review"], skipN: ["已经会的跳过了 {n} 条。", "Skipped {n} you already know."],
+  byTurn: ["按场次走：漏打一次就顺延，不会过期。每条练 2 场再换。复盘以后，后面的会跟着变。", "The plan goes by sessions, not dates, so a missed day just moves it back. Each pattern gets 2 sessions. Later sessions change with your reviews."],
+  week: ["第 {w} 周", "Week {w}"], later: ["复习：到时看复盘结果定", "Review: picked from your results"], laterPlus: ["+ 1 条复习", "+ 1 review"], doneTurn: ["打完了", "Done"],
+  needCode: ["{l}计划里的球路要书码。", "The patterns in the {l} plan need a book code."], needCodeAsk: ["输入书码，{l}计划就能开始，35 页都能选。", "Enter your book code to start the {l} plan. It unlocks all 35 pages."], useNew: ["先用新手计划", "Use the Beginner plan"],
+  stOpen: ["开局：发球、接发", "Opening: serve and return"], stDefend: ["防守：先活下来", "Defence: stay in the rally"], stRally: ["相持：拉开、抢快", "Even rallies: open the court, play fast"], stMove: ["拉吊：让他跑", "Clears and drops: make them run"], stFinish: ["杀、吊、扑得分", "Smash, drop and kill to win the point"], stTurn: ["翻身和突击", "Turn it around and surprise attacks"],
+  practised: ["练过的球路", "Patterns you've practised"], pracN: ["{n} 场", "Sessions: {n}"], prog: ["打完 {i} / {n} 场 · 练到 {p} 条 · 学会了 {l} 条", "{i} of {n} sessions · {p} patterns practised · {l} learned"],
+  planOver: ["计划打完了！", "Plan finished!"], planOverS: ["{n} 场练到 {p} 条，学会了 {l} 条。没学会的，下一轮先复习。", "{n} sessions, {p} patterns practised, {l} learned. The next plan starts by reviewing the rest."],
+  planOverNew: ["基础篇练完了，下一轮是中级篇，要书码。没有书码，也能接着复习基础篇。", "That's the Basic section done. Next is Intermediate, which needs a book code. Without one, you can keep reviewing Basic."],
+  enterCode: ["🔑 输入书码", "🔑 Enter book code"], again1: ["再排一轮", "Make the next plan"], keepNew: ["接着复习基础篇", "Keep reviewing Basic"],
+  /* 一次只排一轮（产品负责人 12-22 改裁）；英文 pose-marketing 12-22 复核过（3c3caf3） */
+  rnd2: ["第二轮", "Round 2"], goR2: ["接着学第二轮", "Start round 2"], goHigh: ["排高级计划", "Make an Advanced plan"], keepRev: ["接着复习", "Keep reviewing"],
+  shortN: ["新的 {w} 周就练完，计划不用打满 {n} 周。", "Everything new is covered by week {w}, so the plan doesn't need all {n} weeks."],
+  leftN: ["这一轮还有 {n} 条没练到，再排一轮就接着练。", "This round still has {n} left to practise. Your next plan picks up from there."],
+  r1Done: ["第一轮都练过了。第二轮有 {n} 条新的，想学再点。", "You've been through round 1. Round 2 has {n} new to learn when you're ready."],
+  allDone: ["{l}的两轮都练过了。", "You've been through both rounds of the {l} plan."],
+  r1None: ["{l}第一轮的球路，你都会了或者练过了，没有新的要排。", "You already know or have practised every round 1 pattern in the {l} plan, so there's nothing new to schedule."],
+  planDrop: ["不用计划了", "Stop using the plan"], planDropAsk: ["再点一次就去掉计划，打球记录还在", "Tap again to remove the plan. Your session records stay."],
+  planNext: ["下一场（第 {w} 周 · 第 {t} 次）：", "Next time (Week {w} · Session {t}): "], revWord: ["复习", "review "], spotFail: ["第 {n} 页抽查没过：先不算已会，排进复习。", "Page {n} didn't pass the spot check, so it's not counted as known yet and goes into review."],
+  noTwice: ["连着两场都没碰到。请陪练按下面的方法喂这个局面，或者去闯关里练。", "It hasn't come up for two sessions. Ask a partner to feed it using the drill below, or practise it in the challenge."], goPlay: ["🎮 去闯关练", "🎮 Practise in the challenge"],
+  lastTip: ["上次没学会，先{x}", "Didn't learn it last time. First, {x}"], tAnim: ["看动画", "watch the animation"], tBook: ["看书、记口诀", "read the page and learn the rhyme"], tCoach: ["跟教练练这一招", "practise the shot with your coach"], tLv4: ["去闯关第 4 级练回中", "practise getting back to the middle in challenge level 4"], tLv7: ["去闯关第 7 级练启动", "practise the split step in challenge level 7"],
   noVoice: ["这个浏览器不能朗读", "This browser can't read aloud"],
 };
 const t = (k, v) => { let s = (T[k] || [k, k])[EN ? 1 : 0]; if (v) for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(b); return s; };
@@ -676,11 +868,147 @@ const isKid = () => (D.kid == null ? kidDefault() : !!D.kid);
 const range = () => (isKid() ? [1, 2] : [2, 3]);
 
 function show(id) {
-  for (const s of ["home", "pick", "cards", "review", "result"]) $(s).hidden = s !== id;
+  for (const s of ["home", "setup", "planAll", "pick", "cards", "review", "result"]) $(s).hidden = s !== id;
   window.scrollTo(0, 0);
-  ({ home: drawHome, pick: drawPick, cards: drawCards, review: drawReview, result: drawResult })[id]();
+  ({ home: drawHome, setup: drawSetup, planAll: drawPlanAll, pick: drawPick, cards: drawCards, review: drawReview, result: drawResult })[id]();
 }
 const pname = (n) => `${n}. ${CARD[n].title}`;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const btn = (cls, text, fn) => { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; };
+
+/* ---------- 分级训练计划（R-131，产品负责人 2026-12-22 裁；表在 game/plan.yaml，排期在 game/play_plan.js） ---------- */
+const PP = window.PlayPlan(S, CFG.plan, CFG.pre), PC = CFG.plan;
+const LVN = { new: "lvNew", mid: "lvMid", high: "lvHigh" }, TAG = { plan: "tagPlan", review: "tagReview", spot: "tagSpot" };
+const planNow = () => (D.plan && PC.levels[D.plan.level] ? PP.calc(D, D.plan, { kid: isKid() }) : null);
+const locks = (pages) => pages.some((n) => !open(n));
+const lvName = () => t(LVN[D.plan.level]) + (D.plan.round === 2 ? " · " + t("rnd2") : "");
+function planCount(c) {   // 这份计划练到几条、其中学会几条（只数算进计划的场次，不把上一轮的加进来）
+  const p = [...new Set(c.rows.flatMap((r) => (r.session ? r.session.items.map((it) => it.page) : [])))]; return { p: p.length, l: p.filter((n) => S.stage(D, n) === 3).length };
+}
+function nextRound(round) {   // 接着学第二轮 / 接着复习：水平、周数、次数、已会都照现在的，直接排好
+  D = S.load(pid); const p = D.plan, o = { kid: isKid() }; D.plan = PP.make(D, { level: p.level, weeks: p.weeks, times: p.times, known: planNow().known, round }, p, null, o); S.store(pid, D); show("home"); window.scrollTo(0, 0);
+}
+function practised() {   // 排计划以来练过的页 → 场数，按最近练的在前
+  const m = new Map(); for (const s of D.sessions) if (s.state === "done" && s.created >= D.plan.from) for (const it of s.items) { const k = (m.get(it.page) || 0) + 1; m.delete(it.page); m.set(it.page, k); }
+  const a = [...m.keys()].reverse(); a.count = m; return a;
+}
+function pageLi(x) {
+  const li = el("li", "li"); li.append(el("span", "pt " + x.tag, t(TAG[x.tag])), el("span", "x", pname(x.page))); if (!open(x.page)) li.append(el("span", "r", "🔒")); return li;
+}
+function startPlan(c) {   // 照这个练：直接进本场卡，谁来记照上一场
+  const pages = c.next.pages.map((x) => x.page), lock = pages.find((n) => !open(n));
+  if (lock) return askCode(D.plan.level);
+  const last = [...D.sessions].reverse().find((s) => s.state === "done");
+  D = S.load(pid); D.sessions = D.sessions.filter((s) => s.state === "done"); D.sessions.push(S.newSession(pages, last ? last.mode : "self")); S.store(pid, D); ci = 0; show("cards");
+}
+const askCode = (l) => BC().open({ reason: t("needCodeAsk", { l: t(LVN[l]) }) });
+function drawPlanBox() {
+  const box = $("planBox"), c = planNow(); box.innerHTML = ""; box.hidden = !!S.current(D);
+  $("btnStart").classList.toggle("pri", !D.plan); $("btnStart").textContent = t(D.plan ? "startOwn" : "start");
+  if (!c) { box.append(el("h2", "", t("planNew")), el("p", "", t("planNewS")), btn("wide", t("planNewB"), () => openSetup())); return; }
+  const hd = el("div", "hd"); box.append(hd);
+  if (c.finished) {   // 打完了：新手打完、没书码，在这里提一次书码（方案第 5 节）
+    const codeAsk = D.plan.level === "new" && locks(PC.levels.mid.main);
+    hd.append(el("h2", "", t("planOver"))); box.append(el("p", "", t("planOverS", { n: c.total, ...planCount(c) })));
+    if (codeAsk) { box.append(el("p", "", t("planOverNew")), btn("pri wide", t("enterCode"), () => askCode("mid"))); }
+    else if (D.plan.level === "new") box.append(btn("pri wide", t("again1"), () => openSetup("mid")));
+    else if (c.left) box.append(el("p", "", t("leftN", { n: c.left })), btn("pri wide", t("again1"), () => openSetup()));
+    else if (c.more) box.append(el("p", "", t("r1Done", { n: c.more })), btn("pri wide", t("goR2"), () => nextRound(2)));
+    else { box.append(el("p", "", t("allDone", { l: t(LVN[D.plan.level]) })), D.plan.level === "mid" ? btn("pri wide", t("goHigh"), () => openSetup("high")) : btn("pri wide", t("keepRev"), () => nextRound(3))); }
+    const l = el("div", "links"); if (D.plan.level === "mid" && !c.left && !c.more) l.append(btn("", t("keepRev"), () => nextRound(3))); if (codeAsk) l.append(btn("", t("keepNew"), () => openSetup("new"))); l.append(btn("", t("planSee"), () => show("planAll"))); box.append(l); return;
+  }
+  hd.append(el("h2", "", t("wkTurn", { w: c.next.week, t: c.next.turn })), el("span", "", `${lvName()} · ${t("ofN", { i: c.next.i + 1, n: c.total })}`));
+  const ul = el("ul"); c.next.pages.forEach((x) => ul.append(pageLi(x))); box.append(ul, btn("pri wide", t("planGo"), () => startPlan(c)));
+  const l = el("div", "links"); l.append(btn("", t("planSee"), () => show("planAll")), btn("", t("planEdit"), () => openSetup())); box.append(l);
+}
+
+/* 按周列出：打完的写结果，下一场高亮；往后的复习位要看复盘结果，不先写死 */
+function weeksList(c) {
+  const box = el("div"); let wk = null, w = 0;
+  for (const r of c.rows) {
+    if (r.week !== w) { w = r.week; wk = el("div", "wk"); wk.append(el("h3", "", t("week", { w }))); box.append(wk); }
+    const row = el("div", "ss" + (r.done ? " done" : r === c.next ? " now" : "")), x = el("div", "x"); row.append(el("span", "n", r.done ? "✓" : r.turn), x); wk.append(row);
+    if (r.done) { const s = r.session; x.append(el("div", "", s ? s.items.map((it) => pname(it.page)).join(" · ") : t("doneTurn"))); if (s) x.append(el("small", "", `${s.date} · ` + s.items.map((it) => `${it.page}${EN ? ": " : "："}${it.done || 0}/${fmtC(it)}`).join(EN ? ", " : "，"))); continue; }
+    if (r === c.next) { r.pages.forEach((p) => x.append(pageLi(p))); continue; }
+    const main = r.pages.filter((p) => p.tag === "plan" || p.tag === "spot");
+    main.forEach((p) => x.append(p.tag === "spot" ? pageLi(p) : el("div", "", pname(p.page) + (open(p.page) ? "" : "\u00a0🔒"))));
+    if (!main.length) x.append(el("small", "", t("later"))); else if (r.pages.length > main.length) x.append(el("small", "", t("laterPlus")));
+  }
+  return box;
+}
+let paArm = false;
+function drawPlanAll() {
+  D = S.load(pid); const c = planNow(); if (!c) return show("home");
+  const pr = practised(); paArm = false; $("paDrop").textContent = t("planDrop");
+  $("paS").textContent = `${lvName()} · ` + t("prog", { i: c.doneCount, n: c.total, ...planCount(c) });
+  const b = $("paBody"); b.innerHTML = ""; b.append(weeksList(c));
+  if (pr.length) {
+    b.append(el("h2", "", t("practised"))); const ul = el("div", "wk");
+    for (const n of pr) { const st = S.lastStatus(D, n), li = el("div", "li"), x = el("div", "x", pname(n)), r = el("div", "r"); if (st) r.append(el("span", "tag " + st, statusWord(st)), " "); r.append(t("pracN", { n: pr.count.get(n) })); x.append(r); li.append(x); ul.append(li); }   // 状态和场数放名字下面：窄屏不挤名字
+    b.append(ul);
+  }
+}
+$("paHome").addEventListener("click", () => show("home"));
+$("paEdit").addEventListener("click", () => openSetup());
+$("paDrop").addEventListener("click", () => { if (!paArm) { paArm = true; $("paDrop").textContent = t("planDropAsk"); return; } delete D.plan; S.store(pid, D); show("home"); });
+
+let su = null;
+function openSetup(level) {   // 调整计划从现在的设置开始；level = 直接换成这个水平
+  D = S.load(pid); const p = D.plan, c = planNow(), lv = level || (p && p.level) || null;
+  su = { step: 1, help: 0, level: lv, round: p && p.level === lv ? p.round || 1 : 1, weeks: p ? p.weeks : PC.default.weeks, times: p ? p.times : PC.default.times, known: lv ? (p && p.level === lv ? [...c.known] : PP.defaults(D, lv)) : [] };
+  show("setup");
+}
+const setLevel = (l) => { if (su.level !== l) { su.level = l; const same = D.plan && D.plan.level === l; su.round = same ? D.plan.round || 1 : 1; su.known = same ? [...planNow().known] : PP.defaults(D, l); } };
+function drawSetup() {
+  if (!su) return show("home");
+  $("suStep").textContent = t("su", { n: su.step }); $("suT").textContent = t("su" + su.step); $("suS").textContent = su.step < 3 ? t(`su${su.step}S`) : t("byTurn");
+  $("suBack").textContent = t(su.step > 1 ? "back1" : "cancel"); $("suCnt").textContent = ""; $("suGo").disabled = !su.level;
+  $("suGo").textContent = su.step < 3 ? t("nextStep") : t(D.plan && D.plan.level === su.level && (D.plan.round || 1) === su.round && planNow().next ? "planSave" : "planOn");
+  const b = $("suBody"); b.innerHTML = ""; [null, su1, su2, su3][su.step](b);
+}
+function su1(b) {
+  const box = el("div", "lv");
+  for (const l of ["new", "mid", "high"]) { const x = btn("", null, () => { setLevel(l); su.help = 0; drawSetup(); }); x.dataset.lv = l; x.setAttribute("aria-pressed", String(su.level === l)); x.append(el("b", "", t(LVN[l])), el("small", "", t(LVN[l] + "S"))); box.append(x); }
+  b.append(box);
+  if (!su.help) { const l = el("div", "links"); l.append(btn("", t("help"), () => { su.help = 1; drawSetup(); })); b.append(l); if (su.got) b.append(el("p", "note", t("helpGot", { l: t(LVN[su.got]) }))); return; }
+  const h = el("div", "help"), end = (l) => { su.help = 0; su.got = l; setLevel(l); drawSetup(); }, q = su.help; su.got = null;
+  const yn = el("div", "seg"); yn.append(btn("", t(q === 3 ? "no3" : "no"), () => end(q === 3 ? "mid" : "new")), btn("", t(q === 3 ? "yes3" : "yes"), () => { if (q === 3) return end("high"); su.help++; drawSetup(); }));
+  h.append(el("b", "", t("h" + q)), yn); b.append(h);
+}
+function su2(b) {
+  $("suCnt").textContent = t("su2N", { n: su.known.length }); const box = el("div", "pages"); b.append(box);
+  for (const [k, pages] of Object.entries(PC.stages)) {
+    box.append(el("div", "sec", t("st" + k[0].toUpperCase() + k.slice(1))));
+    for (const n of pages) {
+      const st = S.lastStatus(D, n), on = su.known.includes(n), x = btn("pg", null, () => { su.known = on ? su.known.filter((y) => y !== n) : [...su.known, n]; const y = scrollY; drawSetup(); window.scrollTo(0, y); document.querySelector(`#suBody .prow[data-page="${n}"] .pg`).focus({ preventScroll: true }); });
+      x.setAttribute("aria-pressed", String(on)); const tt = el("span", "t"); tt.append(el("span", "tt", pname(n))); const sm = el("small", "", CARD[n].koujue); if (st) sm.prepend(el("span", "tag " + st, statusWord(st))); sm.querySelectorAll(".tag").forEach((g) => { g.style.display = "inline-block"; }); tt.append(sm); x.append(el("span", "ck", "✓"), tt);
+      const row = el("div", "prow"); row.dataset.page = n; row.append(x, pvBtn(CARD[n])); box.append(row);
+    }
+  }
+}
+function su3(b) {
+  const opt = (label, list, key, word) => { b.append(el("h2", "", t(label))); const o = el("div", "opt"); for (const n of list) { const x = btn("", t(word, { n }), () => { su[key] = n; const y = scrollY; drawSetup(); window.scrollTo(0, y); }); x.dataset[key] = n; x.setAttribute("aria-pressed", String(su[key] === n)); o.append(x); } b.append(o); };
+  opt("weeks", PC.weeks, "weeks", "weekN"); opt("perWk", PC.times, "times", "timeN");
+  const c = PP.calc(D, PP.make(D, su, D.plan, null, { kid: isKid() }), { kid: isKid() }), box = el("div", "box");
+  box.style.marginTop = "18px";
+  if (!c.next && !c.left && su.level !== "new") {   // 这一轮没有新的：先不排，点了才排下一轮
+    const r = c.more ? 2 : 3, l = t(LVN[su.level]); $("suGo").disabled = true;
+    box.append(el("p", "sum gap", t(r === 2 ? "r1None" : "allDone", { l })), btn("pri wide", t(r === 2 ? "goR2" : "keepRev"), () => { su.round = r; drawSetup(); })); b.append(box); return;
+  }
+  if (su.round === 2) box.append(el("b", "", t("rnd2")));
+  box.append(el("p", "sum", t(c.groups.length ? "sum" : "sum0", { n: c.total, g: c.groups.length, p: c.newPages.length })));
+  if (c.short) box.append(el("div", "note", t("shortN", { w: c.weeks, n: su.weeks })));
+  if (c.skipped.length) box.append(el("div", "note", t("skipN", { n: c.skipped.length })));
+  if (locks(c.newPages)) { box.append(el("div", "note", "🔒 " + t("needCode", { l: t(LVN[su.level]) }))); if (su.level !== "new") box.append(btn("txt", t("useNew"), () => { setLevel("new"); drawSetup(); })); }
+  b.append(box, weeksList(c)); su.lock = locks(c.newPages);
+}
+$("suBack").addEventListener("click", () => { if (su.step > 1) { su.step--; drawSetup(); window.scrollTo(0, 0); } else show("home"); });
+$("suGo").addEventListener("click", () => {
+  if (su.step < 3) { su.step++; drawSetup(); window.scrollTo(0, 0); return; }
+  if (su.lock) return askCode(su.level);   // 中级、高级没书码：能看整张计划，点「开始」才请输书码
+  D = S.load(pid); D.plan = PP.make(D, su, D.plan, null, { kid: isKid() }); S.store(pid, D); su = null; show("home");
+});
 
 /* ---------- 首页 ---------- */
 let dropArm = false;
@@ -688,6 +1016,7 @@ function drawHome() {
   drawPlayer(); D = S.load(pid);
   const cur = S.current(D); $("curBox").hidden = !cur; $("btnStart").hidden = !!cur; dropArm = false; $("btnDrop").textContent = t("drop");
   if (cur) $("curPages").textContent = cur.items.map((it) => pname(it.page)).join(" · ");
+  drawPlanBox();
   const done = D.sessions.filter((s) => s.state === "done").slice(-8).reverse();
   $("histBox").hidden = !done.length;
   $("hist").innerHTML = "";
@@ -711,17 +1040,26 @@ $("btnDrop").addEventListener("click", () => {
 let pick = { mode: "self", pages: [] };
 let STAT = {}, RANK = {};   // 每页上次复盘的结果和排位：进这一页时定好，之后点选、取消、输书码都不重排，选中的行不跳（按默认，未裁）
 let unfold = {};   // 哪一段的「已做到的」展开着（键 0 基础篇 / 1 更多球路）；每次进这一页清空 = 都折着（按默认，未裁）
-const isGreen = (p) => STAT[p] === "did" || STAT[p] === "learned";
-const STAT_RANK = { again: 0, "": 1, did: 2, learned: 3 };   // 上次没学会 → 没打过（含 1–2 次机会的）→ 上次做到了 → 学会了；同一类按页码
+let PTAG = {};   // 这一场计划里的页 → plan / review / spot：排在各段最前、不折起来
+const isGreen = (p) => !PTAG[p] && (STAT[p] === "did" || STAT[p] === "learned");
+const statusWord = (st) => t(st === "did" ? "didLast" : st === "none" ? "none0" : st);
+const STAT_RANK = { again: 0, "": 1, none: 1, did: 2, learned: 3 };   // 上次没学会 → 没打过（含 1–2 次机会的）→ 上次做到了 → 学会了；同一类按页码
 function drawPick() {
   D = S.load(pid);
   STAT = {}; RANK = {}; unfold = {};
-  for (const c of CARDS[L]) { STAT[c.page] = S.lastStatus(D, c.page); RANK[c.page] = STAT_RANK[STAT[c.page]] * 100 + c.page; }
-  const last = S.lastUnlearned(D).filter(open);
+  const pc = planNow(), planned = pc && pc.next ? pc.next.pages : []; PTAG = Object.fromEntries(planned.map((x) => [x.page, x.tag]));
+  for (const c of CARDS[L]) { STAT[c.page] = S.lastStatus(D, c.page); const i = planned.findIndex((x) => x.page === c.page); RANK[c.page] = i >= 0 ? i - 10 : STAT_RANK[STAT[c.page]] * 100 + c.page; }
+  const last = (planned.length ? planned.map((x) => x.page) : S.lastUnlearned(D)).filter(open);   // 有计划就先选上计划的，没有就带上次没学会的
   const [a, b] = range();
   pick = { mode: pick.mode, pages: last.slice(0, b) };
   $("kid").checked = isKid();
   drawPickList();
+}
+function pvBtn(c, hot) {   // 行右端的 ▶：弹这一页动画，锁住的弹书码框；选球路、勾已会两页共用
+  const lock = !open(c.page), pv = document.createElement("button"); pv.type = "button"; pv.className = "pv" + (hot ? " hot" : "") + (lock ? " lock" : "");
+  pv.textContent = lock ? "🔒" : "▶"; pv.setAttribute("aria-label", t("pv", { n: c.page }));
+  pv.addEventListener("click", () => { if (lock) BC().open({ reason: t("lockAsk", { n: c.page }) }); else playAnim(c); });
+  return pv;
 }
 function foldBtn(k, green) {
   const b = document.createElement("button"), sel = green.filter((c) => pick.pages.includes(c.page)).length;   // 选了又折起来：写明已选几条，不让选中的行不见了
@@ -753,14 +1091,12 @@ function drawPickList() {
     bt.innerHTML = `<span class="no"></span><span class="t"><span class="tt"></span><small></small></span>`;
     bt.querySelector(".no").textContent = c.page; bt.querySelector(".tt").textContent = c.title; bt.querySelector("small").textContent = c.koujue;
     if (st) {   // 宽屏放行右边，窄屏放口诀前面（CSS 二选一显示）
-      const tag = t(st === "did" ? "didLast" : st), mk = () => { const g = document.createElement("span"); g.className = "tag " + st; g.textContent = tag; return g; };
+      const tag = statusWord(st), mk = () => { const g = document.createElement("span"); g.className = "tag " + st; g.textContent = tag; return g; };
       bt.appendChild(mk()); bt.querySelector("small").prepend(mk());
     }
+    if (PTAG[c.page]) bt.querySelector("small").prepend(el("span", "pt " + PTAG[c.page], t(TAG[PTAG[c.page]])));
     const row = document.createElement("div"); row.className = "prow"; row.dataset.page = c.page; row.appendChild(bt);
-    const pv = document.createElement("button"); pv.type = "button"; pv.className = "pv" + (st === "again" ? " hot" : "") + (lock ? " lock" : "");
-    pv.textContent = lock ? "🔒" : "▶"; pv.setAttribute("aria-label", t("pv", { n: c.page }));
-    pv.addEventListener("click", () => { if (lock) BC().open({ reason: t("lockAsk", { n: c.page }) }); else playAnim(c); });
-    row.appendChild(pv);
+    row.appendChild(pvBtn(c, st === "again"));
     bt.addEventListener("click", () => {
       if (lock) { BC().open({ reason: t("lockAsk", { n: c.page }) }); return; }
       if (on) pick.pages = pick.pages.filter((x) => x !== c.page);
@@ -780,7 +1116,7 @@ $("pickGo").addEventListener("click", () => {
   D = S.load(pid); D.kid = $("kid").checked; D.sessions = D.sessions.filter((s) => s.state === "done");   // 没复盘的旧场次换成这一场
   D.sessions.push(S.newSession(pick.pages, pick.mode)); S.store(pid, D); ci = 0; show("cards");
 });
-BC().onChange && BC().onChange(() => { if (!$("pick").hidden) drawPickList(); });
+BC().onChange && BC().onChange(() => { if (!$("pick").hidden) drawPickList(); else if (!$("home").hidden) drawHome(); else if (!$("setup").hidden) drawSetup(); else if (!$("planAll").hidden) drawPlanAll(); });
 
 /* ---------- 选球路页的动画弹窗（R-131 12-21 产品负责人：「点开在选球路这页上弹出该球路的动画，关掉回来，已选的球路不丢」） ----------
    嵌网页动画版的单页 anim/NN.html（和网页动画版自己的弹窗嵌的是同一个文件，地址同「看动画」链接：中文 badminton-v3、英文 badminton-v3-en）；
@@ -818,6 +1154,8 @@ function drawCards() {
   $("dots").innerHTML = s.items.map((_, i) => `<i class="${i === ci ? "on" : ""}"></i>`).join("");
   const card = $("card"); card.innerHTML = `<div class="pno"></div><h2></h2><div class="kj"></div><button class="say pri"></button><div class="more"><a class="an" target="_blank" rel="noopener"></a><a class="bk" target="_blank" rel="noopener"></a></div>`;
   card.querySelector(".pno").textContent = t("page", { n: it.page }); card.querySelector("h2").textContent = c.title;
+  const h = S.lastStatus(D, it.page) === "again" ? S.history(D, it.page).pop() : null, nx = h && h.it.next.length ? h.it.next.map((k) => t("t" + k[0].toUpperCase() + k.slice(1))).join(EN ? ", then " : "，再") : "";
+  if (nx) card.querySelector("h2").after(el("div", "tip", t("lastTip", { x: nx })));
   for (const l of c.koujue_lines) { const sp = document.createElement("span"); sp.textContent = l; card.querySelector(".kj").appendChild(sp); }
   const sb = card.querySelector(".say"); sb.textContent = t("say"); sb.addEventListener("click", () => speak(c.koujue));
   const rl = CFG.rehearse[it.page];   // 赛前预演（R-131 第二批）：主动模式有这条球路才出；8 页没有，不显示
@@ -913,10 +1251,20 @@ function drawResult() {
       if (k === "anim") add(t("nAnim"), "", animUrl(it.page), t("goAnim", { n: it.page }));
       if (k === "book") add(t("nBook"), c.koujue, bookUrl(it.page), t("goBook", { n: it.page }));
       if (k === "coach") add(t("nCoach"), c.drill);
-      if (k === "lv4" || k === "lv7") { const n = k === "lv4" ? 4 : 7; add(t(k === "lv4" ? "nLv4" : "nLv7"), "", "../#lv=" + n, t("goLv", { n })); }
+      if (k === "lv4" || k === "lv7") { const n = k === "lv4" ? 4 : 7; add(t(k === "lv4" ? "nLv4" : "nLv7"), "", "../#lv=" + n, t("goLv", { n }) + (BC().levelOpen && !BC().levelOpen(n) ? " 🔒" : "")); }
     }
-    if (!it.next.length) { const p = document.createElement("p"); p.className = ch === 0 ? "note" : "ok"; p.textContent = ch === 0 ? t("noChance") : t("none"); b.appendChild(p); }
+    if (ch === 0 && S.noChanceTwice(D, it.page)) { const rl = CFG.rehearse[it.page], ok = rl && open(it.page) && S.levelOpen(S.gameSave(pid), rl, CFG.unlock_stars); add(t("noTwice"), c.drill, ok ? "../#rp=" + it.page : "../", t("goPlay")); }
+    else if (!it.next.length) { const p = document.createElement("p"); p.className = ch === 0 ? "note" : "ok"; p.textContent = ch === 0 ? t("noChance") : t("none"); b.appendChild(p); }
     box.appendChild(b);
+  }
+  const pc = planNow(), nt = $("nextTime"); nt.className = pc ? "tip" : "note";
+  if (pc) {   // 有计划：写下一场练什么；抽查没过告诉一声
+    const f = s.items.find((it) => pc.spot[it.page] === "fail" && !pc.known.includes(it.page) && D.plan.known.includes(it.page));
+    if (f) box.lastChild.after(el("p", "tip", t("spotFail", { n: f.page })));
+    if (JSON.stringify(D.plan.spot) !== JSON.stringify(pc.spot)) { D.plan.spot = pc.spot; S.store(pid, D); }
+    if (pc.finished) { nt.textContent = t("planOver"); return; }
+    const m = pc.next.pages.filter((x) => x.tag === "plan").map((x) => x.page), v = pc.next.pages.filter((x) => x.tag !== "plan").map((x) => x.page), j = (a) => a.join(EN ? ", " : "、");
+    nt.textContent = t("planNext", { w: pc.next.week, t: pc.next.turn }) + [m.length ? (EN ? (m.length > 1 ? "Pages " : "Page ") + j(m) : `第 ${j(m)} 页`) : "", v.length ? t("revWord") + (EN ? (v.length > 1 ? "pages " : "page ") + j(v) : `第 ${j(v)} 页`) : ""].filter(Boolean).join(EN ? "; " : "，"); return;
   }
   const nx = S.lastUnlearned(D);
   $("nextTime").textContent = nx.length ? t("nextTime") + nx.map(pname).join(" · ") : t("allGood");

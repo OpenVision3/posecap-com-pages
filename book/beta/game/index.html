@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>球路闯关 v108</title>
+<title>球路闯关 v110</title>
 <script src="/book/beta/xsp-ch.js?v=9af67945"></script>
 </head><body>
 <script>/* 语言选择（R-130，产品负责人 12-05「1 选 A」只翻界面；约定 tactics-anim 和 tactics-court、tactics-book 12-05 直接定，键名按 Coordinator 改成 xsp-lang，和 beta 购买页第 6 版同一个键）：
@@ -434,7 +434,7 @@ svg text{font-family:var(--font)}
     <div class="entryrow"><a id="btnEntry" class="entrybtn" href="../v3/">← 返回主页</a><a class="langsw" href="?lang=en" data-l="en">English</a><a class="langsw" href="?lang=zh" data-l="zh">中文</a></div>
     <div class="hero">
       <svg class="shuttle" viewBox="-16 -14 32 32" aria-hidden="true"><g style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))"><polygon points="0,10 -9,-8 9,-8" fill="#fff" stroke="#555" stroke-width="1.5"/><line x1="-3" y1="-8" x2="-1" y2="9" stroke="#bbb" stroke-width="1"/><line x1="3" y1="-8" x2="1" y2="9" stroke="#bbb" stroke-width="1"/><circle cx="0" cy="11" r="4.5" fill="#F7F7F7" stroke="#555" stroke-width="1.5"/></g></svg>
-      <h1>球路闯关<span class="ver">v108</span></h1>
+      <h1>球路闯关<span class="ver">v110</span></h1>
       <p class="tag">羽毛球战术闯关 · 9 级对手 · 35 页球路</p>
       <button class="plbtn" id="btnPlayer">👤 <span id="plName"></span> ▾</button> <button class="plbtn" id="btnCode" data-bookcode-btn>🔑 输入书码</button>
       <div class="hstats" id="hStats"></div>
@@ -515,6 +515,7 @@ svg text{font-family:var(--font)}
     <div class="lprog" id="lProg"></div>
     <div class="rlegend" id="rLegend"></div>
     <p class="note" id="rReal" hidden></p>
+    <p class="note" id="rOwn" hidden></p>
     <div class="rmap" id="rMap"></div>
     <p id="rInfo">先点图上的一页。</p>
     <button id="btnRouteBack">回到选关</button>
@@ -809,6 +810,7 @@ svg text{font-family:var(--font)}
          items: [ { page: 1–35, chances: { band: "0" | "1-2" | "3-5" | "5+" | null, n: 家长计数的准数或 null },
                     done: 整数或 null, stuck: ["see" 没认出局面 | "choose" 选错 | "exec" 打不好 | "follow" 下一拍没跟上],
                     next: ["anim" | "book" | "coach" | "lv4" | "lv7"], log: 家长计数的顺序（"y" 做到 / "n" 没做到，撤销用） } ] } ] }
+     另有 plan：分级训练计划的设置，格式见 game/play_plan.js；没有这个字段 = 没排过计划。
      最多存 MAX 场。下一步在复盘时按卡点推出来、存下来，以后规则改了，老记录不变。
    · 执行率（第二批「实战执行率」，读的时候现算，存的是原始回答）：机会 = 家长计数的准数；自己模式取档位中间值
      （1–2 算 1.5、3–5 算 4、5+ 算 6），不小于做到次数（按默认，未裁）。
@@ -895,7 +897,8 @@ svg text{font-family:var(--font)}
   }
   /* 每一页最近一次复盘的结果，给「选今天的球路」每行右边的状态标和排序用（R-131 12-21 产品负责人「每行右边按该球路上次复盘的结果显示状态」；
      判法按默认，未裁；绿色分两种字产品负责人 12-21 裁「绿色按建议分两种字」）：
-     "again" = 那次卡在某处 / 0 次机会（没填也算）/ 做到不到 70%，和「上次没学会」同一条判法；
+     "none" = 那次 0 次机会：灰色「没机会」，不算没学会（R-131 训练计划，产品负责人 12-22 裁）；
+     "again" = 那次卡在某处 / 机会没填 / 做到不到 70%；
      "learned" = 原来的学会口径（stage 3，连续 3 场达标），不动；
      "did" = 只有上次达标（机会 ≥3、做到 ≥70%、没卡住）；
      "" = 还没复盘过，或只有 1–2 次机会全做到（太少，说不准）。没复盘完的场次不算 */
@@ -903,10 +906,12 @@ svg text{font-family:var(--font)}
     let it = null;
     for (const s of d.sessions) if (s.state === "done") for (const x of s.items) if (x.page === Number(page)) it = x;
     if (!it) return "";
+    if (chances(it) === 0) return "none";
     if (it.stuck.length || !chances(it) || (rate(it) ?? 0) < LEARN.rate) return "again";
     if (stage(d, page) === 3) return "learned";
     return enoughChances(it) ? "did" : "";
   }
+  const noChanceTwice = (d, page) => { const h = history(d, page).slice(-2); return h.length === 2 && h.every((x) => chances(x.it) === 0); };   // 连着两场都没机会：提示请陪练喂这个局面
   /* 第二批第 6 条：复盘里「没认出 / 选错 / 没跟上」的页，下次闯关优先出这些局面（最近一场为准） */
   function weakPages(d) {
     const s = [...d.sessions].reverse().find((x) => x.state === "done"); if (!s) return [];
@@ -916,7 +921,7 @@ svg text{font-family:var(--font)}
   /* 闯关第 n 级打开了没有（和 game.html 的 progressOpen 同一条）：今天打球页决定「赛前预演」能不能点 */
   const levelOpen = (g, n, unlockStars) => n === 1 || n <= ((g && g.unlockTo) || 1) || (((g && g.stars) || {})[n - 1] || 0) >= unlockStars;
 
-  window.PlayStore = { levelOpen, PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, lastStatus, weakPages, today };
+  window.PlayStore = { levelOpen, PLAY_KEY, BANDS, STUCK, LEARN, players, savePlayers, gameSave, load, store, newSession, current, bandOf, chances, rate, nextOf, finish, history, stage, pageRate, lastUnlearned, lastStatus, noChanceTwice, weakPages, today };
 })();
 
 /* 备份 / 恢复（R-131）：和闯关「备份全部进度」同一种文件（qiulu-backup/1），今天打球页也能备份、恢复；闯关的 PDATA 加了 tactics_play_v1。
@@ -932,6 +937,8 @@ svg text{font-family:var(--font)}
     const players = PL.list.map((p) => { const data = {}; for (const k of PDATA) data[k] = read(k, p.id); return { id: p.id, name: p.name, hand: p.hand || "R", sta: p.sta || "mid", opSta: p.opSta || null, data }; });
     return { format: "qiulu-backup/1", game_version: version || "", created: new Date().toISOString(), cur: PL.cur, players };
   }
+  /* 排计划之前的老备份里没有 plan：和「备份里没有的键不动」同一条，留着这台设备上的计划（R-131）。闯关页的恢复也用这个 */
+  const PLAY = S.PLAY_KEY, keepPlan = (v, plan) => (v && plan && !("plan" in v) ? { ...v, plan } : v);
   function restoreAll(b) {   // 返回恢复了几个玩家；-1 = 不是备份文件；full = 设备存储不够
     if (!b || b.format !== "qiulu-backup/1" || !Array.isArray(b.players)) return { n: -1 };
     const PL = S.players(); let n = 0, full = false;
@@ -939,14 +946,15 @@ svg text{font-family:var(--font)}
       if (!p || !p.id || !p.data) continue;
       const ex = PL.list.find((x) => x.id === p.id), hd = p.hand === "L" ? "L" : "R", sta = ["low", "mid", "high"].includes(p.sta) ? p.sta : "mid", opSta = ["low", "mid", "high"].includes(p.opSta) ? p.opSta : null;
       if (ex) Object.assign(ex, { name: p.name || ex.name, hand: hd, sta, opSta }); else PL.list.push({ id: p.id, name: p.name || p.id, hand: hd, sta, opSta });
-      for (const k of PDATA) if (k in p.data && !write(k, p.id, p.data[k])) full = true;
+      const plan = (read(PLAY, p.id) || {}).plan;
+      for (const k of PDATA) if (k in p.data && !write(k, p.id, k === PLAY ? keepPlan(p.data[k], plan) : p.data[k])) full = true;
       n++;
     }
     if (PL.list.some((x) => x.id === b.cur)) PL.cur = b.cur;
     S.savePlayers(PL);
     return { n, full };
   }
-  Object.assign(S, { PDATA, backupAll, restoreAll });
+  Object.assign(S, { PDATA, backupAll, restoreAll, keepPlan });
 })(window.PlayStore);
 </script>
 <script>try { if (window.self !== window.top) document.documentElement.classList.add("framed"); } catch (e) { document.documentElement.classList.add("framed"); }</script>
@@ -1787,7 +1795,7 @@ xlDom(document.body); document.querySelectorAll(".langsw").forEach((a) => { a.hi
 /* ---------- v18 补丁（2026-11-06 试用者意见）：9 级分三段、成人档、家长能力说明 ----------
    1–3 级：只管选球路（自动回中、自动启动），自己这边很少失误；4–6 级：自己回中（方向键一下挪一格），自动启动；
    7–9 级：自己回中、自己启动，开放玩家视角。 */
-const VERSION = "v108";   // v108：今天打球首页底部按钮重排；v107：英文多页提示用 more of them；v106：第二批英文按 pose-marketing 复核改 5 条；v105（R-131 第二批）：学习路线和我的进步加实战执行率，主动模式接今天打球（预演、优先出题）；v104（R-131）：英文界面字体换 Nunito、字重降一档；v103（R-131）：英文 15 处按 pose-marketing 复核改，球名在球场上不再叠（中英文）；v102（R-131）：英文界面（i18n/game/en.yaml，scripts/game_i18n.py 出页面时换字），跟着 xsp-lang；v101（R-131）：首页加「今天打球」入口、#lv=N 直达选关、备份带今天打球的记录
+const VERSION = "v110";   // v110（R-131）：训练计划一次只排一轮，点了才接第二轮；v109（R-131）：今天打球加分级训练计划（排期 game/play_plan.js），学习路线分开标「自己说会」；v108：今天打球首页底部按钮重排；v107：英文多页提示用 more of them；v106：第二批英文按 pose-marketing 复核改 5 条；v105（R-131 第二批）：学习路线和我的进步加实战执行率，主动模式接今天打球（预演、优先出题）；v104（R-131）：英文界面字体换 Nunito、字重降一档；v103（R-131）：英文 15 处按 pose-marketing 复核改，球名在球场上不再叠（中英文）；v102（R-131）：英文界面（i18n/game/en.yaml，scripts/game_i18n.py 出页面时换字），跟着 xsp-lang；v101（R-131）：首页加「今天打球」入口、#lv=N 直达选关、备份带今天打球的记录
 { const a = document.getElementById("btnEntry"); let on = false; try { on = location.hostname.replace(/^www\./, "") === "posecap.com"; } catch (e) {}
   if (!on) { a.classList.add("off"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.title = (XEN?"Once it's live this goes back to the Think Three home page (there isn't one in this review copy)":"上线后回想三拍入口页（审查稿里没有入口页可回）"); } }
 /* 7–9 级、对手弱点、补的 14 条主动模式球路、家长 / 成人档、家长分组说明：v59 以前写在这里（patchData），2026-11-09 收回 config/game.yaml */
@@ -3113,7 +3121,9 @@ function drawRoute() {
   $("rLegend").innerHTML = RLV.map((t, i) => `<span><i style="background:${RCOL[i]}"></i>${i ? i + " " : ""}${t}</span>`).join("");
   const box = $("rMap"); box.innerHTML = ROUTE.svg;
   const pd = playData(), real = Object.keys(ROUTE.pre).map((n) => realOf(pd, n)).filter(Boolean), rc = [0, 0, 0, 0]; for (const r of real) rc[r.stage]++;
-  $("rReal").hidden = !real.length;
+  const own = claimed(pd).filter((n) => !real.some((x) => x.page === n && x.stage === 3));   // 自己说会的（训练计划里勾的）；练到实战学会就换成绿底
+  $("rReal").hidden = !real.length; $("rOwn").hidden = !own.length;
+  $("rOwn").textContent = (XEN?`A blue tick at the bottom left of a box means you ticked it as known in your training plan (${xPl(own.length,"page","pages")}). It's counted separately from the green boxes (learned on court).`:`格子左下角的蓝勾 = 训练计划里勾的「自己说会」，共 ${own.length} 页；和绿底的「实战学会」分开算。`);
   $("rReal").textContent = (XEN?`🏸 On court (Play today): ${xPl(real.length,"page","pages")} reviewed. Learned: ${rc[3]}. Thought of it: ${rc[2]}. Spotted: ${rc[1]}. Not spotted yet: ${rc[0]}. The % at the bottom right of a box is your success rate on court. Green means learned on court.`:`🏸 实战（今天打球）：复盘过 ${real.length} 页，实战学会 ${rc[3]} 页、想到 ${rc[2]} 页、认得 ${rc[1]} 页、还没认得 ${rc[0]} 页。格子右下角的百分比 = 实战执行率，绿底 = 实战学会。`);
   for (const g of box.querySelectorAll("[data-no]")) {
     const n = g.dataset.no, [lv] = routeLevel(n), r = g.querySelector("rect");
@@ -3130,12 +3140,19 @@ function drawRoute() {
       const t = document.createElementNS(NS, "text"); for (const [a, v] of [["x", x - 2.8], ["y", y + 2.3], ["text-anchor", "middle"], ["font-size", 2.5], ["font-weight", 700], ["fill", ok ? "#fff" : "#1c7a4c"]]) t.setAttribute(a, v); t.textContent = realPct(rl);
       k.append(q, t); g.appendChild(k); g.setAttribute("opacity", "1");
     }
+    if (r && own.includes(Number(n))) {   // 左下角蓝勾：自己说会（R-131 训练计划）
+      const x = +r.getAttribute("x"), y = +r.getAttribute("y") + +r.getAttribute("height"), k = document.createElementNS(NS, "g"); k.setAttribute("class", "own");
+      const q = document.createElementNS(NS, "circle"); for (const [a, v] of [["cx", x + 0.8], ["cy", y + 1.2], ["r", 2], ["fill", "#2f7fd9"], ["stroke", "#fff"], ["stroke-width", 0.4]]) q.setAttribute(a, v);
+      const t = document.createElementNS(NS, "path"); for (const [a, v] of [["d", `M${x - 0.2} ${y + 1.2}l0.75 0.8l1.3 -1.5`], ["fill", "none"], ["stroke", "#fff"], ["stroke-width", 0.55], ["stroke-linecap", "round"]]) t.setAttribute(a, v);
+      k.append(q, t); g.appendChild(k); g.setAttribute("opacity", "1");
+    }
     g.addEventListener("click", () => {
       const [l, why] = routeLevel(n), name = (ROUTE.pre[n] || {}).name || "";
       $("rInfo").innerHTML = ""; const b = document.createElement("b"); b.textContent = (XEN?`Page ${n} · ${name}: ${RLV[l]}`:`第 ${n} 页 · ${name}：${RLV[l]}`); $("rInfo").appendChild(b);
       $("rInfo").append(document.createElement("br"), (l < 5 ? (XEN?"Next step: ":"下一级：") : "") + why + " ");
       const a = document.createElement("a"); a.href = `${G.anim_url}#a${n}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = (XEN?"Watch this page's animation":"看这页动画"); $("rInfo").appendChild(a);
       if (rl) $("rInfo").append(document.createElement("br"), (XEN?`🏸 ${RSTAGE[rl.stage]} · success rate ${realPct(rl)} (${realCnt(rl)}, ${xPl(rl.n,"session","sessions")})`:`🏸 ${RSTAGE[rl.stage]} · 执行率 ${realPct(rl)}（${realCnt(rl)}，${rl.n} 场）`));
+      if (own.includes(Number(n))) $("rInfo").append(document.createElement("br"), (XEN?"✓ You ticked this as known in your training plan":"✓ 自己说会（训练计划里勾的）"));
     });
   }
 }
@@ -3242,6 +3259,7 @@ function realOf(d, n) {   // 这一页在场上的记录；没复盘过 = null
   const r = PlayStore.pageRate(d, n), about = h.some((x) => x.it.chances.n == null);   // 自己记的机会是档位（1–2、3–5），折算出来的数前面写「约」
   return { page: Number(n), n: h.length, last: h[h.length - 1].date, stage: PlayStore.stage(d, n), rate: r ? r.rate : null, done: r ? r.done : 0, chances: r ? Math.round(r.chances) : 0, about };
 }
+const claimed = (d) => (d.plan ? (d.plan.known || []).filter((n) => (d.plan.spot || {})[n] !== "fail") : []);   // 抽查没过的不算
 const realPct = (r) => (r.rate == null ? "—" : Math.round(r.rate * 100) + "%");
 const realCnt = (r) => (r.rate == null ? (XEN?"no chances yet":"没遇到机会") : r.about ? (XEN?`done ${xPl(r.done,"time","times")} out of about ${xPl(r.chances,"chance","chances")}`:`做到 ${r.done} 次 / 机会约 ${r.chances} 次`) : (XEN?`done ${xPl(r.done,"time","times")} out of ${xPl(r.chances,"chance","chances")}`:`做到 ${r.done} 次 / 机会 ${r.chances} 次`));
 const pgNos = (p) => (XEN ? (p.length > 1 ? "Pages " : "Page ") + p.join(", ") : p.join((XEN?", ":"、")));   // 英文多页用 Pages，词和页码一起给
@@ -4169,7 +4187,8 @@ function restoreAll(b) {
     if (!p || !p.id || !p.data) continue;
     const ex = PL.list.find((x) => x.id === p.id); const hd = p.hand === "L" ? "L" : "R"; const sta = STA_IDS.includes(p.sta) ? p.sta : "mid", opSta = STA_IDS.includes(p.opSta) ? p.opSta : null;
     if (ex) { ex.name = p.name || ex.name; ex.hand = hd; ex.sta = sta; ex.opSta = opSta; } else PL.list.push({ id: p.id, name: p.name || p.id, hand: hd, sta, opSta });
-    for (const k of PDATA) if (k in p.data && !writeKey(k, p.id, p.data[k])) full = true;   // 备份里没有的键不动（R-131：老备份没有今天打球的记录，恢复后照样留着）
+    const plan = (readKey("tactics_play_v1", p.id) || {}).plan;   // 排计划之前的老备份里没有计划：留着这台设备上的（R-131）
+    for (const k of PDATA) if (k in p.data && !writeKey(k, p.id, k === "tactics_play_v1" ? PlayStore.keepPlan(p.data[k], plan) : p.data[k])) full = true;   // 备份里没有的键不动（R-131：老备份没有今天打球的记录，恢复后照样留着）
     n++;
   }
   savePlayers(); switchPlayer(PL.list.some((x) => x.id === b.cur) ? b.cur : PL.cur);
