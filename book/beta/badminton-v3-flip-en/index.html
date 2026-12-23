@@ -32,7 +32,8 @@ figure[data-lockrun] .xlock{max-width:none}
 @media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)} aside{position:static;max-height:none}}
 /* 从桌面图标全屏打开（iPhone，R-120 11-18「回到首页按钮没法按」）：页面会画到状态栏底下，顶上让出状态栏那一截、再盖一条底色，滚动时字不从状态栏里穿过；横屏时左右让开灵动岛那一侧；浏览器里 inset 是 0，不变 */
 body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)} body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-</style></head><body>
+</style><script src="/book/beta/xsp-ch.js?v=9af67945"></script>
+</head><body>
 <script>/* 锁住时，跳到某一页（导航、#pN）就跳到它所在那一段的合并卡 */
 function xlGo(h){ const f=h&&document.querySelector(h); if(f&&f.classList.contains("locked")){ const r=document.getElementById(f.dataset.run); if(r){ r.scrollIntoView(); return true; } } return false; }
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#p"]'); if(a&&xlGo(a.getAttribute("href"))) e.preventDefault(); });
